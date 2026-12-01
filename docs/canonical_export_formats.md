@@ -6,9 +6,10 @@ delimiters, UTF-8, CRLF record endings, minimal quoting and doubled embedded
 double quotes. Commas, CR, LF and CRLF inside text fields are quoted. Do not
 split CSV records by physical line or split fields by comma manually.
 
-Human-facing live, filtered and snapshot CSVs retain their leading metadata
-comment lines. Machine-readable API CSV/ZIP resources have no preamble and
-remain UTF-8 without BOM. The new export formatting applies to future generated
+Human-facing live and snapshot CSVs retain their leading metadata comment
+lines. Filtered search ZIPs now keep provenance in README.md and metadata.json;
+all six CSVs start with their column headers. See [filtered exports](filtered_exports.md).
+Machine-readable API CSV/ZIP resources have no preamble and remain UTF-8 without BOM. The new export formatting applies to future generated
 files only; existing dated artifacts and Zenodo depositions are unchanged.
 
 ## Excel
@@ -40,12 +41,13 @@ Integers of 16 or more digits are represented as text in Excel.
 ## Import a CSV directly
 
 In Excel choose Data > From Text/CSV, UTF-8 (65001), comma delimiter. Use the
-CSV-aware Power Query importer (quoted newlines are part of the cell); skip
-only the initial metadata rows and promote the real column header. Avoid
+CSV-aware Power Query importer (quoted newlines are part of the cell); for live
+or snapshot CSVs skip only the initial metadata rows and promote the real column
+header. Filtered ZIP and machine-readable CSVs need no skipped rows. Avoid
 double-click imports when the OS locale uses another delimiter.
 
-For Python, use a CSV parser with newline='' or pandas read_csv. Remove only
-the leading metadata preamble before reading, not every line beginning with
+For Python, use a CSV parser with newline='' or pandas read_csv. Where a
+preamble exists, remove only the leading metadata lines, not every line beginning with
 '#' (which could appear inside a quoted observation). Do not remove line breaks
 from the database. XLSX is recommended when opening untrusted free-text in a
 spreadsheet; canonical CSV preserves source strings verbatim and spreadsheet

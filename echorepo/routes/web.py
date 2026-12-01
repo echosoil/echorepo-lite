@@ -2221,8 +2221,11 @@ def search_samples():
 
         base_url = request.url_root.rstrip("/")
         snapshot_date = latest_canonical_snapshot_date()
-        version_date = snapshot_date or date.today().isoformat()
-        snapshot_url = f"{base_url}/download/canonical/{version_date}/all.zip"
+        snapshot_url = (
+            f"{base_url}/download/canonical/{snapshot_date}/all.zip"
+            if snapshot_date
+            else None
+        )
 
         # Determine only which samples match the search criteria.
         # The canonical export service fetches and formats all four datasets.
@@ -2247,7 +2250,7 @@ def search_samples():
                 payload = build_canonical_xlsx(
                     filenames=EXPORT_SPECS,
                     sample_ids=sample_ids,
-                    source_url=snapshot_url,
+                    source_url=snapshot_url or f"{base_url}/search",
                     query_string=query_string,
                 )
             except ExcelExportTooLarge as exc:

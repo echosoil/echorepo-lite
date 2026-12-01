@@ -60,7 +60,7 @@ def test_csv_roundtrip():
     assert_csv_roundtrip(exports.build_filtered_csv(
         filename="sample_images.csv", df=FRAME,
         snapshot_url="https://example.org/all.zip", query_string="country_code=FR",
-    ), preamble=True)
+    ))
 
 
 def test_live_and_bundle_roundtrip(monkeypatch):
@@ -72,6 +72,12 @@ def test_live_and_bundle_roundtrip(monkeypatch):
     bundle = exports.build_machine_bundle()
     with zipfile.ZipFile(io.BytesIO(bundle.zip_bytes)) as archive:
         assert_csv_roundtrip(archive.read("sample_images.csv").decode("utf-8"))
+    filtered = exports.build_filtered_bundle(
+        sample_ids=["AAHW-1456"], snapshot_url=None, query_string="country_code=FR"
+    )
+    with zipfile.ZipFile(io.BytesIO(filtered.zip_bytes)) as archive:
+        assert_csv_roundtrip(archive.read("sample_images_filtered.csv").decode("utf-8"))
+        assert {"README.md", "metadata.json"} <= set(archive.namelist())
 
 
 def test_excel_roundtrip_and_literal_text(monkeypatch):
