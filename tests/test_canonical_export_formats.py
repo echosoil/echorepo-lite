@@ -4,8 +4,10 @@ import zipfile
 
 import pandas as pd
 import pytest
+from flask import Blueprint, Flask
 from openpyxl import load_workbook
 
+from echorepo.routes import data_api, web
 from echorepo.services import canonical_exports as exports
 from echorepo.services import canonical_xlsx as excel
 
@@ -114,3 +116,67 @@ def test_excel_rejects_oversized_text(monkeypatch):
     monkeypatch.setattr(excel, "get_export_df", lambda *args, **kwargs: frame)
     with pytest.raises(excel.ExcelExportTooLarge, match="CSV"):
         excel.build_canonical_xlsx(filenames=["sample_images.csv"])
+
+
+def test_streaming_api_csv_roundtrip():
+    # Use the actual streaming writer, including all quoted multiline fields.
+    response = data_api.stream_csv(
+        FRAME.fillna("").to_dict("records"), list(FRAME.columns), filename="sample_images.csv"
+    )
+    body = response.get_data(as_text=True)
+    assert_csv_roundtrip(body)
+
+
+@pytest.fixture
+def web_client():
+    app = Flask(__name__)
+    app.config.update(TESTING=True, SECRET_KEY="local-export-test")
+    auth = Blueprint("auth", __name__)
+
+    @auth.get("/login")
+    def login():
+        return "Sign in"
+
+    app.register_blueprint(auth)
+    app.register_blueprint(web.web_bp)
+    return app.test_client()
+
+
+def test_xlsx_download_requires_login(web_client, monkeypatch):
+    def no_export(**kwargs):
+        raise AssertionError("Unauthenticated request must not build a workbook")
+
+    monkeypatch.setattr(web, "build_canonical_xlsx", no_export)
+    assert web_client.get("/download/canonical/sample_images.xlsx").status_code == 302
+
+
+def test_xlsx_download_routes(web_client, monkeypatch):
+    with web_client.session_transaction() as state:
+        state["kc"] = {"profile": {"sub": "test"}}
+
+    calls = []
+
+    def fake_export(**kwargs):
+        calls.append(kwargs)
+        return b"workbook"
+
+    monkeypatch.setattr(web, "build_canonical_xlsx", fake_export)
+    response = web_client.get("/download/canonical/sample_images.xlsx")
+    assert response.status_code == 200
+    assert response.mimetype == excel.XLSX_MIMETYPE
+    assert "sample_images.xlsx" in response.headers["Content-Disposition"]
+    assert calls[-1]["filenames"] == ["sample_images.csv"]
+
+    assert web_client.get("/download/canonical/sample_parameters.xlsx").status_code == 200
+    assert calls[-1]["filenames"] == [
+        "sample_parameters.csv", "parameter_definitions.csv", "analysis_methods.csv",
+    ]
+    assert web_client.get("/download/canonical/unknown.xlsx").status_code == 404
+
+    def too_large(**kwargs):
+        raise excel.ExcelExportTooLarge("Use CSV instead.")
+
+    monkeypatch.setattr(web, "build_canonical_xlsx", too_large)
+    response = web_client.get("/download/canonical/sample_biodiversity.xlsx")
+    assert response.status_code == 413
+    assert "Use CSV instead." in response.get_data(as_text=True)

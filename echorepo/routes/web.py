@@ -55,12 +55,12 @@ from ..services.canonical_xlsx import (
 )
 from ..services.db import get_pg_conn, query_user_df
 from ..services.lab_permissions import can_upload_lab_data
-from ..services.personal_translations import load_personal_translations
 from ..services.lab_uploads import (
     InvalidLabUpload,
     LabImportError,
     import_metals_file,
 )
+from ..services.personal_translations import load_personal_translations
 from ..services.storage.minio import (
     StorageError,
     StorageNotConfigured,
