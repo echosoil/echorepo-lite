@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import io
 import json
 import os
@@ -972,8 +973,16 @@ def get_export_df(
 def dataframe_to_csv_body(
     df: pd.DataFrame,
 ) -> str:
-    buffer = io.StringIO()
-    df.to_csv(buffer, index=False)
+    buffer = io.StringIO(newline="")
+    df.to_csv(
+        buffer,
+        index=False,
+        sep=",",
+        quoting=csv.QUOTE_MINIMAL,
+        quotechar='"',
+        doublequote=True,
+        lineterminator="\r\n",
+    )
     return buffer.getvalue()
 
 
@@ -1024,7 +1033,7 @@ def build_live_csv(
 
     return (
         df,
-        "\n".join(header) + dataframe_to_csv_body(df),
+        "\r\n".join(header) + dataframe_to_csv_body(df),
     )
 
 
@@ -1050,7 +1059,7 @@ def build_snapshot_csv(
 
     header.append("")
 
-    return "\n".join(header) + dataframe_to_csv_body(df)
+    return "\r\n".join(header) + dataframe_to_csv_body(df)
 
 
 def build_snapshot_bundle(
@@ -1114,52 +1123,96 @@ def build_filtered_csv(
     *,
     filename: str,
     df: pd.DataFrame,
-    snapshot_url: str,
+    snapshot_url: str | None,
     query_string: str,
     generated_at: str | None = None,
 ) -> str:
-    """Build one non-citable filtered CSV export."""
-    spec = EXPORT_SPECS[filename]
-    filtered_filename = FILTERED_EXPORT_FILENAMES[filename]
-    source_table = FILTERED_SOURCE_TABLES[filename]
+    """Build a header-first CSV; provenance now lives in the ZIP sidecars.
 
-    header = [
-        "# ECHOrepo Filtered Dataset",
-        f"# File: {filtered_filename}",
-        f"# Source table: {source_table} (filtered subset)",
-        f"# Download full dataset snapshot: {snapshot_url}",
-        f"# Generated at: {generated_at or _utc_now_iso()}",
-        f"# Query: {query_string}",
-        f"# Description: {spec.description}",
+    Keep the existing keyword arguments for callers of this helper.
+    Use the shared canonical serializer, including CRLF record terminators.
+    """
+    if filename not in FILTERED_EXPORT_FILENAMES:
+        raise ValueError(f"Unsupported filtered export: {filename}")
+    return dataframe_to_csv_body(df)
+
+
+def _filtered_export_readme(metadata: dict) -> str:
+    snapshot = metadata["canonical_reference"]
+    lines = [
+        "# ECHOrepo filtered dataset",
+        "",
+        "This is a live, filtered subset for inspection and analysis, not an "
+        "immutable or independently citable dataset.",
+        "",
+        f"Generated (UTC): {metadata['generated_at']}",
+        f"Matched sample IDs: {metadata['matched_sample_count']}",
+        "",
+        "## Reading the CSV files",
+        "",
+        "All six CSV files begin with their column header. There are no metadata "
+        "comment lines to skip. Encoding: UTF-8; delimiter: comma; decimal "
+        "separator: period; quote character: double quote. Embedded quotes are "
+        "escaped by doubling them, and quoted fields may contain line breaks.",
+        "",
+        "In spreadsheet applications, select comma as the delimiter and use a "
+        "locale with a decimal point (for example English (United States)). "
+        "Import identifier and free-text columns as text to avoid automatic "
+        "type or formula interpretation. For untrusted free text, prefer the "
+        "Excel download, which writes text cells literally.",
+        "",
+        "In Python: pd.read_csv('samples_filtered.csv')",
+        "",
+        "## Resources",
+        "",
+        "| File | Rows | Description |",
+        "| --- | ---: | --- |",
     ]
-
-    header.extend(f"# Note: {note}" for note in spec.notes)
-
-    header.extend(
+    for filename, resource in metadata["resources"].items():
+        lines.append(
+            f"| {filename} | {resource['row_count']} | {resource['description']} |"
+        )
+    lines.extend(
         [
-            (
-                "# Note: This is a filtered export for user inspection. "
-                "It is not a stable or citable dataset."
-            ),
-            f"# DOI for latest citable snapshot: {ZENODO_DOI}",
+            "",
+            "The two reference tables are not filtered. Join laboratory results "
+            "to parameter_definitions.csv by parameter_code and to "
+            "analysis_methods.csv by method_code. Sample-related tables are "
+            "linked by sample_id.",
+            "",
+            "## Provenance, licence and reuse",
+            "",
+            "metadata.json records the original search query, per-file columns, "
+            "row counts, source, licence values and processing notes.",
+            "",
+            "Preserve the original licence column and attribution to ECHOrepo "
+            "and the ECHO project when reusing the data. Refer to the canonical "
+            "release for its licence and citation details.",
+            "",
+            f"Full canonical snapshot: {snapshot['snapshot_url'] or 'Not available'}",
+            f"Configured Zenodo reference: https://doi.org/{snapshot['zenodo_doi']}",
+            "",
+            "The reference DOI identifies the configured canonical dataset, "
+            "not this live filtered export. Do not assume that the snapshot "
+            "contains exactly the rows or values in this export.",
             "",
         ]
     )
-
-    return "\n".join(header) + dataframe_to_csv_body(df)
+    return "\n".join(lines)
 
 
 def build_filtered_bundle(
     *,
     sample_ids: Sequence[str],
-    snapshot_url: str,
+    snapshot_url: str | None,
     query_string: str,
 ) -> CanonicalBundle:
-    """Build the filtered data ZIP plus its two compact reference tables."""
+    """Build six plain CSV resources and separate human/machine provenance."""
     csv_contents: dict[str, str] = {}
+    resources: dict[str, dict] = {}
     generated_at = _utc_now_iso()
 
-    for filename in EXPORT_SPECS:
+    for filename, spec in EXPORT_SPECS.items():
         df = get_export_df(
             filename,
             sample_ids=sample_ids,
@@ -1172,6 +1225,43 @@ def build_filtered_bundle(
             query_string=query_string,
             generated_at=generated_at,
         )
+        resources[filtered_filename] = {
+            "source": FILTERED_SOURCE_TABLES[filename],
+            "filtered": filename not in {"parameter_definitions.csv", "analysis_methods.csv"},
+            "description": spec.description,
+            "notes": list(spec.notes),
+            "row_count": len(df),
+            "columns": list(df.columns),
+            "licence_values": (
+                sorted({str(value) for value in df["licence"].dropna() if str(value).strip()})
+                if "licence" in df.columns
+                else []
+            ),
+        }
+
+    metadata = {
+        "schema_version": 1,
+        "title": "ECHOrepo filtered dataset",
+        "export_type": "live_filtered",
+        "is_citable_snapshot": False,
+        "generated_at": generated_at,
+        "query_string": query_string,
+        "matched_sample_count": len(_normalise_sample_ids(sample_ids) or []),
+        "canonical_reference": {
+            "snapshot_url": snapshot_url,
+            "zenodo_doi": ZENODO_DOI,
+        },
+        "csv_format": {
+            "encoding": "UTF-8",
+            "delimiter": ",",
+            "decimal_separator": ".",
+            "quote_character": '"',
+            "double_quote": True,
+            "line_terminator": "\r\n",
+            "header": True,
+        },
+        "resources": resources,
+    }
 
     zip_buffer = io.BytesIO()
 
@@ -1182,6 +1272,11 @@ def build_filtered_bundle(
     ) as archive:
         for filename, csv_text in csv_contents.items():
             archive.writestr(filename, csv_text)
+        archive.writestr("README.md", _filtered_export_readme(metadata))
+        archive.writestr(
+            "metadata.json",
+            json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
+        )
 
     return CanonicalBundle(
         csv_contents=csv_contents,

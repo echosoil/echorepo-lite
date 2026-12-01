@@ -20,6 +20,7 @@ import hashlib
 import json
 import io
 import math
+import csv
 import os
 import re
 import sqlite3
@@ -2162,7 +2163,16 @@ def write_csv_atomic(df: pd.DataFrame, path: str, *, verbose: bool | None = None
     with tempfile.NamedTemporaryFile(
         "w", delete=False, dir=os.path.dirname(path), suffix=".csv"
     ) as tmp:
-        df.to_csv(tmp.name, index=False)
+        df.to_csv(
+            tmp.name,
+            index=False,
+            encoding="utf-8",
+            sep=",",
+            quoting=csv.QUOTE_MINIMAL,
+            quotechar='"',
+            doublequote=True,
+            lineterminator="\r\n",
+        )
         tmp_path = tmp.name
 
     os.replace(tmp_path, path)
@@ -2418,7 +2428,7 @@ def load_canonical_into_pg_staging(samples_path, images_path, params_path):
         """)
 
         # 2) COPY raw CSVs → TEXT staging
-        with open(samples_path, encoding="utf-8") as f:
+        with open(samples_path, encoding="utf-8", newline="") as f:
             cur.copy_expert(
                 """
                 COPY samples_stage_raw FROM STDIN
@@ -2427,7 +2437,7 @@ def load_canonical_into_pg_staging(samples_path, images_path, params_path):
                 f,
             )
 
-        with open(images_path, encoding="utf-8") as f:
+        with open(images_path, encoding="utf-8", newline="") as f:
             cur.copy_expert(
                 """
                 COPY sample_images_stage_raw FROM STDIN
@@ -2436,7 +2446,7 @@ def load_canonical_into_pg_staging(samples_path, images_path, params_path):
                 f,
             )
 
-        with open(params_path, encoding="utf-8") as f:
+        with open(params_path, encoding="utf-8", newline="") as f:
             cur.copy_expert(
                 """
                 COPY sample_parameters_stage_raw FROM STDIN
