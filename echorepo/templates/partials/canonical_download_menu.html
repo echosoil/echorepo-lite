@@ -1,0 +1,45 @@
+{# Native Bootstrap dropdown: one dataset per row, two format choices. #}
+{% set datasets = [
+  ('samples', _('Soil samples'), 'bi-globe2', 'web.download_canonical_samples'),
+  ('sample_images', _('Sample images'), 'bi-images', 'web.download_canonical_sample_images'),
+  ('sample_parameters', _('Laboratory measurements'), 'bi-clipboard-data', 'web.download_canonical_sample_parameters'),
+  ('sample_biodiversity', _('Biodiversity'), 'bi-flower1', 'web.download_canonical_sample_biodiversity')
+] %}
+<div class="btn-group echo-desktop-only">
+  <button id="canonicalDownloadToggle" type="button" class="btn btn-earth dropdown-toggle"
+    data-bs-toggle="dropdown" aria-expanded="false">
+    <i class="bi bi-download me-1" aria-hidden="true"></i> {{ _('Download') }}
+  </button>
+  <ul class="dropdown-menu echo-download-menu" aria-labelledby="canonicalDownloadToggle">
+    <li class="echo-download-heading">
+      <div class="fw-semibold">{{ _('Canonical exports') }}</div>
+      <div class="echo-download-hint">{{ _('Choose a dataset and file format.') }}</div>
+    </li>
+    {% for dataset, label, icon, csv_endpoint in datasets %}
+    <li class="echo-download-row">
+      <div class="echo-download-dataset">
+        <i class="bi {{ icon }}" aria-hidden="true"></i>
+        <span>{{ label }}</span>
+      </div>
+      <a class="dropdown-item echo-download-format" href="{{ url_for(csv_endpoint) }}"
+        aria-label="{{ _('Download') }} {{ label }} (CSV)" title="{{ dataset }}.csv"
+        translate="no">CSV</a>
+      <a class="dropdown-item echo-download-format echo-download-excel"
+        href="{{ url_for('web.download_canonical_xlsx', dataset=dataset) }}"
+        aria-label="{{ _('Download') }} {{ label }} (XLSX)" title="{{ dataset }}.xlsx"
+        translate="no">XLSX</a>
+    </li>
+    {% endfor %}
+    <li><hr class="dropdown-divider echo-download-divider"></li>
+    <li class="echo-download-bundle">
+      <a class="dropdown-item echo-download-all" href="{{ url_for('web.download_canonical_zip') }}">
+        <i class="bi bi-file-zip" aria-hidden="true"></i>
+        <span class="echo-download-bundle-label">
+          <span class="fw-semibold">{{ _('All canonical (zip)') }}</span>
+          <span class="echo-download-hint">{{ _('Complete dataset and reference tables') }}</span>
+        </span>
+        <span class="echo-download-zip-tag" translate="no">ZIP</span>
+      </a>
+    </li>
+  </ul>
+</div>
