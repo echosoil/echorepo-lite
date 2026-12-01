@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-20 12:00+0000\n"
+"POT-Creation-Date: 2026-12-01 15:46+0000\n"
 "PO-Revision-Date: 2025-10-29 13:21+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: pl\n"
@@ -17,7 +17,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: echorepo/i18n.py:108
 #, python-brace-format
@@ -69,17 +69,17 @@ msgstr "Czysto"
 msgid "Export filtered ({n})"
 msgstr "Eksport filtrowany ({n})"
 
-#: echorepo/i18n.py:120 echorepo/templates/explore.html:131 static/js/map.js:1979
+#: echorepo/i18n.py:120 echorepo/templates/explore.html:143 static/js/map.js:2001
 msgid "Date"
 msgstr "Data"
 
-#: echorepo/i18n.py:121 static/js/map.js:1984
+#: echorepo/i18n.py:121 static/js/map.js:2006
 msgid "QR code"
 msgstr "Kod QR"
 
-#: echorepo/i18n.py:122 echorepo/i18n.py:148 echorepo/templates/explore.html:104
-#: echorepo/templates/results.html:847 echorepo/templates/search.html:90
-#: static/js/map.js:1989
+#: echorepo/i18n.py:122 echorepo/i18n.py:149 echorepo/templates/explore.html:116
+#: echorepo/templates/results.html:779 echorepo/templates/search.html:94
+#: static/js/map.js:2011
 msgid "pH"
 msgstr "p H"
 
@@ -87,27 +87,27 @@ msgstr "p H"
 msgid "Colour"
 msgstr "Kolor"
 
-#: echorepo/i18n.py:124 static/js/map.js:1994
+#: echorepo/i18n.py:124 static/js/map.js:2016
 msgid "Soil organic matter"
 msgstr "Substancja organiczna gleby"
 
-#: echorepo/i18n.py:125 static/js/map.js:2008
+#: echorepo/i18n.py:125 static/js/map.js:2030
 msgid "Structure"
 msgstr "Struktura"
 
-#: echorepo/i18n.py:126 static/js/map.js:2013
+#: echorepo/i18n.py:126 static/js/map.js:2035
 msgid "Earthworms"
 msgstr "Robaki ziemne"
 
-#: echorepo/i18n.py:127 static/js/map.js:2018
+#: echorepo/i18n.py:127 static/js/map.js:2040
 msgid "Plastic"
 msgstr "Plastikowe"
 
-#: echorepo/i18n.py:128 static/js/map.js:2023
+#: echorepo/i18n.py:128 static/js/map.js:2045
 msgid "Debris"
 msgstr "Odpady"
 
-#: echorepo/i18n.py:129 static/js/map.js:2028
+#: echorepo/i18n.py:129 static/js/map.js:2050
 msgid "Contamination"
 msgstr "Zanieczyszczenie"
 
@@ -119,201 +119,205 @@ msgstr "Metale"
 msgid "Elemental concentrations"
 msgstr "Stężenia elementarne"
 
-#: echorepo/i18n.py:132
+#: echorepo/i18n.py:132 static/js/map.js:1856
+msgid "English translation"
+msgstr "Tłumaczenie w języku angielskim"
+
+#: echorepo/i18n.py:133
 msgid "Draw a rectangle"
 msgstr "Narysuj prostokąt"
 
-#: echorepo/i18n.py:133
+#: echorepo/i18n.py:134
 msgid "Click and drag to draw a rectangle."
 msgstr "Kliknij i przeciągnij, aby narysować prostokąt."
 
-#: echorepo/i18n.py:134 static/js/map.js:3338
+#: echorepo/i18n.py:135 static/js/map.js:3367
 msgid "Cancel drawing"
 msgstr "Anuluj rysowanie"
 
-#: echorepo/i18n.py:135 static/js/map.js:3339
+#: echorepo/i18n.py:136 static/js/map.js:3368
 msgid "Cancel"
 msgstr "Anuluj"
 
-#: echorepo/i18n.py:136 static/js/map.js:3343
+#: echorepo/i18n.py:137 static/js/map.js:3372
 msgid "Delete last point"
 msgstr "Usuń ostatni punkt"
 
-#: echorepo/i18n.py:137 static/js/map.js:1387
+#: echorepo/i18n.py:138 static/js/map.js:1387
 msgid "Street map"
 msgstr "Mapa ulic"
 
-#: echorepo/i18n.py:138 static/js/map.js:1388
+#: echorepo/i18n.py:139 static/js/map.js:1388
 msgid "Satellite"
 msgstr "Satelitarne"
 
-#: echorepo/i18n.py:139 static/js/map.js:1266 static/js/map.js:1392
+#: echorepo/i18n.py:140 static/js/map.js:1266 static/js/map.js:1392
 msgid "Biogeographical regions"
 msgstr "Regiony biogeograficzne"
 
-#: echorepo/i18n.py:140 static/js/map.js:1395
+#: echorepo/i18n.py:141 static/js/map.js:1395
 msgid "LOESS soil observations"
 msgstr "LOESS obserwacji gleby"
 
-#: echorepo/i18n.py:142
+#: echorepo/i18n.py:143
 msgid "Dry soil"
 msgstr "Sucha gleba"
 
-#: echorepo/i18n.py:143
+#: echorepo/i18n.py:144
 msgid "Wet soil"
 msgstr "Gleba mokra"
 
-#: echorepo/i18n.py:144
+#: echorepo/i18n.py:145
 msgid "Erosion"
 msgstr "Erozja"
 
-#: echorepo/i18n.py:145
+#: echorepo/i18n.py:146
 msgid "Sealed soil"
 msgstr "Uszczelniona gleba"
 
-#: echorepo/i18n.py:146
+#: echorepo/i18n.py:147
 msgid "Soil degradation"
 msgstr "Degradacja gleby"
 
-#: echorepo/i18n.py:147
+#: echorepo/i18n.py:148
 msgid "Loss of organic matter"
 msgstr "Utrata materii organicznej"
 
-#: echorepo/i18n.py:149
+#: echorepo/i18n.py:150 echorepo/templates/partials/canonical_download_menu.html:6
 msgid "Biodiversity"
 msgstr "Różnorodność biologiczna"
 
-#: echorepo/i18n.py:150
+#: echorepo/i18n.py:151
 msgid "Other/uncategorized"
 msgstr "Pozostałe / nieskategoryzowane"
 
-#: echorepo/i18n.py:151 static/js/loess_overlay.js:112
+#: echorepo/i18n.py:152 static/js/loess_overlay.js:112
 #, python-brace-format
 msgid "LOESS · {category}"
 msgstr "LOESS ·{category}"
 
-#: echorepo/i18n.py:152 static/js/loess_overlay.js:115
+#: echorepo/i18n.py:153 static/js/loess_overlay.js:115
 msgid "Place"
 msgstr "Miejsce"
 
-#: echorepo/i18n.py:153 echorepo/templates/explore.html:114
-#: echorepo/templates/results.html:841 echorepo/templates/search.html:19
-#: echorepo/templates/search.html:89 static/js/loess_overlay.js:116
+#: echorepo/i18n.py:154 echorepo/templates/explore.html:126
+#: echorepo/templates/results.html:773 echorepo/templates/search.html:19
+#: echorepo/templates/search.html:93 static/js/loess_overlay.js:116
 msgid "Country"
 msgstr "Kraj"
 
-#: echorepo/i18n.py:154 static/js/loess_overlay.js:117
+#: echorepo/i18n.py:155 static/js/loess_overlay.js:117
 msgid "Observed"
 msgstr "Obserwowane"
 
-#: echorepo/i18n.py:155 static/js/loess_overlay.js:118
+#: echorepo/i18n.py:156 static/js/loess_overlay.js:118
 msgid "Affected radius"
 msgstr "Promień dotknięty"
 
-#: echorepo/i18n.py:156 static/js/loess_overlay.js:120
+#: echorepo/i18n.py:157 static/js/loess_overlay.js:120
 msgid "Description"
 msgstr "Opis"
 
-#: echorepo/i18n.py:157 static/js/loess_overlay.js:121
+#: echorepo/i18n.py:158 static/js/loess_overlay.js:121
 msgid "Potential cause"
 msgstr "Potencjalna przyczyna"
 
-#: echorepo/i18n.py:158 static/js/loess_overlay.js:122
+#: echorepo/i18n.py:159 static/js/loess_overlay.js:122
 msgid "Category (original)"
 msgstr "Kategoria (oryginał)"
 
-#: echorepo/i18n.py:159 static/js/loess_overlay.js:123
+#: echorepo/i18n.py:160 static/js/loess_overlay.js:123
 msgid "Review status"
 msgstr "Status przeglądu"
 
-#: echorepo/i18n.py:160 static/js/loess_overlay.js:125
+#: echorepo/i18n.py:161 static/js/loess_overlay.js:125
 msgid "Accepted"
 msgstr "Przyjęte"
 
-#: echorepo/i18n.py:161 static/js/loess_overlay.js:126
+#: echorepo/i18n.py:162 static/js/loess_overlay.js:126
 msgid "LOESS observation ID"
 msgstr "Identyfikator obserwacji LOESS"
 
-#: echorepo/i18n.py:162 static/js/loess_overlay.js:92
+#: echorepo/i18n.py:163 static/js/loess_overlay.js:92
 msgid "Open larger LOESS photograph"
 msgstr "Otwórz większą fotografię LOESS"
 
-#: echorepo/i18n.py:163 static/js/loess_overlay.js:95
+#: echorepo/i18n.py:164 static/js/loess_overlay.js:95
 msgid "Photograph supplied with the LOESS soil observation"
 msgstr "Fotografia dostarczona wraz z obserwacją gleby LOESS"
 
-#: echorepo/i18n.py:164 static/js/loess_overlay.js:101
+#: echorepo/i18n.py:165 static/js/loess_overlay.js:101
 msgid "Photograph from LOESS · Click to enlarge"
 msgstr "Kliknij, aby powiększyć"
 
-#: echorepo/i18n.py:165 static/js/loess_overlay.js:130
+#: echorepo/i18n.py:166 static/js/loess_overlay.js:130
 msgid "Citizen-reported soil condition · Source: "
 msgstr "Stan gleby zgłaszany przez obywateli · Źródło:"
 
-#: echorepo/i18n.py:166 static/js/loess_overlay.js:135
+#: echorepo/i18n.py:167 static/js/loess_overlay.js:135
 msgid "LOESS Soil Map"
 msgstr "LOESS Mapa gleby"
 
-#: echorepo/i18n.py:167 static/js/loess_overlay.js:212
+#: echorepo/i18n.py:168 static/js/loess_overlay.js:212
 #, python-brace-format
 msgid "LOESS: {category}"
 msgstr "LOESS: {category}"
 
-#: echorepo/i18n.py:168 static/js/loess_overlay.js:239
+#: echorepo/i18n.py:169 static/js/loess_overlay.js:239
 #, python-brace-format
 msgid "LOESS observations ({n})"
 msgstr "Obserwacje LOESS ({n})"
 
-#: echorepo/i18n.py:169 static/js/loess_overlay.js:261
+#: echorepo/i18n.py:170 static/js/loess_overlay.js:261
 msgid "Circle radius = reported affected area (m), not location uncertainty."
 msgstr "Promień okręgu = zgłaszany obszar (m), nie niepewność lokalizacji."
 
-#: echorepo/i18n.py:170 static/js/loess_overlay.js:290
+#: echorepo/i18n.py:171 static/js/loess_overlay.js:290
 msgid "No geolocated LOESS observations in the supplied GeoJSON."
 msgstr "Brak geolokalizacji obserwacji LOESS w dostarczonym GeoJSON."
 
-#: echorepo/i18n.py:171 static/js/loess_overlay.js:298
+#: echorepo/i18n.py:172 static/js/loess_overlay.js:298
 #, python-brace-format
 msgid "LOESS unavailable: {error}"
 msgstr "LOESS niedostępny:{error}"
 
-#: echorepo/i18n.py:172 static/js/map.js:3946
+#: echorepo/i18n.py:173 static/js/map.js:3975
 msgid "Loading samples..."
 msgstr "Ładowanie próbek..."
 
-#: echorepo/i18n.py:173 static/js/map.js:3947
+#: echorepo/i18n.py:174 static/js/map.js:3976
 msgid "Fetching visible map area"
 msgstr "Położenie widocznej powierzchni mapy"
 
-#: echorepo/i18n.py:174
+#: echorepo/i18n.py:175
 msgid "Selection export to a file"
 msgstr "Wybór eksportu do pliku"
 
-#: echorepo/i18n.py:175
+#: echorepo/i18n.py:176
 msgid "Selection export"
 msgstr "Wywóz z wyboru"
 
-#: echorepo/i18n.py:176
+#: echorepo/i18n.py:177
 msgid "Use selection tool"
 msgstr "Użyj narzędzia wyboru"
 
-#: echorepo/i18n.py:177
+#: echorepo/i18n.py:178
 msgid "to draw one or more areas"
 msgstr "narysować jeden lub więcej obszarów"
 
-#: echorepo/i18n.py:178
+#: echorepo/i18n.py:179
 msgid "Export selection"
 msgstr "Wybór eksportu"
 
-#: echorepo/i18n.py:179
+#: echorepo/i18n.py:180
 msgid "Clear selection"
 msgstr "Wyczyść zaznaczenie"
 
-#: echorepo/i18n.py:180
+#: echorepo/i18n.py:181
 msgid "Loading sample details..."
 msgstr "Wczytywanie szczegółów próbki..."
 
-#: echorepo/i18n.py:182 static/js/map.js:1611
+#: echorepo/i18n.py:183 static/js/map.js:1611
 msgid "Percentage values (%) can be converted to mg/kg by multiplying by 10000."
 msgstr ""
 "Wartości procentowe (%) można przeliczyć na mg / kg przez pomnożenie przez "
@@ -351,99 +355,99 @@ msgstr "ECHOREpo - próbki gleby naukowej w ramach projektu ECHO finansowanego p
 msgid "Access and download your soil samples. Part of the EU-funded ECHO project."
 msgstr "Dostęp i pobieranie próbek gleby. Część projektu ECHO finansowanego przez UE."
 
-#: echorepo/templates/base.html:179
+#: echorepo/templates/base.html:183
 msgid "Skip to content"
 msgstr "Przejdź do treści"
 
-#: echorepo/templates/base.html:185
+#: echorepo/templates/base.html:189
 msgid "Primary"
 msgstr "Pierwotne"
 
-#: echorepo/templates/base.html:188
+#: echorepo/templates/base.html:192
 msgid "ECHOrepo logo"
 msgstr "Logo ECHOREPO"
 
-#: echorepo/templates/base.html:194
+#: echorepo/templates/base.html:198
 msgid "Toggle navigation"
 msgstr "Włączenie / wyłączenie nawigacji"
 
-#: echorepo/templates/base.html:201
+#: echorepo/templates/base.html:205
 msgid "About"
 msgstr "O"
 
-#: echorepo/templates/base.html:203
+#: echorepo/templates/base.html:207
 msgid "For Participants"
 msgstr "Dla uczestników"
 
-#: echorepo/templates/base.html:205
+#: echorepo/templates/base.html:209
 msgid "Partners"
 msgstr "Partnerzy"
 
-#: echorepo/templates/base.html:207
+#: echorepo/templates/base.html:211
 msgid "News & Events"
 msgstr "Wiadomości i wydarzenia"
 
-#: echorepo/templates/base.html:210
+#: echorepo/templates/base.html:214
 msgid "Resources"
 msgstr "Zasoby"
 
-#: echorepo/templates/base.html:213
+#: echorepo/templates/base.html:217
 msgid "Media Kit"
 msgstr "Zestaw multimedialny"
 
-#: echorepo/templates/base.html:215
+#: echorepo/templates/base.html:219
 msgid "Publications"
 msgstr "Publikacje"
 
-#: echorepo/templates/base.html:217
+#: echorepo/templates/base.html:221
 msgid "Newsletter Archive"
 msgstr "Archiwum biuletynu"
 
-#: echorepo/templates/base.html:218
+#: echorepo/templates/base.html:222
 msgid "Zenodo Publications"
 msgstr "Publikacje Zenodo"
 
-#: echorepo/templates/base.html:233
+#: echorepo/templates/base.html:237
 msgid "Change language"
 msgstr "Zmień język"
 
-#: echorepo/templates/base.html:253
+#: echorepo/templates/base.html:257
 msgid "Logged in as"
 msgstr "Zalogowane jako"
 
-#: echorepo/templates/base.html:259
+#: echorepo/templates/base.html:263
 msgid "Logout"
 msgstr "Wyloguj"
 
-#: echorepo/templates/base.html:263
+#: echorepo/templates/base.html:267
 msgid "Sign in"
 msgstr "Podpisz"
 
-#: echorepo/templates/base.html:281
+#: echorepo/templates/base.html:285
 msgid "Close"
 msgstr "Zamknij"
 
-#: echorepo/templates/base.html:293
+#: echorepo/templates/base.html:297
 msgid "ECHOrepo is part of the EU- and UKRI-funded"
 msgstr "ECHOREPO jest częścią UE - i UKRI-"
 
-#: echorepo/templates/base.html:293
+#: echorepo/templates/base.html:297
 msgid "project"
 msgstr "projekt"
 
-#: echorepo/templates/base.html:295
+#: echorepo/templates/base.html:299
 msgid "Need help?"
 msgstr "Potrzebujesz pomocy?"
 
-#: echorepo/templates/base.html:303
+#: echorepo/templates/base.html:307
 msgid "Funded by UK Research and Innovation (UKRI)"
 msgstr "Finansowane przez UK Research and Innovation (UKRI)"
 
-#: echorepo/templates/base.html:309
+#: echorepo/templates/base.html:313
 msgid "Co-funded by the European Union"
 msgstr "Współfinansowane przez Unię Europejską"
 
-#: echorepo/templates/base.html:313
+#: echorepo/templates/base.html:317
 msgid "Funded by the European Union and UK Research and Innovation"
 msgstr ""
 "Finansowane przez Unię Europejską i Zjednoczone Królestwo w zakresie badań i "
@@ -468,7 +472,7 @@ msgstr "Nie znaleziono pliku kwestii współrzędnych:"
 
 #: echorepo/templates/coordinate_issues.html:25
 #: echorepo/templates/coordinate_issues.html:134 echorepo/templates/search.html:11
-#: echorepo/templates/search.html:87
+#: echorepo/templates/search.html:91
 msgid "Sample / QR"
 msgstr "Próbka / QR"
 
@@ -486,8 +490,8 @@ msgstr "Typ wydania"
 msgid "Any issue"
 msgstr "Wszelkie problemy"
 
-#: echorepo/templates/coordinate_issues.html:48 echorepo/templates/explore.html:88
-#: echorepo/templates/search.html:73
+#: echorepo/templates/coordinate_issues.html:48 echorepo/templates/explore.html:100
+#: echorepo/templates/search.html:77
 msgid "Search"
 msgstr "Szukaj"
 
@@ -585,13 +589,13 @@ msgstr "Użytkownik"
 
 #: echorepo/templates/coordinate_issues.html:136
 #: echorepo/templates/coordinate_issues.html:167 echorepo/templates/issues.html:31
-#: echorepo/templates/issues.html:77 echorepo/templates/search.html:91
+#: echorepo/templates/issues.html:77 echorepo/templates/search.html:95
 msgid "Lat"
 msgstr "Sztab"
 
 #: echorepo/templates/coordinate_issues.html:137
 #: echorepo/templates/coordinate_issues.html:176 echorepo/templates/issues.html:32
-#: echorepo/templates/issues.html:78 echorepo/templates/search.html:92
+#: echorepo/templates/issues.html:78 echorepo/templates/search.html:96
 msgid "Lon"
 msgstr "Lon"
 
@@ -621,8 +625,8 @@ msgstr "Kraj OK?"
 msgid "Save"
 msgstr "Zapisz"
 
-#: echorepo/templates/coordinate_issues.html:154 echorepo/templates/search.html:105
-#: echorepo/templates/search.html:106
+#: echorepo/templates/coordinate_issues.html:154 echorepo/templates/search.html:109
+#: echorepo/templates/search.html:110
 msgid "Show this sample on map"
 msgstr "Pokaż tę próbkę na mapie"
 
@@ -701,15 +705,15 @@ msgstr "Read- only"
 msgid "No coordinate issues for these filters."
 msgstr "Brak problemów z koordynacją tych filtrów."
 
-#: echorepo/templates/coordinate_issues.html:273 echorepo/templates/search.html:135
+#: echorepo/templates/coordinate_issues.html:273 echorepo/templates/search.html:139
 msgid "Showing page"
 msgstr "Wyświetlanie strony"
 
-#: echorepo/templates/coordinate_issues.html:273 echorepo/templates/search.html:135
+#: echorepo/templates/coordinate_issues.html:273 echorepo/templates/search.html:139
 msgid "of"
 msgstr "z"
 
-#: echorepo/templates/coordinate_issues.html:274 echorepo/templates/search.html:136
+#: echorepo/templates/coordinate_issues.html:274 echorepo/templates/search.html:140
 msgid "results"
 msgstr "wyniki"
 
@@ -717,58 +721,74 @@ msgstr "wyniki"
 msgid "ECHOrepo — Explore"
 msgstr "ECHOREPO - Poznaj"
 
-#: echorepo/templates/explore.html:71
+#: echorepo/templates/explore.html:83
 msgid "Explore the map"
 msgstr "Poznaj mapę"
 
-#: echorepo/templates/explore.html:74
+#: echorepo/templates/explore.html:86
 msgid "Sign in to export data and access your personal samples."
 msgstr "Zaloguj się, aby eksportować dane i uzyskać dostęp do próbek osobistych."
 
-#: echorepo/templates/explore.html:82
+#: echorepo/templates/explore.html:94
 msgid "Download dataset from Zenodo"
 msgstr "Pobierz zbiór danych z Zenodo"
 
-#: echorepo/templates/explore.html:94 echorepo/templates/results.html:547
+#: echorepo/templates/explore.html:106 echorepo/templates/results.html:547
 msgid "Mobile version"
 msgstr "Wersja mobilna"
 
-#: echorepo/templates/explore.html:97 echorepo/templates/results.html:553
+#: echorepo/templates/explore.html:109 echorepo/templates/results.html:553
 msgid "Desktop version"
 msgstr "Wersja pulpitu"
 
-#: echorepo/templates/explore.html:107 echorepo/templates/results.html:850
+#: echorepo/templates/explore.html:119 echorepo/templates/search.html:40
+msgid "pH min"
+msgstr "p H min"
+
+#: echorepo/templates/explore.html:119 echorepo/templates/results.html:782
 msgid "min"
 msgstr "min"
 
-#: echorepo/templates/explore.html:112 echorepo/templates/results.html:855
+#: echorepo/templates/explore.html:124 echorepo/templates/search.html:45
+msgid "pH max"
+msgstr "p H max"
+
+#: echorepo/templates/explore.html:124 echorepo/templates/results.html:787
 msgid "max"
 msgstr "max"
 
-#: echorepo/templates/explore.html:117 echorepo/templates/results.html:844
+#: echorepo/templates/explore.html:129 echorepo/templates/results.html:776
 #: echorepo/templates/search.html:21 static/js/map.js:354
 msgid "Any country"
 msgstr "Każdy kraj"
 
-#: echorepo/templates/explore.html:121 echorepo/templates/results.html:827
+#: echorepo/templates/explore.html:133 echorepo/templates/results.html:759
 #: echorepo/templates/search.html:29
 msgid "Biogeographical region"
 msgstr "Region biogeograficzny"
 
-#: echorepo/templates/explore.html:125 echorepo/templates/results.html:830
+#: echorepo/templates/explore.html:137 echorepo/templates/results.html:762
 #: echorepo/templates/search.html:31
 msgid "Any region"
 msgstr "Każdy region"
 
-#: echorepo/templates/explore.html:140 echorepo/templates/results.html:858
+#: echorepo/templates/explore.html:145 echorepo/templates/search.html:54
+msgid "Date from"
+msgstr "Data"
+
+#: echorepo/templates/explore.html:149 echorepo/templates/search.html:59
+msgid "Date to"
+msgstr "Data"
+
+#: echorepo/templates/explore.html:152 echorepo/templates/results.html:790
 msgid "Apply"
 msgstr "Zastosuj"
 
-#: echorepo/templates/explore.html:145 echorepo/templates/results.html:863
+#: echorepo/templates/explore.html:157 echorepo/templates/results.html:795
 msgid "Export filtered (0)"
 msgstr "Eksport filtrowany (0)"
 
-#: echorepo/templates/explore.html:151
+#: echorepo/templates/explore.html:163
 msgid "Copy view link"
 msgstr "Kopiuj link widoku"
 
@@ -1093,31 +1113,25 @@ msgstr ""
 "\n"
 "Później."
 
-#: echorepo/templates/results.html:760
-msgid "Download"
-msgstr "Pobierz"
-
-#: echorepo/templates/results.html:766
-msgid "Canonical exports"
-msgstr "Eksport kanoniczny"
-
-#: echorepo/templates/results.html:812
-msgid "All canonical (zip)"
-msgstr "Wszystkie kanoniczne (zip)"
-
-#: echorepo/templates/results.html:858
+#: echorepo/templates/results.html:790
 msgid "Apply map filters"
 msgstr "Zastosuj filtry map"
 
-#: echorepo/templates/results.html:861
+#: echorepo/templates/results.html:793
 msgid "Export rows matching current map filters"
 msgstr "Eksportuj wiersze pasujące do aktualnych filtrów map"
 
-#: echorepo/templates/results.html:902
+#: echorepo/templates/results.html:812
+msgid "Hover over marked text or select it to reveal the English translation."
+msgstr ""
+"Hover nad zaznaczonym tekstem lub wybierz go, aby ujawnić tłumaczenie "
+"angielskie."
+
+#: echorepo/templates/results.html:840
 msgid "Privacy information"
 msgstr "Informacje o prywatności"
 
-#: echorepo/templates/results.html:956
+#: echorepo/templates/results.html:894
 msgid ""
 "I have read the privacy information above and I consent to the processing of "
 "my personal data for\n"
@@ -1129,60 +1143,44 @@ msgstr ""
 "\n"
 "Ten projekt."
 
-#: echorepo/templates/results.html:972
+#: echorepo/templates/results.html:910
 msgid "Accept and continue"
 msgstr "Zaakceptuj i kontynuuj"
 
-#: echorepo/templates/results.html:1728
+#: echorepo/templates/results.html:1666
 msgid "Show on map"
 msgstr "Pokaż na mapie"
 
-#: echorepo/templates/results.html:1754 echorepo/templates/results.html:1802
-#: echorepo/templates/results.html:1820
+#: echorepo/templates/results.html:1692 echorepo/templates/results.html:1740
+#: echorepo/templates/results.html:1758
 msgid "Could not locate this sample on the map."
 msgstr "Nie można znaleźć tej próbki na mapie."
 
-#: echorepo/templates/search.html:40
-msgid "pH min"
-msgstr "p H min"
-
-#: echorepo/templates/search.html:45
-msgid "pH max"
-msgstr "p H max"
-
-#: echorepo/templates/search.html:54
-msgid "Date from"
-msgstr "Data"
-
-#: echorepo/templates/search.html:59
-msgid "Date to"
-msgstr "Data"
-
-#: echorepo/templates/search.html:67
+#: echorepo/templates/search.html:67 echorepo/templates/search.html:71
 msgid "Export current search"
 msgstr "Eksportuj bieżące wyszukiwanie"
 
-#: echorepo/templates/search.html:70
+#: echorepo/templates/search.html:74
 msgid "Sign in to export results as ZIP."
 msgstr "Zaloguj się na wyniki eksportu jako ZIP."
 
-#: echorepo/templates/search.html:86
+#: echorepo/templates/search.html:90
 msgid "Map"
 msgstr "Mapa"
 
-#: echorepo/templates/search.html:88
+#: echorepo/templates/search.html:92
 msgid "Timestamp"
 msgstr "Znacznik czasu"
 
-#: echorepo/templates/search.html:93
+#: echorepo/templates/search.html:97
 msgid "Collected by"
 msgstr "Kolekcjonowane"
 
-#: echorepo/templates/search.html:123
+#: echorepo/templates/search.html:127
 msgid "No results for these filters."
 msgstr "Brak wyników dla tych filtrów."
 
-#: echorepo/templates/search.html:138
+#: echorepo/templates/search.html:142
 msgid "Search results pages"
 msgstr "Strona wyników wyszukiwania"
 
@@ -1263,6 +1261,40 @@ msgstr "Sugerowane odniesienie"
 msgid "No Zenodo publications have been logged yet."
 msgstr "Nie zarejestrowano jeszcze żadnych publikacji Zenodo."
 
+#: echorepo/templates/partials/canonical_download_menu.html:3
+msgid "Soil samples"
+msgstr "Próbki gleby"
+
+#: echorepo/templates/partials/canonical_download_menu.html:4
+msgid "Sample images"
+msgstr "Przykładowe obrazy"
+
+#: echorepo/templates/partials/canonical_download_menu.html:5
+msgid "Laboratory measurements"
+msgstr "Pomiary laboratoryjne"
+
+#: echorepo/templates/partials/canonical_download_menu.html:11
+#: echorepo/templates/partials/canonical_download_menu.html:25
+#: echorepo/templates/partials/canonical_download_menu.html:29
+msgid "Download"
+msgstr "Pobierz"
+
+#: echorepo/templates/partials/canonical_download_menu.html:15
+msgid "Canonical exports"
+msgstr "Eksport kanoniczny"
+
+#: echorepo/templates/partials/canonical_download_menu.html:16
+msgid "Choose a dataset and file format."
+msgstr "Wybierz zbiór danych i format pliku."
+
+#: echorepo/templates/partials/canonical_download_menu.html:38
+msgid "All canonical (zip)"
+msgstr "Wszystkie kanoniczne (zip)"
+
+#: echorepo/templates/partials/canonical_download_menu.html:39
+msgid "Complete dataset and reference tables"
+msgstr "Kompletny zestaw danych i tabele odniesienia"
+
 #: echorepo/templates/partials/loess_map_attribution.html:11
 msgid "EU Mission “A Soil Deal for Europe”"
 msgstr "Misja UE \"Umowa o glebie dla Europy\""
@@ -1318,12 +1350,12 @@ msgstr "Link skopiowany do schowka"
 msgid "Copy this link:"
 msgstr "Kopiuj ten link:"
 
-#: static/js/map.js:921 static/js/map.js:3713
+#: static/js/map.js:921 static/js/map.js:3742
 #, python-brace-format
 msgid "Export filtered (${n})"
 msgstr "Eksportuj filtrowane (${n})"
 
-#: static/js/map.js:931 static/js/map.js:3501
+#: static/js/map.js:931 static/js/map.js:3530
 msgid "Release mouse to finish drawing."
 msgstr "Zwolnij mysz, aby zakończyć rysunek."
 
@@ -1343,65 +1375,65 @@ msgstr ""
 msgid "Unit conversion help"
 msgstr "Pomoc w konwersji jednostek"
 
-#: static/js/map.js:2003
+#: static/js/map.js:2025
 msgid "Texture"
 msgstr "Tekst"
 
-#: static/js/map.js:2038
+#: static/js/map.js:2065
 msgid "Observations"
 msgstr "Uwagi"
 
-#: static/js/map.js:2677 static/js/map.js:4068
+#: static/js/map.js:2705 static/js/map.js:4097
 msgid "Loading map data..."
 msgstr "Wczytywanie danych map..."
 
-#: static/js/map.js:2681
+#: static/js/map.js:2709
 msgid "Please wait"
 msgstr "Proszę poczekać"
 
-#: static/js/map.js:2960
+#: static/js/map.js:2988
 msgid "Loading..."
 msgstr "Ładowanie..."
 
-#: static/js/map.js:3331
+#: static/js/map.js:3360
 msgid "Draw selection rectangle"
 msgstr "Rysuj prostokąt wyboru"
 
-#: static/js/map.js:3342
+#: static/js/map.js:3371
 msgid "Delete last point drawn"
 msgstr "Usuń ostatni punkt"
 
-#: static/js/map.js:3350
+#: static/js/map.js:3379
 msgid "Click and drag to draw a selection rectangle. You can draw more than one."
 msgstr ""
 "Kliknij i przeciągnij, aby narysować prostokąt wyboru. Możesz narysować "
 "więcej niż jedną."
 
-#: static/js/map.js:3356
+#: static/js/map.js:3385
 msgid "Release mouse to add this rectangle to the selection."
 msgstr "Zwolnij mysz, aby dodać ten prostokąt do wyboru."
 
-#: static/js/map.js:3437
+#: static/js/map.js:3466
 msgid "No selected samples to export."
 msgstr "Brak wybranych próbek do wywozu."
 
-#: static/js/map.js:3783
+#: static/js/map.js:3812
 msgid "Please sign in to export data."
 msgstr "Proszę zalogować się do eksportu danych."
 
-#: static/js/map.js:3854
+#: static/js/map.js:3883
 msgid "Loading sample..."
 msgstr "Ładowanie próbki..."
 
-#: static/js/map.js:4000
+#: static/js/map.js:4029
 msgid "Rendering markers..."
 msgstr "Markery renderujące..."
 
-#: static/js/map.js:4001
+#: static/js/map.js:4030
 msgid "Building clusters and popups"
 msgstr "Klastry i populacje"
 
-#: static/js/map.js:4069
+#: static/js/map.js:4098
 msgid "Preparing map"
 msgstr "Przygotowanie mapy"
 

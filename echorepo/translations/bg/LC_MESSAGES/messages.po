@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-20 12:00+0000\n"
+"POT-Creation-Date: 2026-12-01 15:46+0000\n"
 "PO-Revision-Date: 2026-08-22 16:23+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bg\n"
@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: echorepo/i18n.py:108
 #, python-brace-format
@@ -68,17 +68,17 @@ msgstr "Изчистване"
 msgid "Export filtered ({n})"
 msgstr "Изнасяне на филтъра ({n})"
 
-#: echorepo/i18n.py:120 echorepo/templates/explore.html:131 static/js/map.js:1979
+#: echorepo/i18n.py:120 echorepo/templates/explore.html:143 static/js/map.js:2001
 msgid "Date"
 msgstr "Дата"
 
-#: echorepo/i18n.py:121 static/js/map.js:1984
+#: echorepo/i18n.py:121 static/js/map.js:2006
 msgid "QR code"
 msgstr "QR код"
 
-#: echorepo/i18n.py:122 echorepo/i18n.py:148 echorepo/templates/explore.html:104
-#: echorepo/templates/results.html:847 echorepo/templates/search.html:90
-#: static/js/map.js:1989
+#: echorepo/i18n.py:122 echorepo/i18n.py:149 echorepo/templates/explore.html:116
+#: echorepo/templates/results.html:779 echorepo/templates/search.html:94
+#: static/js/map.js:2011
 msgid "pH"
 msgstr "pH"
 
@@ -86,27 +86,27 @@ msgstr "pH"
 msgid "Colour"
 msgstr "Цвят"
 
-#: echorepo/i18n.py:124 static/js/map.js:1994
+#: echorepo/i18n.py:124 static/js/map.js:2016
 msgid "Soil organic matter"
 msgstr "Почвена органична материя"
 
-#: echorepo/i18n.py:125 static/js/map.js:2008
+#: echorepo/i18n.py:125 static/js/map.js:2030
 msgid "Structure"
 msgstr "Структура"
 
-#: echorepo/i18n.py:126 static/js/map.js:2013
+#: echorepo/i18n.py:126 static/js/map.js:2035
 msgid "Earthworms"
 msgstr "Земни червеи"
 
-#: echorepo/i18n.py:127 static/js/map.js:2018
+#: echorepo/i18n.py:127 static/js/map.js:2040
 msgid "Plastic"
 msgstr "Пластмасови"
 
-#: echorepo/i18n.py:128 static/js/map.js:2023
+#: echorepo/i18n.py:128 static/js/map.js:2045
 msgid "Debris"
 msgstr "Дебри"
 
-#: echorepo/i18n.py:129 static/js/map.js:2028
+#: echorepo/i18n.py:129 static/js/map.js:2050
 msgid "Contamination"
 msgstr "Замърсяване"
 
@@ -118,203 +118,207 @@ msgstr "Метали"
 msgid "Elemental concentrations"
 msgstr "Елементарни концентрации"
 
-#: echorepo/i18n.py:132
+#: echorepo/i18n.py:132 static/js/map.js:1856
+msgid "English translation"
+msgstr "Английски превод"
+
+#: echorepo/i18n.py:133
 msgid "Draw a rectangle"
 msgstr "Показване на правоъгълник"
 
-#: echorepo/i18n.py:133
+#: echorepo/i18n.py:134
 msgid "Click and drag to draw a rectangle."
 msgstr "Щракнете и плъзнете, за да нарисувате правоъгълник."
 
-#: echorepo/i18n.py:134 static/js/map.js:3338
+#: echorepo/i18n.py:135 static/js/map.js:3367
 msgid "Cancel drawing"
 msgstr "Отмяна на чертежа"
 
-#: echorepo/i18n.py:135 static/js/map.js:3339
+#: echorepo/i18n.py:136 static/js/map.js:3368
 msgid "Cancel"
 msgstr "Отмяна"
 
-#: echorepo/i18n.py:136 static/js/map.js:3343
+#: echorepo/i18n.py:137 static/js/map.js:3372
 msgid "Delete last point"
 msgstr "Изтриване на последната точка"
 
-#: echorepo/i18n.py:137 static/js/map.js:1387
+#: echorepo/i18n.py:138 static/js/map.js:1387
 msgid "Street map"
 msgstr "Улична карта"
 
-#: echorepo/i18n.py:138 static/js/map.js:1388
+#: echorepo/i18n.py:139 static/js/map.js:1388
 msgid "Satellite"
 msgstr "Сателит"
 
-#: echorepo/i18n.py:139 static/js/map.js:1266 static/js/map.js:1392
+#: echorepo/i18n.py:140 static/js/map.js:1266 static/js/map.js:1392
 msgid "Biogeographical regions"
 msgstr "Биогеографски райони"
 
-#: echorepo/i18n.py:140 static/js/map.js:1395
+#: echorepo/i18n.py:141 static/js/map.js:1395
 msgid "LOESS soil observations"
 msgstr "Почвени наблюдения"
 
-#: echorepo/i18n.py:142
+#: echorepo/i18n.py:143
 msgid "Dry soil"
 msgstr "Суха почва"
 
-#: echorepo/i18n.py:143
+#: echorepo/i18n.py:144
 msgid "Wet soil"
 msgstr "Мокра почва"
 
-#: echorepo/i18n.py:144
+#: echorepo/i18n.py:145
 msgid "Erosion"
 msgstr "Ерозия"
 
-#: echorepo/i18n.py:145
+#: echorepo/i18n.py:146
 msgid "Sealed soil"
 msgstr "Запечатана почва"
 
-#: echorepo/i18n.py:146
+#: echorepo/i18n.py:147
 msgid "Soil degradation"
 msgstr "Деградация на почвата"
 
-#: echorepo/i18n.py:147
+#: echorepo/i18n.py:148
 msgid "Loss of organic matter"
 msgstr "Загуба на органична материя"
 
-#: echorepo/i18n.py:149
+#: echorepo/i18n.py:150 echorepo/templates/partials/canonical_download_menu.html:6
 msgid "Biodiversity"
 msgstr "Биологично разнообразие"
 
-#: echorepo/i18n.py:150
+#: echorepo/i18n.py:151
 msgid "Other/uncategorized"
 msgstr "Други/некатегоризирани"
 
-#: echorepo/i18n.py:151 static/js/loess_overlay.js:112
+#: echorepo/i18n.py:152 static/js/loess_overlay.js:112
 #, python-brace-format
 msgid "LOESS · {category}"
 msgstr "ПОСЕЩЕНИЕ ·{category}"
 
-#: echorepo/i18n.py:152 static/js/loess_overlay.js:115
+#: echorepo/i18n.py:153 static/js/loess_overlay.js:115
 msgid "Place"
 msgstr "Място"
 
-#: echorepo/i18n.py:153 echorepo/templates/explore.html:114
-#: echorepo/templates/results.html:841 echorepo/templates/search.html:19
-#: echorepo/templates/search.html:89 static/js/loess_overlay.js:116
+#: echorepo/i18n.py:154 echorepo/templates/explore.html:126
+#: echorepo/templates/results.html:773 echorepo/templates/search.html:19
+#: echorepo/templates/search.html:93 static/js/loess_overlay.js:116
 msgid "Country"
 msgstr "Държава"
 
-#: echorepo/i18n.py:154 static/js/loess_overlay.js:117
+#: echorepo/i18n.py:155 static/js/loess_overlay.js:117
 msgid "Observed"
 msgstr "Наблюдавани"
 
-#: echorepo/i18n.py:155 static/js/loess_overlay.js:118
+#: echorepo/i18n.py:156 static/js/loess_overlay.js:118
 msgid "Affected radius"
 msgstr "Засегнат радиус"
 
-#: echorepo/i18n.py:156 static/js/loess_overlay.js:120
+#: echorepo/i18n.py:157 static/js/loess_overlay.js:120
 msgid "Description"
 msgstr "Описание"
 
-#: echorepo/i18n.py:157 static/js/loess_overlay.js:121
+#: echorepo/i18n.py:158 static/js/loess_overlay.js:121
 msgid "Potential cause"
 msgstr "Потенциална причина"
 
-#: echorepo/i18n.py:158 static/js/loess_overlay.js:122
+#: echorepo/i18n.py:159 static/js/loess_overlay.js:122
 msgid "Category (original)"
 msgstr "Категория (първоначално)"
 
-#: echorepo/i18n.py:159 static/js/loess_overlay.js:123
+#: echorepo/i18n.py:160 static/js/loess_overlay.js:123
 msgid "Review status"
 msgstr "Статус на преразглеждането"
 
-#: echorepo/i18n.py:160 static/js/loess_overlay.js:125
+#: echorepo/i18n.py:161 static/js/loess_overlay.js:125
 msgid "Accepted"
 msgstr "Прието"
 
-#: echorepo/i18n.py:161 static/js/loess_overlay.js:126
+#: echorepo/i18n.py:162 static/js/loess_overlay.js:126
 msgid "LOESS observation ID"
 msgstr "ИДЕНТИФИКАЦИЯ НА ПОЛУЧАТЕЛИТЕ"
 
-#: echorepo/i18n.py:162 static/js/loess_overlay.js:92
+#: echorepo/i18n.py:163 static/js/loess_overlay.js:92
 msgid "Open larger LOESS photograph"
 msgstr "Отваряне на по-голяма снимка"
 
-#: echorepo/i18n.py:163 static/js/loess_overlay.js:95
+#: echorepo/i18n.py:164 static/js/loess_overlay.js:95
 msgid "Photograph supplied with the LOESS soil observation"
 msgstr "Снимка, снабдена с наблюдение на почвата LOESS"
 
-#: echorepo/i18n.py:164 static/js/loess_overlay.js:101
+#: echorepo/i18n.py:165 static/js/loess_overlay.js:101
 msgid "Photograph from LOESS · Click to enlarge"
 msgstr "Снимка от LOESS · Кликнете, за да увеличите"
 
-#: echorepo/i18n.py:165 static/js/loess_overlay.js:130
+#: echorepo/i18n.py:166 static/js/loess_overlay.js:130
 msgid "Citizen-reported soil condition · Source: "
 msgstr "Състояние на почвата според гражданите · Източник:"
 
-#: echorepo/i18n.py:166 static/js/loess_overlay.js:135
+#: echorepo/i18n.py:167 static/js/loess_overlay.js:135
 msgid "LOESS Soil Map"
 msgstr "Почвена карта"
 
-#: echorepo/i18n.py:167 static/js/loess_overlay.js:212
+#: echorepo/i18n.py:168 static/js/loess_overlay.js:212
 #, python-brace-format
 msgid "LOESS: {category}"
 msgstr "LOESS: {category}"
 
-#: echorepo/i18n.py:168 static/js/loess_overlay.js:239
+#: echorepo/i18n.py:169 static/js/loess_overlay.js:239
 #, python-brace-format
 msgid "LOESS observations ({n})"
 msgstr "Наблюдения на МКО ({n})"
 
-#: echorepo/i18n.py:169 static/js/loess_overlay.js:261
+#: echorepo/i18n.py:170 static/js/loess_overlay.js:261
 msgid "Circle radius = reported affected area (m), not location uncertainty."
 msgstr ""
 "Радиус на кръга = докладвана засегната област (m), а не неопределеност на "
 "местоположението."
 
-#: echorepo/i18n.py:170 static/js/loess_overlay.js:290
+#: echorepo/i18n.py:171 static/js/loess_overlay.js:290
 msgid "No geolocated LOESS observations in the supplied GeoJSON."
 msgstr "Няма георазпределени наблюдения на LOSS в предоставения GeoJSON."
 
-#: echorepo/i18n.py:171 static/js/loess_overlay.js:298
+#: echorepo/i18n.py:172 static/js/loess_overlay.js:298
 #, python-brace-format
 msgid "LOESS unavailable: {error}"
 msgstr "ЗАДЪЛЖЕНИЕ:{error}"
 
-#: echorepo/i18n.py:172 static/js/map.js:3946
+#: echorepo/i18n.py:173 static/js/map.js:3975
 msgid "Loading samples..."
 msgstr "Зареждане на проби..."
 
-#: echorepo/i18n.py:173 static/js/map.js:3947
+#: echorepo/i18n.py:174 static/js/map.js:3976
 msgid "Fetching visible map area"
 msgstr "Търсене на видима зона на картата"
 
-#: echorepo/i18n.py:174
+#: echorepo/i18n.py:175
 msgid "Selection export to a file"
 msgstr "Експортиране в файл"
 
-#: echorepo/i18n.py:175
+#: echorepo/i18n.py:176
 msgid "Selection export"
 msgstr "Избор на износ"
 
-#: echorepo/i18n.py:176
+#: echorepo/i18n.py:177
 msgid "Use selection tool"
 msgstr "Използване на инструмент за избор"
 
-#: echorepo/i18n.py:177
+#: echorepo/i18n.py:178
 msgid "to draw one or more areas"
 msgstr "да се изготвят една или повече области"
 
-#: echorepo/i18n.py:178
+#: echorepo/i18n.py:179
 msgid "Export selection"
 msgstr "Избор на експорт"
 
-#: echorepo/i18n.py:179
+#: echorepo/i18n.py:180
 msgid "Clear selection"
 msgstr "Изчистване на избора"
 
-#: echorepo/i18n.py:180
+#: echorepo/i18n.py:181
 msgid "Loading sample details..."
 msgstr "Зареждане на данните от пробата..."
 
-#: echorepo/i18n.py:182 static/js/map.js:1611
+#: echorepo/i18n.py:183 static/js/map.js:1611
 msgid "Percentage values (%) can be converted to mg/kg by multiplying by 10000."
 msgstr ""
 "Процентните стойности (%) могат да бъдат преобразувани в mg/kg чрез "
@@ -356,99 +360,99 @@ msgstr ""
 "Достъп и изтегляне на пробите от почвата. Част от проекта ECHO, финансиран от"
 " ЕС."
 
-#: echorepo/templates/base.html:179
+#: echorepo/templates/base.html:183
 msgid "Skip to content"
 msgstr "Премини към съдържанието"
 
-#: echorepo/templates/base.html:185
+#: echorepo/templates/base.html:189
 msgid "Primary"
 msgstr "Първичен"
 
-#: echorepo/templates/base.html:188
+#: echorepo/templates/base.html:192
 msgid "ECHOrepo logo"
 msgstr "Лого на ECHOrepo"
 
-#: echorepo/templates/base.html:194
+#: echorepo/templates/base.html:198
 msgid "Toggle navigation"
 msgstr "Превключване на навигацията"
 
-#: echorepo/templates/base.html:201
+#: echorepo/templates/base.html:205
 msgid "About"
 msgstr "Относно"
 
-#: echorepo/templates/base.html:203
+#: echorepo/templates/base.html:207
 msgid "For Participants"
 msgstr "За участниците"
 
-#: echorepo/templates/base.html:205
+#: echorepo/templates/base.html:209
 msgid "Partners"
 msgstr "Партньори"
 
-#: echorepo/templates/base.html:207
+#: echorepo/templates/base.html:211
 msgid "News & Events"
 msgstr "Новини и събития"
 
-#: echorepo/templates/base.html:210
+#: echorepo/templates/base.html:214
 msgid "Resources"
 msgstr "Ресурси"
 
-#: echorepo/templates/base.html:213
+#: echorepo/templates/base.html:217
 msgid "Media Kit"
 msgstr "Медиен комплект"
 
-#: echorepo/templates/base.html:215
+#: echorepo/templates/base.html:219
 msgid "Publications"
 msgstr "Публикации"
 
-#: echorepo/templates/base.html:217
+#: echorepo/templates/base.html:221
 msgid "Newsletter Archive"
 msgstr "Бюлетин Архив"
 
-#: echorepo/templates/base.html:218
+#: echorepo/templates/base.html:222
 msgid "Zenodo Publications"
 msgstr "Публикации на Зенодо"
 
-#: echorepo/templates/base.html:233
+#: echorepo/templates/base.html:237
 msgid "Change language"
 msgstr "Промяна на езика"
 
-#: echorepo/templates/base.html:253
+#: echorepo/templates/base.html:257
 msgid "Logged in as"
 msgstr "Регистриран като"
 
-#: echorepo/templates/base.html:259
+#: echorepo/templates/base.html:263
 msgid "Logout"
 msgstr "Изход"
 
-#: echorepo/templates/base.html:263
+#: echorepo/templates/base.html:267
 msgid "Sign in"
 msgstr "Подпишете се"
 
-#: echorepo/templates/base.html:281
+#: echorepo/templates/base.html:285
 msgid "Close"
 msgstr "Затваряне"
 
-#: echorepo/templates/base.html:293
+#: echorepo/templates/base.html:297
 msgid "ECHOrepo is part of the EU- and UKRI-funded"
 msgstr "ECHOrepo е част от финансирането от ЕС и UKRI"
 
-#: echorepo/templates/base.html:293
+#: echorepo/templates/base.html:297
 msgid "project"
 msgstr "проект"
 
-#: echorepo/templates/base.html:295
+#: echorepo/templates/base.html:299
 msgid "Need help?"
 msgstr "Имаш ли нужда от помощ?"
 
-#: echorepo/templates/base.html:303
+#: echorepo/templates/base.html:307
 msgid "Funded by UK Research and Innovation (UKRI)"
 msgstr "Финансиран от UK Research and Innovation (UKRI)"
 
-#: echorepo/templates/base.html:309
+#: echorepo/templates/base.html:313
 msgid "Co-funded by the European Union"
 msgstr "Съфинансирани от Европейския съюз"
 
-#: echorepo/templates/base.html:313
+#: echorepo/templates/base.html:317
 msgid "Funded by the European Union and UK Research and Innovation"
 msgstr "Финансирани от Европейския съюз и UK Research and Innovation"
 
@@ -471,7 +475,7 @@ msgstr "Файлът не беше намерен:"
 
 #: echorepo/templates/coordinate_issues.html:25
 #: echorepo/templates/coordinate_issues.html:134 echorepo/templates/search.html:11
-#: echorepo/templates/search.html:87
+#: echorepo/templates/search.html:91
 msgid "Sample / QR"
 msgstr "Проба / QR"
 
@@ -489,8 +493,8 @@ msgstr "Вид емисия"
 msgid "Any issue"
 msgstr "Всеки проблем"
 
-#: echorepo/templates/coordinate_issues.html:48 echorepo/templates/explore.html:88
-#: echorepo/templates/search.html:73
+#: echorepo/templates/coordinate_issues.html:48 echorepo/templates/explore.html:100
+#: echorepo/templates/search.html:77
 msgid "Search"
 msgstr "Търсене"
 
@@ -586,13 +590,13 @@ msgstr "Потребител"
 
 #: echorepo/templates/coordinate_issues.html:136
 #: echorepo/templates/coordinate_issues.html:167 echorepo/templates/issues.html:31
-#: echorepo/templates/issues.html:77 echorepo/templates/search.html:91
+#: echorepo/templates/issues.html:77 echorepo/templates/search.html:95
 msgid "Lat"
 msgstr "Лат"
 
 #: echorepo/templates/coordinate_issues.html:137
 #: echorepo/templates/coordinate_issues.html:176 echorepo/templates/issues.html:32
-#: echorepo/templates/issues.html:78 echorepo/templates/search.html:92
+#: echorepo/templates/issues.html:78 echorepo/templates/search.html:96
 msgid "Lon"
 msgstr "Лон"
 
@@ -622,8 +626,8 @@ msgstr "Страната добре ли е?"
 msgid "Save"
 msgstr "Запис"
 
-#: echorepo/templates/coordinate_issues.html:154 echorepo/templates/search.html:105
-#: echorepo/templates/search.html:106
+#: echorepo/templates/coordinate_issues.html:154 echorepo/templates/search.html:109
+#: echorepo/templates/search.html:110
 msgid "Show this sample on map"
 msgstr "Показване на тази проба на картата"
 
@@ -702,15 +706,15 @@ msgstr "Само за четене"
 msgid "No coordinate issues for these filters."
 msgstr "Няма проблеми с координацията на тези филтри."
 
-#: echorepo/templates/coordinate_issues.html:273 echorepo/templates/search.html:135
+#: echorepo/templates/coordinate_issues.html:273 echorepo/templates/search.html:139
 msgid "Showing page"
 msgstr "Показване на страница"
 
-#: echorepo/templates/coordinate_issues.html:273 echorepo/templates/search.html:135
+#: echorepo/templates/coordinate_issues.html:273 echorepo/templates/search.html:139
 msgid "of"
 msgstr "от"
 
-#: echorepo/templates/coordinate_issues.html:274 echorepo/templates/search.html:136
+#: echorepo/templates/coordinate_issues.html:274 echorepo/templates/search.html:140
 msgid "results"
 msgstr "резултати"
 
@@ -718,58 +722,74 @@ msgstr "резултати"
 msgid "ECHOrepo — Explore"
 msgstr "ECHOrepo  го изследвайте"
 
-#: echorepo/templates/explore.html:71
+#: echorepo/templates/explore.html:83
 msgid "Explore the map"
 msgstr "Преглед на картата"
 
-#: echorepo/templates/explore.html:74
+#: echorepo/templates/explore.html:86
 msgid "Sign in to export data and access your personal samples."
 msgstr "Впишете се за експортиране на данни и достъп до личните си проби."
 
-#: echorepo/templates/explore.html:82
+#: echorepo/templates/explore.html:94
 msgid "Download dataset from Zenodo"
 msgstr "Изтегляне на набор от данни от Zenodo"
 
-#: echorepo/templates/explore.html:94 echorepo/templates/results.html:547
+#: echorepo/templates/explore.html:106 echorepo/templates/results.html:547
 msgid "Mobile version"
 msgstr "Мобилна версия"
 
-#: echorepo/templates/explore.html:97 echorepo/templates/results.html:553
+#: echorepo/templates/explore.html:109 echorepo/templates/results.html:553
 msgid "Desktop version"
 msgstr "Версия на работния плот"
 
-#: echorepo/templates/explore.html:107 echorepo/templates/results.html:850
+#: echorepo/templates/explore.html:119 echorepo/templates/search.html:40
+msgid "pH min"
+msgstr "pH мин"
+
+#: echorepo/templates/explore.html:119 echorepo/templates/results.html:782
 msgid "min"
 msgstr "мин"
 
-#: echorepo/templates/explore.html:112 echorepo/templates/results.html:855
+#: echorepo/templates/explore.html:124 echorepo/templates/search.html:45
+msgid "pH max"
+msgstr "максимално pH"
+
+#: echorepo/templates/explore.html:124 echorepo/templates/results.html:787
 msgid "max"
 msgstr "максимум"
 
-#: echorepo/templates/explore.html:117 echorepo/templates/results.html:844
+#: echorepo/templates/explore.html:129 echorepo/templates/results.html:776
 #: echorepo/templates/search.html:21 static/js/map.js:354
 msgid "Any country"
 msgstr "Всяка държава"
 
-#: echorepo/templates/explore.html:121 echorepo/templates/results.html:827
+#: echorepo/templates/explore.html:133 echorepo/templates/results.html:759
 #: echorepo/templates/search.html:29
 msgid "Biogeographical region"
 msgstr "Биогеографска област"
 
-#: echorepo/templates/explore.html:125 echorepo/templates/results.html:830
+#: echorepo/templates/explore.html:137 echorepo/templates/results.html:762
 #: echorepo/templates/search.html:31
 msgid "Any region"
 msgstr "Всеки регион"
 
-#: echorepo/templates/explore.html:140 echorepo/templates/results.html:858
+#: echorepo/templates/explore.html:145 echorepo/templates/search.html:54
+msgid "Date from"
+msgstr "Дата от"
+
+#: echorepo/templates/explore.html:149 echorepo/templates/search.html:59
+msgid "Date to"
+msgstr "Дата до"
+
+#: echorepo/templates/explore.html:152 echorepo/templates/results.html:790
 msgid "Apply"
 msgstr "Прилагане"
 
-#: echorepo/templates/explore.html:145 echorepo/templates/results.html:863
+#: echorepo/templates/explore.html:157 echorepo/templates/results.html:795
 msgid "Export filtered (0)"
 msgstr "Експортиране филтрирано (0)"
 
-#: echorepo/templates/explore.html:151
+#: echorepo/templates/explore.html:163
 msgid "Copy view link"
 msgstr "Копиране на линк за преглед"
 
@@ -1093,31 +1113,23 @@ msgstr ""
 "\n"
 "По-късно."
 
-#: echorepo/templates/results.html:760
-msgid "Download"
-msgstr "Изтегляне"
-
-#: echorepo/templates/results.html:766
-msgid "Canonical exports"
-msgstr "Каноничен износ"
-
-#: echorepo/templates/results.html:812
-msgid "All canonical (zip)"
-msgstr "Всички канонични (zip)"
-
-#: echorepo/templates/results.html:858
+#: echorepo/templates/results.html:790
 msgid "Apply map filters"
 msgstr "Прилагане на филтри за карта"
 
-#: echorepo/templates/results.html:861
+#: echorepo/templates/results.html:793
 msgid "Export rows matching current map filters"
 msgstr "Експортиране на редове, отговарящи на текущите филтри на картата"
 
-#: echorepo/templates/results.html:902
+#: echorepo/templates/results.html:812
+msgid "Hover over marked text or select it to reveal the English translation."
+msgstr "Превърти над маркирани текст или го изберете, за да разкрие английския превод."
+
+#: echorepo/templates/results.html:840
 msgid "Privacy information"
 msgstr "Информация за поверителност"
 
-#: echorepo/templates/results.html:956
+#: echorepo/templates/results.html:894
 msgid ""
 "I have read the privacy information above and I consent to the processing of "
 "my personal data for\n"
@@ -1129,60 +1141,44 @@ msgstr ""
 "\n"
 "Този проект."
 
-#: echorepo/templates/results.html:972
+#: echorepo/templates/results.html:910
 msgid "Accept and continue"
 msgstr "Приемане и продължаване"
 
-#: echorepo/templates/results.html:1728
+#: echorepo/templates/results.html:1666
 msgid "Show on map"
 msgstr "Показване на картата"
 
-#: echorepo/templates/results.html:1754 echorepo/templates/results.html:1802
-#: echorepo/templates/results.html:1820
+#: echorepo/templates/results.html:1692 echorepo/templates/results.html:1740
+#: echorepo/templates/results.html:1758
 msgid "Could not locate this sample on the map."
 msgstr "Тази проба не може да бъде намерена на картата."
 
-#: echorepo/templates/search.html:40
-msgid "pH min"
-msgstr "pH мин"
-
-#: echorepo/templates/search.html:45
-msgid "pH max"
-msgstr "максимално pH"
-
-#: echorepo/templates/search.html:54
-msgid "Date from"
-msgstr "Дата от"
-
-#: echorepo/templates/search.html:59
-msgid "Date to"
-msgstr "Дата до"
-
-#: echorepo/templates/search.html:67
+#: echorepo/templates/search.html:67 echorepo/templates/search.html:71
 msgid "Export current search"
 msgstr "Експортиране на текущото търсене"
 
-#: echorepo/templates/search.html:70
+#: echorepo/templates/search.html:74
 msgid "Sign in to export results as ZIP."
 msgstr "Впишете резултатите от износа като ZIP."
 
-#: echorepo/templates/search.html:86
+#: echorepo/templates/search.html:90
 msgid "Map"
 msgstr "Карта"
 
-#: echorepo/templates/search.html:88
+#: echorepo/templates/search.html:92
 msgid "Timestamp"
 msgstr "Времеви печат"
 
-#: echorepo/templates/search.html:93
+#: echorepo/templates/search.html:97
 msgid "Collected by"
 msgstr "Събрано от"
 
-#: echorepo/templates/search.html:123
+#: echorepo/templates/search.html:127
 msgid "No results for these filters."
 msgstr "Няма резултати за тези филтри."
 
-#: echorepo/templates/search.html:138
+#: echorepo/templates/search.html:142
 msgid "Search results pages"
 msgstr "Страници за резултати от търсенето"
 
@@ -1263,6 +1259,40 @@ msgstr "Предложение за позоваване"
 msgid "No Zenodo publications have been logged yet."
 msgstr "Все още няма записани публикации на Зенодо."
 
+#: echorepo/templates/partials/canonical_download_menu.html:3
+msgid "Soil samples"
+msgstr "Проби от почвата"
+
+#: echorepo/templates/partials/canonical_download_menu.html:4
+msgid "Sample images"
+msgstr "Изображения на образци"
+
+#: echorepo/templates/partials/canonical_download_menu.html:5
+msgid "Laboratory measurements"
+msgstr "Лабораторни измервания"
+
+#: echorepo/templates/partials/canonical_download_menu.html:11
+#: echorepo/templates/partials/canonical_download_menu.html:25
+#: echorepo/templates/partials/canonical_download_menu.html:29
+msgid "Download"
+msgstr "Изтегляне"
+
+#: echorepo/templates/partials/canonical_download_menu.html:15
+msgid "Canonical exports"
+msgstr "Каноничен износ"
+
+#: echorepo/templates/partials/canonical_download_menu.html:16
+msgid "Choose a dataset and file format."
+msgstr "Изберете набор от данни и файлов формат."
+
+#: echorepo/templates/partials/canonical_download_menu.html:38
+msgid "All canonical (zip)"
+msgstr "Всички канонични (zip)"
+
+#: echorepo/templates/partials/canonical_download_menu.html:39
+msgid "Complete dataset and reference tables"
+msgstr "Пълен набор от данни и референтни таблици"
+
 #: echorepo/templates/partials/loess_map_attribution.html:11
 msgid "EU Mission “A Soil Deal for Europe”"
 msgstr "Мисия на ЕС - \"Сделка на почвата за Европа\""
@@ -1317,12 +1347,12 @@ msgstr "Копиране на линк в системния буфер"
 msgid "Copy this link:"
 msgstr "Копиране на тази връзка:"
 
-#: static/js/map.js:921 static/js/map.js:3713
+#: static/js/map.js:921 static/js/map.js:3742
 #, python-brace-format
 msgid "Export filtered (${n})"
 msgstr "Експортиране на филтър (${n})"
 
-#: static/js/map.js:931 static/js/map.js:3501
+#: static/js/map.js:931 static/js/map.js:3530
 msgid "Release mouse to finish drawing."
 msgstr "Освободете мишката, за да завършите чертеж."
 
@@ -1342,65 +1372,65 @@ msgstr ""
 msgid "Unit conversion help"
 msgstr "Помощ за преобразуване на единица"
 
-#: static/js/map.js:2003
+#: static/js/map.js:2025
 msgid "Texture"
 msgstr "Текстура"
 
-#: static/js/map.js:2038
+#: static/js/map.js:2065
 msgid "Observations"
 msgstr "Становища"
 
-#: static/js/map.js:2677 static/js/map.js:4068
+#: static/js/map.js:2705 static/js/map.js:4097
 msgid "Loading map data..."
 msgstr "Зареждане на данните от картата..."
 
-#: static/js/map.js:2681
+#: static/js/map.js:2709
 msgid "Please wait"
 msgstr "Моля те, почакай"
 
-#: static/js/map.js:2960
+#: static/js/map.js:2988
 msgid "Loading..."
 msgstr "Зареждане..."
 
-#: static/js/map.js:3331
+#: static/js/map.js:3360
 msgid "Draw selection rectangle"
 msgstr "Показване на правоъгълник за избор"
 
-#: static/js/map.js:3342
+#: static/js/map.js:3371
 msgid "Delete last point drawn"
 msgstr "Изтриване на последната изтеглена точка"
 
-#: static/js/map.js:3350
+#: static/js/map.js:3379
 msgid "Click and drag to draw a selection rectangle. You can draw more than one."
 msgstr ""
 "Щракнете и плъзнете, за да нарисувате правоъгълник за избор. Можеш да "
 "нарисуваш повече от един."
 
-#: static/js/map.js:3356
+#: static/js/map.js:3385
 msgid "Release mouse to add this rectangle to the selection."
 msgstr "Освободете мишката, за да добавите този правоъгълник към избора."
 
-#: static/js/map.js:3437
+#: static/js/map.js:3466
 msgid "No selected samples to export."
 msgstr "Няма избрани проби за износ."
 
-#: static/js/map.js:3783
+#: static/js/map.js:3812
 msgid "Please sign in to export data."
 msgstr "Моля, въведете данните за износ."
 
-#: static/js/map.js:3854
+#: static/js/map.js:3883
 msgid "Loading sample..."
 msgstr "Зареждане на проба..."
 
-#: static/js/map.js:4000
+#: static/js/map.js:4029
 msgid "Rendering markers..."
 msgstr "Пренасям маркери..."
 
-#: static/js/map.js:4001
+#: static/js/map.js:4030
 msgid "Building clusters and popups"
 msgstr "Строителни клъстери и изскачащи прозорци"
 
-#: static/js/map.js:4069
+#: static/js/map.js:4098
 msgid "Preparing map"
 msgstr "Подготовка на картата"
 
