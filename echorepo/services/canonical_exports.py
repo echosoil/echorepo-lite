@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import io
 import json
 import os
@@ -972,8 +973,16 @@ def get_export_df(
 def dataframe_to_csv_body(
     df: pd.DataFrame,
 ) -> str:
-    buffer = io.StringIO()
-    df.to_csv(buffer, index=False)
+    buffer = io.StringIO(newline="")
+    df.to_csv(
+        buffer,
+        index=False,
+        sep=",",
+        quoting=csv.QUOTE_MINIMAL,
+        quotechar='"',
+        doublequote=True,
+        lineterminator="\r\n",
+    )
     return buffer.getvalue()
 
 
@@ -1024,7 +1033,7 @@ def build_live_csv(
 
     return (
         df,
-        "\n".join(header) + dataframe_to_csv_body(df),
+        "\r\n".join(header) + dataframe_to_csv_body(df),
     )
 
 
@@ -1050,7 +1059,7 @@ def build_snapshot_csv(
 
     header.append("")
 
-    return "\n".join(header) + dataframe_to_csv_body(df)
+    return "\r\n".join(header) + dataframe_to_csv_body(df)
 
 
 def build_snapshot_bundle(
@@ -1146,7 +1155,7 @@ def build_filtered_csv(
         ]
     )
 
-    return "\n".join(header) + dataframe_to_csv_body(df)
+    return "\r\n".join(header) + dataframe_to_csv_body(df)
 
 
 def build_filtered_bundle(
