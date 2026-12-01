@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-20 12:00+0000\n"
+"POT-Creation-Date: 2026-12-01 15:46+0000\n"
 "PO-Revision-Date: 2026-08-22 16:23+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hu\n"
@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: echorepo/i18n.py:108
 #, python-brace-format
@@ -68,17 +68,17 @@ msgstr "Tiszta"
 msgid "Export filtered ({n})"
 msgstr "Kivitel szűrve ({n})"
 
-#: echorepo/i18n.py:120 echorepo/templates/explore.html:131 static/js/map.js:1979
+#: echorepo/i18n.py:120 echorepo/templates/explore.html:143 static/js/map.js:2001
 msgid "Date"
 msgstr "Időpont"
 
-#: echorepo/i18n.py:121 static/js/map.js:1984
+#: echorepo/i18n.py:121 static/js/map.js:2006
 msgid "QR code"
 msgstr "QR-kód"
 
-#: echorepo/i18n.py:122 echorepo/i18n.py:148 echorepo/templates/explore.html:104
-#: echorepo/templates/results.html:847 echorepo/templates/search.html:90
-#: static/js/map.js:1989
+#: echorepo/i18n.py:122 echorepo/i18n.py:149 echorepo/templates/explore.html:116
+#: echorepo/templates/results.html:779 echorepo/templates/search.html:94
+#: static/js/map.js:2011
 msgid "pH"
 msgstr "pH"
 
@@ -86,27 +86,27 @@ msgstr "pH"
 msgid "Colour"
 msgstr "Szín"
 
-#: echorepo/i18n.py:124 static/js/map.js:1994
+#: echorepo/i18n.py:124 static/js/map.js:2016
 msgid "Soil organic matter"
 msgstr "Talajszerves anyag"
 
-#: echorepo/i18n.py:125 static/js/map.js:2008
+#: echorepo/i18n.py:125 static/js/map.js:2030
 msgid "Structure"
 msgstr "Struktúra"
 
-#: echorepo/i18n.py:126 static/js/map.js:2013
+#: echorepo/i18n.py:126 static/js/map.js:2035
 msgid "Earthworms"
 msgstr "Földigiliszták"
 
-#: echorepo/i18n.py:127 static/js/map.js:2018
+#: echorepo/i18n.py:127 static/js/map.js:2040
 msgid "Plastic"
 msgstr "Műanyag"
 
-#: echorepo/i18n.py:128 static/js/map.js:2023
+#: echorepo/i18n.py:128 static/js/map.js:2045
 msgid "Debris"
 msgstr "Levonás"
 
-#: echorepo/i18n.py:129 static/js/map.js:2028
+#: echorepo/i18n.py:129 static/js/map.js:2050
 msgid "Contamination"
 msgstr "Szennyeződés"
 
@@ -118,201 +118,205 @@ msgstr "Fémek"
 msgid "Elemental concentrations"
 msgstr "Elemi koncentrációk"
 
-#: echorepo/i18n.py:132
+#: echorepo/i18n.py:132 static/js/map.js:1856
+msgid "English translation"
+msgstr "Angol fordítás"
+
+#: echorepo/i18n.py:133
 msgid "Draw a rectangle"
 msgstr "Egy téglalap rajzolása"
 
-#: echorepo/i18n.py:133
+#: echorepo/i18n.py:134
 msgid "Click and drag to draw a rectangle."
 msgstr "Kattintson és húzza, hogy rajzoljon egy téglalap."
 
-#: echorepo/i18n.py:134 static/js/map.js:3338
+#: echorepo/i18n.py:135 static/js/map.js:3367
 msgid "Cancel drawing"
 msgstr "A rajz törlése"
 
-#: echorepo/i18n.py:135 static/js/map.js:3339
+#: echorepo/i18n.py:136 static/js/map.js:3368
 msgid "Cancel"
 msgstr "Törlés"
 
-#: echorepo/i18n.py:136 static/js/map.js:3343
+#: echorepo/i18n.py:137 static/js/map.js:3372
 msgid "Delete last point"
 msgstr "Az utolsó pont törlése"
 
-#: echorepo/i18n.py:137 static/js/map.js:1387
+#: echorepo/i18n.py:138 static/js/map.js:1387
 msgid "Street map"
 msgstr "Utcai térkép"
 
-#: echorepo/i18n.py:138 static/js/map.js:1388
+#: echorepo/i18n.py:139 static/js/map.js:1388
 msgid "Satellite"
 msgstr "Műholdas"
 
-#: echorepo/i18n.py:139 static/js/map.js:1266 static/js/map.js:1392
+#: echorepo/i18n.py:140 static/js/map.js:1266 static/js/map.js:1392
 msgid "Biogeographical regions"
 msgstr "Biológiai földrajzi régiók"
 
-#: echorepo/i18n.py:140 static/js/map.js:1395
+#: echorepo/i18n.py:141 static/js/map.js:1395
 msgid "LOESS soil observations"
 msgstr "LOESS talajmegfigyelések"
 
-#: echorepo/i18n.py:142
+#: echorepo/i18n.py:143
 msgid "Dry soil"
 msgstr "Száraz talaj"
 
-#: echorepo/i18n.py:143
+#: echorepo/i18n.py:144
 msgid "Wet soil"
 msgstr "Nedves talaj"
 
-#: echorepo/i18n.py:144
+#: echorepo/i18n.py:145
 msgid "Erosion"
 msgstr "Erózió"
 
-#: echorepo/i18n.py:145
+#: echorepo/i18n.py:146
 msgid "Sealed soil"
 msgstr "Zárt talaj"
 
-#: echorepo/i18n.py:146
+#: echorepo/i18n.py:147
 msgid "Soil degradation"
 msgstr "Talajromlás"
 
-#: echorepo/i18n.py:147
+#: echorepo/i18n.py:148
 msgid "Loss of organic matter"
 msgstr "Szerves anyag elvesztése"
 
-#: echorepo/i18n.py:149
+#: echorepo/i18n.py:150 echorepo/templates/partials/canonical_download_menu.html:6
 msgid "Biodiversity"
 msgstr "Biológiai sokféleség"
 
-#: echorepo/i18n.py:150
+#: echorepo/i18n.py:151
 msgid "Other/uncategorized"
 msgstr "Egyéb / nem kategorizált"
 
-#: echorepo/i18n.py:151 static/js/loess_overlay.js:112
+#: echorepo/i18n.py:152 static/js/loess_overlay.js:112
 #, python-brace-format
 msgid "LOESS · {category}"
 msgstr "LOESS ·{category}"
 
-#: echorepo/i18n.py:152 static/js/loess_overlay.js:115
+#: echorepo/i18n.py:153 static/js/loess_overlay.js:115
 msgid "Place"
 msgstr "Hely"
 
-#: echorepo/i18n.py:153 echorepo/templates/explore.html:114
-#: echorepo/templates/results.html:841 echorepo/templates/search.html:19
-#: echorepo/templates/search.html:89 static/js/loess_overlay.js:116
+#: echorepo/i18n.py:154 echorepo/templates/explore.html:126
+#: echorepo/templates/results.html:773 echorepo/templates/search.html:19
+#: echorepo/templates/search.html:93 static/js/loess_overlay.js:116
 msgid "Country"
 msgstr "Ország"
 
-#: echorepo/i18n.py:154 static/js/loess_overlay.js:117
+#: echorepo/i18n.py:155 static/js/loess_overlay.js:117
 msgid "Observed"
 msgstr "Megfigyelés"
 
-#: echorepo/i18n.py:155 static/js/loess_overlay.js:118
+#: echorepo/i18n.py:156 static/js/loess_overlay.js:118
 msgid "Affected radius"
 msgstr "Érintett sugár"
 
-#: echorepo/i18n.py:156 static/js/loess_overlay.js:120
+#: echorepo/i18n.py:157 static/js/loess_overlay.js:120
 msgid "Description"
 msgstr "Leírás"
 
-#: echorepo/i18n.py:157 static/js/loess_overlay.js:121
+#: echorepo/i18n.py:158 static/js/loess_overlay.js:121
 msgid "Potential cause"
 msgstr "Potenciális ok"
 
-#: echorepo/i18n.py:158 static/js/loess_overlay.js:122
+#: echorepo/i18n.py:159 static/js/loess_overlay.js:122
 msgid "Category (original)"
 msgstr "Kategória (eredeti)"
 
-#: echorepo/i18n.py:159 static/js/loess_overlay.js:123
+#: echorepo/i18n.py:160 static/js/loess_overlay.js:123
 msgid "Review status"
 msgstr "Felülvizsgálati státus"
 
-#: echorepo/i18n.py:160 static/js/loess_overlay.js:125
+#: echorepo/i18n.py:161 static/js/loess_overlay.js:125
 msgid "Accepted"
 msgstr "Elfogadva"
 
-#: echorepo/i18n.py:161 static/js/loess_overlay.js:126
+#: echorepo/i18n.py:162 static/js/loess_overlay.js:126
 msgid "LOESS observation ID"
 msgstr "LOESS megfigyelési azonosító"
 
-#: echorepo/i18n.py:162 static/js/loess_overlay.js:92
+#: echorepo/i18n.py:163 static/js/loess_overlay.js:92
 msgid "Open larger LOESS photograph"
 msgstr "Nagyobb LOESS fénykép megnyitása"
 
-#: echorepo/i18n.py:163 static/js/loess_overlay.js:95
+#: echorepo/i18n.py:164 static/js/loess_overlay.js:95
 msgid "Photograph supplied with the LOESS soil observation"
 msgstr "A LOESS talajmegfigyeléssel ellátott fénykép"
 
-#: echorepo/i18n.py:164 static/js/loess_overlay.js:101
+#: echorepo/i18n.py:165 static/js/loess_overlay.js:101
 msgid "Photograph from LOESS · Click to enlarge"
 msgstr "Fénykép LOESS · Kattintson a nagyításhoz"
 
-#: echorepo/i18n.py:165 static/js/loess_overlay.js:130
+#: echorepo/i18n.py:166 static/js/loess_overlay.js:130
 msgid "Citizen-reported soil condition · Source: "
 msgstr "A polgárok által jelentett talajállapot · Forrás:"
 
-#: echorepo/i18n.py:166 static/js/loess_overlay.js:135
+#: echorepo/i18n.py:167 static/js/loess_overlay.js:135
 msgid "LOESS Soil Map"
 msgstr "LOESS talajtérkép"
 
-#: echorepo/i18n.py:167 static/js/loess_overlay.js:212
+#: echorepo/i18n.py:168 static/js/loess_overlay.js:212
 #, python-brace-format
 msgid "LOESS: {category}"
 msgstr "{category}"
 
-#: echorepo/i18n.py:168 static/js/loess_overlay.js:239
+#: echorepo/i18n.py:169 static/js/loess_overlay.js:239
 #, python-brace-format
 msgid "LOESS observations ({n})"
 msgstr "LOESS megfigyelés ({n})"
 
-#: echorepo/i18n.py:169 static/js/loess_overlay.js:261
+#: echorepo/i18n.py:170 static/js/loess_overlay.js:261
 msgid "Circle radius = reported affected area (m), not location uncertainty."
 msgstr "Körsugár = jelentett érintett terület (m), nem helybizonytalanság."
 
-#: echorepo/i18n.py:170 static/js/loess_overlay.js:290
+#: echorepo/i18n.py:171 static/js/loess_overlay.js:290
 msgid "No geolocated LOESS observations in the supplied GeoJSON."
 msgstr "A rendelkezésre bocsátott GeoJSON-ban nincs geosokkolt LOESS megfigyelés."
 
-#: echorepo/i18n.py:171 static/js/loess_overlay.js:298
+#: echorepo/i18n.py:172 static/js/loess_overlay.js:298
 #, python-brace-format
 msgid "LOESS unavailable: {error}"
 msgstr "NEM LEHETSÉGES:{error}"
 
-#: echorepo/i18n.py:172 static/js/map.js:3946
+#: echorepo/i18n.py:173 static/js/map.js:3975
 msgid "Loading samples..."
 msgstr "Minták betöltése..."
 
-#: echorepo/i18n.py:173 static/js/map.js:3947
+#: echorepo/i18n.py:174 static/js/map.js:3976
 msgid "Fetching visible map area"
 msgstr "Látható térkép területe"
 
-#: echorepo/i18n.py:174
+#: echorepo/i18n.py:175
 msgid "Selection export to a file"
 msgstr "A fájlba történő kivitel kiválasztása"
 
-#: echorepo/i18n.py:175
+#: echorepo/i18n.py:176
 msgid "Selection export"
 msgstr "Kiválasztási export"
 
-#: echorepo/i18n.py:176
+#: echorepo/i18n.py:177
 msgid "Use selection tool"
 msgstr "Kiválasztási eszköz használata"
 
-#: echorepo/i18n.py:177
+#: echorepo/i18n.py:178
 msgid "to draw one or more areas"
 msgstr "egy vagy több terület rajzolása"
 
-#: echorepo/i18n.py:178
+#: echorepo/i18n.py:179
 msgid "Export selection"
 msgstr "Kiválasztás exportálása"
 
-#: echorepo/i18n.py:179
+#: echorepo/i18n.py:180
 msgid "Clear selection"
 msgstr "Kiválasztás törlése"
 
-#: echorepo/i18n.py:180
+#: echorepo/i18n.py:181
 msgid "Loading sample details..."
 msgstr "Mintaadatok betöltése..."
 
-#: echorepo/i18n.py:182 static/js/map.js:1611
+#: echorepo/i18n.py:183 static/js/map.js:1611
 msgid "Percentage values (%) can be converted to mg/kg by multiplying by 10000."
 msgstr "A százalékos értékek (%) átszámítható mg / kg-ra, megszorozva 10000-rel."
 
@@ -354,99 +358,99 @@ msgstr ""
 "Hozzáférés és letölteni a talajmintákat. Az EU által finanszírozott ECHO "
 "projekt része."
 
-#: echorepo/templates/base.html:179
+#: echorepo/templates/base.html:183
 msgid "Skip to content"
 msgstr "Ugrás a tartalomra"
 
-#: echorepo/templates/base.html:185
+#: echorepo/templates/base.html:189
 msgid "Primary"
 msgstr "Elsődleges"
 
-#: echorepo/templates/base.html:188
+#: echorepo/templates/base.html:192
 msgid "ECHOrepo logo"
 msgstr "ECHOREPO logó"
 
-#: echorepo/templates/base.html:194
+#: echorepo/templates/base.html:198
 msgid "Toggle navigation"
 msgstr "Navigáció kikapcsolása"
 
-#: echorepo/templates/base.html:201
+#: echorepo/templates/base.html:205
 msgid "About"
 msgstr "Körülbelül"
 
-#: echorepo/templates/base.html:203
+#: echorepo/templates/base.html:207
 msgid "For Participants"
 msgstr "Résztvevők"
 
-#: echorepo/templates/base.html:205
+#: echorepo/templates/base.html:209
 msgid "Partners"
 msgstr "Partnerek"
 
-#: echorepo/templates/base.html:207
+#: echorepo/templates/base.html:211
 msgid "News & Events"
 msgstr "Hírek és események"
 
-#: echorepo/templates/base.html:210
+#: echorepo/templates/base.html:214
 msgid "Resources"
 msgstr "Erőforrások"
 
-#: echorepo/templates/base.html:213
+#: echorepo/templates/base.html:217
 msgid "Media Kit"
 msgstr "Média készlet"
 
-#: echorepo/templates/base.html:215
+#: echorepo/templates/base.html:219
 msgid "Publications"
 msgstr "Kiadványok"
 
-#: echorepo/templates/base.html:217
+#: echorepo/templates/base.html:221
 msgid "Newsletter Archive"
 msgstr "Hírlevél Archive"
 
-#: echorepo/templates/base.html:218
+#: echorepo/templates/base.html:222
 msgid "Zenodo Publications"
 msgstr "Zenodo Publications"
 
-#: echorepo/templates/base.html:233
+#: echorepo/templates/base.html:237
 msgid "Change language"
 msgstr "Nyelv megváltoztatása"
 
-#: echorepo/templates/base.html:253
+#: echorepo/templates/base.html:257
 msgid "Logged in as"
 msgstr "Bejelentkezés"
 
-#: echorepo/templates/base.html:259
+#: echorepo/templates/base.html:263
 msgid "Logout"
 msgstr "Kijelentkezés"
 
-#: echorepo/templates/base.html:263
+#: echorepo/templates/base.html:267
 msgid "Sign in"
 msgstr "Jelentkezz be"
 
-#: echorepo/templates/base.html:281
+#: echorepo/templates/base.html:285
 msgid "Close"
 msgstr "Bezárás"
 
-#: echorepo/templates/base.html:293
+#: echorepo/templates/base.html:297
 msgid "ECHOrepo is part of the EU- and UKRI-funded"
 msgstr "Az ECHOREPO az EU és az UKRI által finanszírozott"
 
-#: echorepo/templates/base.html:293
+#: echorepo/templates/base.html:297
 msgid "project"
 msgstr "projekt"
 
-#: echorepo/templates/base.html:295
+#: echorepo/templates/base.html:299
 msgid "Need help?"
 msgstr "Segítsek?"
 
-#: echorepo/templates/base.html:303
+#: echorepo/templates/base.html:307
 msgid "Funded by UK Research and Innovation (UKRI)"
 msgstr "A brit kutatás és innováció (UKRI) finanszírozza"
 
-#: echorepo/templates/base.html:309
+#: echorepo/templates/base.html:313
 msgid "Co-funded by the European Union"
 msgstr "Az Európai Unió által finanszírozott"
 
-#: echorepo/templates/base.html:313
+#: echorepo/templates/base.html:317
 msgid "Funded by the European Union and UK Research and Innovation"
 msgstr "Az Európai Unió és az Egyesült Királyság kutatási és innovációs programja"
 
@@ -469,7 +473,7 @@ msgstr "A koordináta probléma fájl nem található:"
 
 #: echorepo/templates/coordinate_issues.html:25
 #: echorepo/templates/coordinate_issues.html:134 echorepo/templates/search.html:11
-#: echorepo/templates/search.html:87
+#: echorepo/templates/search.html:91
 msgid "Sample / QR"
 msgstr "Minta / QR"
 
@@ -487,8 +491,8 @@ msgstr "Kibocsátástípus"
 msgid "Any issue"
 msgstr "Bármilyen kérdés"
 
-#: echorepo/templates/coordinate_issues.html:48 echorepo/templates/explore.html:88
-#: echorepo/templates/search.html:73
+#: echorepo/templates/coordinate_issues.html:48 echorepo/templates/explore.html:100
+#: echorepo/templates/search.html:77
 msgid "Search"
 msgstr "Keresés"
 
@@ -586,13 +590,13 @@ msgstr "Felhasználó"
 
 #: echorepo/templates/coordinate_issues.html:136
 #: echorepo/templates/coordinate_issues.html:167 echorepo/templates/issues.html:31
-#: echorepo/templates/issues.html:77 echorepo/templates/search.html:91
+#: echorepo/templates/issues.html:77 echorepo/templates/search.html:95
 msgid "Lat"
 msgstr "Lat"
 
 #: echorepo/templates/coordinate_issues.html:137
 #: echorepo/templates/coordinate_issues.html:176 echorepo/templates/issues.html:32
-#: echorepo/templates/issues.html:78 echorepo/templates/search.html:92
+#: echorepo/templates/issues.html:78 echorepo/templates/search.html:96
 msgid "Lon"
 msgstr "Lon"
 
@@ -622,8 +626,8 @@ msgstr "Az ország rendben van?"
 msgid "Save"
 msgstr "Mentés"
 
-#: echorepo/templates/coordinate_issues.html:154 echorepo/templates/search.html:105
-#: echorepo/templates/search.html:106
+#: echorepo/templates/coordinate_issues.html:154 echorepo/templates/search.html:109
+#: echorepo/templates/search.html:110
 msgid "Show this sample on map"
 msgstr "A minta megjelenítése a térképen"
 
@@ -704,15 +708,15 @@ msgstr "Csak olvasható"
 msgid "No coordinate issues for these filters."
 msgstr "Nincs koordináta probléma a szűrőkkel."
 
-#: echorepo/templates/coordinate_issues.html:273 echorepo/templates/search.html:135
+#: echorepo/templates/coordinate_issues.html:273 echorepo/templates/search.html:139
 msgid "Showing page"
 msgstr "Megjelenítő oldal"
 
-#: echorepo/templates/coordinate_issues.html:273 echorepo/templates/search.html:135
+#: echorepo/templates/coordinate_issues.html:273 echorepo/templates/search.html:139
 msgid "of"
 msgstr "ii"
 
-#: echorepo/templates/coordinate_issues.html:274 echorepo/templates/search.html:136
+#: echorepo/templates/coordinate_issues.html:274 echorepo/templates/search.html:140
 msgid "results"
 msgstr "eredmények"
 
@@ -720,58 +724,74 @@ msgstr "eredmények"
 msgid "ECHOrepo — Explore"
 msgstr "ECHOREPO - Felfedezés"
 
-#: echorepo/templates/explore.html:71
+#: echorepo/templates/explore.html:83
 msgid "Explore the map"
 msgstr "Fedezze fel a térképet"
 
-#: echorepo/templates/explore.html:74
+#: echorepo/templates/explore.html:86
 msgid "Sign in to export data and access your personal samples."
 msgstr "Jelentkezzen be az adatok exportálásához és a személyes mintákhoz."
 
-#: echorepo/templates/explore.html:82
+#: echorepo/templates/explore.html:94
 msgid "Download dataset from Zenodo"
 msgstr "Adatkészlet letöltése Zenodóból"
 
-#: echorepo/templates/explore.html:94 echorepo/templates/results.html:547
+#: echorepo/templates/explore.html:106 echorepo/templates/results.html:547
 msgid "Mobile version"
 msgstr "Mobil változat"
 
-#: echorepo/templates/explore.html:97 echorepo/templates/results.html:553
+#: echorepo/templates/explore.html:109 echorepo/templates/results.html:553
 msgid "Desktop version"
 msgstr "Asztali verzió"
 
-#: echorepo/templates/explore.html:107 echorepo/templates/results.html:850
+#: echorepo/templates/explore.html:119 echorepo/templates/search.html:40
+msgid "pH min"
+msgstr "pH min"
+
+#: echorepo/templates/explore.html:119 echorepo/templates/results.html:782
 msgid "min"
 msgstr "perc"
 
-#: echorepo/templates/explore.html:112 echorepo/templates/results.html:855
+#: echorepo/templates/explore.html:124 echorepo/templates/search.html:45
+msgid "pH max"
+msgstr "max. pH"
+
+#: echorepo/templates/explore.html:124 echorepo/templates/results.html:787
 msgid "max"
 msgstr "max"
 
-#: echorepo/templates/explore.html:117 echorepo/templates/results.html:844
+#: echorepo/templates/explore.html:129 echorepo/templates/results.html:776
 #: echorepo/templates/search.html:21 static/js/map.js:354
 msgid "Any country"
 msgstr "Bármely ország"
 
-#: echorepo/templates/explore.html:121 echorepo/templates/results.html:827
+#: echorepo/templates/explore.html:133 echorepo/templates/results.html:759
 #: echorepo/templates/search.html:29
 msgid "Biogeographical region"
 msgstr "Biológiai földrajzi régió"
 
-#: echorepo/templates/explore.html:125 echorepo/templates/results.html:830
+#: echorepo/templates/explore.html:137 echorepo/templates/results.html:762
 #: echorepo/templates/search.html:31
 msgid "Any region"
 msgstr "Bármely régió"
 
-#: echorepo/templates/explore.html:140 echorepo/templates/results.html:858
+#: echorepo/templates/explore.html:145 echorepo/templates/search.html:54
+msgid "Date from"
+msgstr "Dátum"
+
+#: echorepo/templates/explore.html:149 echorepo/templates/search.html:59
+msgid "Date to"
+msgstr "Időpont"
+
+#: echorepo/templates/explore.html:152 echorepo/templates/results.html:790
 msgid "Apply"
 msgstr "Alkalmazás"
 
-#: echorepo/templates/explore.html:145 echorepo/templates/results.html:863
+#: echorepo/templates/explore.html:157 echorepo/templates/results.html:795
 msgid "Export filtered (0)"
 msgstr "Szűrt export (0)"
 
-#: echorepo/templates/explore.html:151
+#: echorepo/templates/explore.html:163
 msgid "Copy view link"
 msgstr "A megtekintés másolása"
 
@@ -1094,31 +1114,23 @@ msgstr ""
 "\n"
 "Később."
 
-#: echorepo/templates/results.html:760
-msgid "Download"
-msgstr "Letöltés"
-
-#: echorepo/templates/results.html:766
-msgid "Canonical exports"
-msgstr "Kanonikai export"
-
-#: echorepo/templates/results.html:812
-msgid "All canonical (zip)"
-msgstr "Minden kanonikus (zip)"
-
-#: echorepo/templates/results.html:858
+#: echorepo/templates/results.html:790
 msgid "Apply map filters"
 msgstr "Térképszűrők alkalmazása"
 
-#: echorepo/templates/results.html:861
+#: echorepo/templates/results.html:793
 msgid "Export rows matching current map filters"
 msgstr "Az aktuális térkép-szűrőkhöz illeszkedő sorok exportálása"
 
-#: echorepo/templates/results.html:902
+#: echorepo/templates/results.html:812
+msgid "Hover over marked text or select it to reveal the English translation."
+msgstr "Hover felett jelölt szöveg vagy válassza ki, hogy felfedje az angol fordítás."
+
+#: echorepo/templates/results.html:840
 msgid "Privacy information"
 msgstr "Adatvédelmi információk"
 
-#: echorepo/templates/results.html:956
+#: echorepo/templates/results.html:894
 msgid ""
 "I have read the privacy information above and I consent to the processing of "
 "my personal data for\n"
@@ -1130,60 +1142,44 @@ msgstr ""
 "\n"
 "Ez a projekt."
 
-#: echorepo/templates/results.html:972
+#: echorepo/templates/results.html:910
 msgid "Accept and continue"
 msgstr "Fogadja el és folytassa"
 
-#: echorepo/templates/results.html:1728
+#: echorepo/templates/results.html:1666
 msgid "Show on map"
 msgstr "Térkép megjelenítése"
 
-#: echorepo/templates/results.html:1754 echorepo/templates/results.html:1802
-#: echorepo/templates/results.html:1820
+#: echorepo/templates/results.html:1692 echorepo/templates/results.html:1740
+#: echorepo/templates/results.html:1758
 msgid "Could not locate this sample on the map."
 msgstr "Nem sikerült megtalálni ezt a mintát a térképen."
 
-#: echorepo/templates/search.html:40
-msgid "pH min"
-msgstr "pH min"
-
-#: echorepo/templates/search.html:45
-msgid "pH max"
-msgstr "max. pH"
-
-#: echorepo/templates/search.html:54
-msgid "Date from"
-msgstr "Dátum"
-
-#: echorepo/templates/search.html:59
-msgid "Date to"
-msgstr "Időpont"
-
-#: echorepo/templates/search.html:67
+#: echorepo/templates/search.html:67 echorepo/templates/search.html:71
 msgid "Export current search"
 msgstr "Aktuális keresés exportálása"
 
-#: echorepo/templates/search.html:70
+#: echorepo/templates/search.html:74
 msgid "Sign in to export results as ZIP."
 msgstr "Jelentkezzen be az exportra, mint ZIP."
 
-#: echorepo/templates/search.html:86
+#: echorepo/templates/search.html:90
 msgid "Map"
 msgstr "Térkép"
 
-#: echorepo/templates/search.html:88
+#: echorepo/templates/search.html:92
 msgid "Timestamp"
 msgstr "Időbélyegző"
 
-#: echorepo/templates/search.html:93
+#: echorepo/templates/search.html:97
 msgid "Collected by"
 msgstr "Gyűjtötte:"
 
-#: echorepo/templates/search.html:123
+#: echorepo/templates/search.html:127
 msgid "No results for these filters."
 msgstr "Ezekre a szűrőkre nincs eredmény."
 
-#: echorepo/templates/search.html:138
+#: echorepo/templates/search.html:142
 msgid "Search results pages"
 msgstr "Keresés eredménye oldalak"
 
@@ -1264,6 +1260,40 @@ msgstr "Javasolt hivatkozás"
 msgid "No Zenodo publications have been logged yet."
 msgstr "A Zenodo kiadványait még nem jegyezték be."
 
+#: echorepo/templates/partials/canonical_download_menu.html:3
+msgid "Soil samples"
+msgstr "Talajminták"
+
+#: echorepo/templates/partials/canonical_download_menu.html:4
+msgid "Sample images"
+msgstr "Mintaképek"
+
+#: echorepo/templates/partials/canonical_download_menu.html:5
+msgid "Laboratory measurements"
+msgstr "Laboratóriumi mérések"
+
+#: echorepo/templates/partials/canonical_download_menu.html:11
+#: echorepo/templates/partials/canonical_download_menu.html:25
+#: echorepo/templates/partials/canonical_download_menu.html:29
+msgid "Download"
+msgstr "Letöltés"
+
+#: echorepo/templates/partials/canonical_download_menu.html:15
+msgid "Canonical exports"
+msgstr "Kanonikai export"
+
+#: echorepo/templates/partials/canonical_download_menu.html:16
+msgid "Choose a dataset and file format."
+msgstr "Válassza ki az adatelemet és a fájlformátumot."
+
+#: echorepo/templates/partials/canonical_download_menu.html:38
+msgid "All canonical (zip)"
+msgstr "Minden kanonikus (zip)"
+
+#: echorepo/templates/partials/canonical_download_menu.html:39
+msgid "Complete dataset and reference tables"
+msgstr "Teljes adatkészlet és referenciatáblázatok"
+
 #: echorepo/templates/partials/loess_map_attribution.html:11
 msgid "EU Mission “A Soil Deal for Europe”"
 msgstr "Az EU \"A talajügyi megállapodás Európáért\" missziója"
@@ -1320,12 +1350,12 @@ msgstr "A vágólapra másolt link"
 msgid "Copy this link:"
 msgstr "Másold ezt a linket:"
 
-#: static/js/map.js:921 static/js/map.js:3713
+#: static/js/map.js:921 static/js/map.js:3742
 #, python-brace-format
 msgid "Export filtered (${n})"
 msgstr "Kivitel szűrve (${n})"
 
-#: static/js/map.js:931 static/js/map.js:3501
+#: static/js/map.js:931 static/js/map.js:3530
 msgid "Release mouse to finish drawing."
 msgstr "Engedd el az egeret, hogy befejezze a rajzot."
 
@@ -1345,65 +1375,65 @@ msgstr ""
 msgid "Unit conversion help"
 msgstr "Egységkonverziós segítség"
 
-#: static/js/map.js:2003
+#: static/js/map.js:2025
 msgid "Texture"
 msgstr "Textúra"
 
-#: static/js/map.js:2038
+#: static/js/map.js:2065
 msgid "Observations"
 msgstr "Megfigyelések"
 
-#: static/js/map.js:2677 static/js/map.js:4068
+#: static/js/map.js:2705 static/js/map.js:4097
 msgid "Loading map data..."
 msgstr "Térképadatok betöltése..."
 
-#: static/js/map.js:2681
+#: static/js/map.js:2709
 msgid "Please wait"
 msgstr "Kérem, várjon"
 
-#: static/js/map.js:2960
+#: static/js/map.js:2988
 msgid "Loading..."
 msgstr "Betöltés..."
 
-#: static/js/map.js:3331
+#: static/js/map.js:3360
 msgid "Draw selection rectangle"
 msgstr "A kijelölési téglalap rajzolása"
 
-#: static/js/map.js:3342
+#: static/js/map.js:3371
 msgid "Delete last point drawn"
 msgstr "Az utolsó lehívott pont törlése"
 
-#: static/js/map.js:3350
+#: static/js/map.js:3379
 msgid "Click and drag to draw a selection rectangle. You can draw more than one."
 msgstr ""
 "Kattintson és húzza, hogy rajzoljon egy választás téglalap. Többet is "
 "rajzolhatsz."
 
-#: static/js/map.js:3356
+#: static/js/map.js:3385
 msgid "Release mouse to add this rectangle to the selection."
 msgstr "Engedje el az egeret, hogy ezt a téglalapot a kiválasztáshoz."
 
-#: static/js/map.js:3437
+#: static/js/map.js:3466
 msgid "No selected samples to export."
 msgstr "Kiválasztott mintákat nem lehet exportálni."
 
-#: static/js/map.js:3783
+#: static/js/map.js:3812
 msgid "Please sign in to export data."
 msgstr "Kérem, jelentkezzen be az adatok exportálásához."
 
-#: static/js/map.js:3854
+#: static/js/map.js:3883
 msgid "Loading sample..."
 msgstr "A minta betöltése..."
 
-#: static/js/map.js:4000
+#: static/js/map.js:4029
 msgid "Rendering markers..."
 msgstr "Jelölések..."
 
-#: static/js/map.js:4001
+#: static/js/map.js:4030
 msgid "Building clusters and popups"
 msgstr "Építési klaszterek és poppok"
 
-#: static/js/map.js:4069
+#: static/js/map.js:4098
 msgid "Preparing map"
 msgstr "A térkép előkészítése"
 

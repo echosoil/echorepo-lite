@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-20 12:00+0000\n"
+"POT-Creation-Date: 2026-12-01 15:46+0000\n"
 "PO-Revision-Date: 2026-08-22 16:23+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: sv\n"
@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: echorepo/i18n.py:108
 #, python-brace-format
@@ -68,17 +68,17 @@ msgstr "Clear"
 msgid "Export filtered ({n})"
 msgstr "Exportfiltrerat ({n})"
 
-#: echorepo/i18n.py:120 echorepo/templates/explore.html:131 static/js/map.js:1979
+#: echorepo/i18n.py:120 echorepo/templates/explore.html:143 static/js/map.js:2001
 msgid "Date"
 msgstr "Datum"
 
-#: echorepo/i18n.py:121 static/js/map.js:1984
+#: echorepo/i18n.py:121 static/js/map.js:2006
 msgid "QR code"
 msgstr "QR-kod"
 
-#: echorepo/i18n.py:122 echorepo/i18n.py:148 echorepo/templates/explore.html:104
-#: echorepo/templates/results.html:847 echorepo/templates/search.html:90
-#: static/js/map.js:1989
+#: echorepo/i18n.py:122 echorepo/i18n.py:149 echorepo/templates/explore.html:116
+#: echorepo/templates/results.html:779 echorepo/templates/search.html:94
+#: static/js/map.js:2011
 msgid "pH"
 msgstr "pH"
 
@@ -86,27 +86,27 @@ msgstr "pH"
 msgid "Colour"
 msgstr "Färg"
 
-#: echorepo/i18n.py:124 static/js/map.js:1994
+#: echorepo/i18n.py:124 static/js/map.js:2016
 msgid "Soil organic matter"
 msgstr "Jordens organiska materia"
 
-#: echorepo/i18n.py:125 static/js/map.js:2008
+#: echorepo/i18n.py:125 static/js/map.js:2030
 msgid "Structure"
 msgstr "Struktur"
 
-#: echorepo/i18n.py:126 static/js/map.js:2013
+#: echorepo/i18n.py:126 static/js/map.js:2035
 msgid "Earthworms"
 msgstr "Jordmaskar"
 
-#: echorepo/i18n.py:127 static/js/map.js:2018
+#: echorepo/i18n.py:127 static/js/map.js:2040
 msgid "Plastic"
 msgstr "Plast"
 
-#: echorepo/i18n.py:128 static/js/map.js:2023
+#: echorepo/i18n.py:128 static/js/map.js:2045
 msgid "Debris"
 msgstr "Debris"
 
-#: echorepo/i18n.py:129 static/js/map.js:2028
+#: echorepo/i18n.py:129 static/js/map.js:2050
 msgid "Contamination"
 msgstr "Förorening"
 
@@ -118,201 +118,205 @@ msgstr "Metals"
 msgid "Elemental concentrations"
 msgstr "Elementala koncentrationer"
 
-#: echorepo/i18n.py:132
+#: echorepo/i18n.py:132 static/js/map.js:1856
+msgid "English translation"
+msgstr "Engelsk översättning"
+
+#: echorepo/i18n.py:133
 msgid "Draw a rectangle"
 msgstr "Rita en rektangel"
 
-#: echorepo/i18n.py:133
+#: echorepo/i18n.py:134
 msgid "Click and drag to draw a rectangle."
 msgstr "Klicka och dra för att dra en rektangel."
 
-#: echorepo/i18n.py:134 static/js/map.js:3338
+#: echorepo/i18n.py:135 static/js/map.js:3367
 msgid "Cancel drawing"
 msgstr "Avbryt ritning"
 
-#: echorepo/i18n.py:135 static/js/map.js:3339
+#: echorepo/i18n.py:136 static/js/map.js:3368
 msgid "Cancel"
 msgstr "Avbokning"
 
-#: echorepo/i18n.py:136 static/js/map.js:3343
+#: echorepo/i18n.py:137 static/js/map.js:3372
 msgid "Delete last point"
 msgstr "Ta bort sista punkten"
 
-#: echorepo/i18n.py:137 static/js/map.js:1387
+#: echorepo/i18n.py:138 static/js/map.js:1387
 msgid "Street map"
 msgstr "Street Karta"
 
-#: echorepo/i18n.py:138 static/js/map.js:1388
+#: echorepo/i18n.py:139 static/js/map.js:1388
 msgid "Satellite"
 msgstr "Satellit"
 
-#: echorepo/i18n.py:139 static/js/map.js:1266 static/js/map.js:1392
+#: echorepo/i18n.py:140 static/js/map.js:1266 static/js/map.js:1392
 msgid "Biogeographical regions"
 msgstr "Biogeografiska regioner"
 
-#: echorepo/i18n.py:140 static/js/map.js:1395
+#: echorepo/i18n.py:141 static/js/map.js:1395
 msgid "LOESS soil observations"
 msgstr "LOESS jordobservationer"
 
-#: echorepo/i18n.py:142
+#: echorepo/i18n.py:143
 msgid "Dry soil"
 msgstr "Torr jord"
 
-#: echorepo/i18n.py:143
+#: echorepo/i18n.py:144
 msgid "Wet soil"
 msgstr "Våt jord"
 
-#: echorepo/i18n.py:144
+#: echorepo/i18n.py:145
 msgid "Erosion"
 msgstr "Erosion"
 
-#: echorepo/i18n.py:145
+#: echorepo/i18n.py:146
 msgid "Sealed soil"
 msgstr "Förseglad jord"
 
-#: echorepo/i18n.py:146
+#: echorepo/i18n.py:147
 msgid "Soil degradation"
 msgstr "Jordförstöring"
 
-#: echorepo/i18n.py:147
+#: echorepo/i18n.py:148
 msgid "Loss of organic matter"
 msgstr "Förlust av organisk materia"
 
-#: echorepo/i18n.py:149
+#: echorepo/i18n.py:150 echorepo/templates/partials/canonical_download_menu.html:6
 msgid "Biodiversity"
 msgstr "Biodiversitet"
 
-#: echorepo/i18n.py:150
+#: echorepo/i18n.py:151
 msgid "Other/uncategorized"
 msgstr "Övriga/okategoriserade"
 
-#: echorepo/i18n.py:151 static/js/loess_overlay.js:112
+#: echorepo/i18n.py:152 static/js/loess_overlay.js:112
 #, python-brace-format
 msgid "LOESS · {category}"
 msgstr "LOESS ·{category}"
 
-#: echorepo/i18n.py:152 static/js/loess_overlay.js:115
+#: echorepo/i18n.py:153 static/js/loess_overlay.js:115
 msgid "Place"
 msgstr "Plats"
 
-#: echorepo/i18n.py:153 echorepo/templates/explore.html:114
-#: echorepo/templates/results.html:841 echorepo/templates/search.html:19
-#: echorepo/templates/search.html:89 static/js/loess_overlay.js:116
+#: echorepo/i18n.py:154 echorepo/templates/explore.html:126
+#: echorepo/templates/results.html:773 echorepo/templates/search.html:19
+#: echorepo/templates/search.html:93 static/js/loess_overlay.js:116
 msgid "Country"
 msgstr "Landet"
 
-#: echorepo/i18n.py:154 static/js/loess_overlay.js:117
+#: echorepo/i18n.py:155 static/js/loess_overlay.js:117
 msgid "Observed"
 msgstr "Observerad"
 
-#: echorepo/i18n.py:155 static/js/loess_overlay.js:118
+#: echorepo/i18n.py:156 static/js/loess_overlay.js:118
 msgid "Affected radius"
 msgstr "Påverkad radie"
 
-#: echorepo/i18n.py:156 static/js/loess_overlay.js:120
+#: echorepo/i18n.py:157 static/js/loess_overlay.js:120
 msgid "Description"
 msgstr "Beskrivning"
 
-#: echorepo/i18n.py:157 static/js/loess_overlay.js:121
+#: echorepo/i18n.py:158 static/js/loess_overlay.js:121
 msgid "Potential cause"
 msgstr "Potentiell orsak"
 
-#: echorepo/i18n.py:158 static/js/loess_overlay.js:122
+#: echorepo/i18n.py:159 static/js/loess_overlay.js:122
 msgid "Category (original)"
 msgstr "Kategori (ursprunglig)"
 
-#: echorepo/i18n.py:159 static/js/loess_overlay.js:123
+#: echorepo/i18n.py:160 static/js/loess_overlay.js:123
 msgid "Review status"
 msgstr "Granska status"
 
-#: echorepo/i18n.py:160 static/js/loess_overlay.js:125
+#: echorepo/i18n.py:161 static/js/loess_overlay.js:125
 msgid "Accepted"
 msgstr "Accepterad"
 
-#: echorepo/i18n.py:161 static/js/loess_overlay.js:126
+#: echorepo/i18n.py:162 static/js/loess_overlay.js:126
 msgid "LOESS observation ID"
 msgstr "LOESS observation ID"
 
-#: echorepo/i18n.py:162 static/js/loess_overlay.js:92
+#: echorepo/i18n.py:163 static/js/loess_overlay.js:92
 msgid "Open larger LOESS photograph"
 msgstr "Öppna större LOESS foto"
 
-#: echorepo/i18n.py:163 static/js/loess_overlay.js:95
+#: echorepo/i18n.py:164 static/js/loess_overlay.js:95
 msgid "Photograph supplied with the LOESS soil observation"
 msgstr "Fotografi levererad med LOESS jordobservation"
 
-#: echorepo/i18n.py:164 static/js/loess_overlay.js:101
+#: echorepo/i18n.py:165 static/js/loess_overlay.js:101
 msgid "Photograph from LOESS · Click to enlarge"
 msgstr "Foto från LOESS · Klicka för att förstora"
 
-#: echorepo/i18n.py:165 static/js/loess_overlay.js:130
+#: echorepo/i18n.py:166 static/js/loess_overlay.js:130
 msgid "Citizen-reported soil condition · Source: "
 msgstr "Medborgarrapporterade markförhållanden · Källa:"
 
-#: echorepo/i18n.py:166 static/js/loess_overlay.js:135
+#: echorepo/i18n.py:167 static/js/loess_overlay.js:135
 msgid "LOESS Soil Map"
 msgstr "LOESS Soil Map"
 
-#: echorepo/i18n.py:167 static/js/loess_overlay.js:212
+#: echorepo/i18n.py:168 static/js/loess_overlay.js:212
 #, python-brace-format
 msgid "LOESS: {category}"
 msgstr "LOESS: {category}"
 
-#: echorepo/i18n.py:168 static/js/loess_overlay.js:239
+#: echorepo/i18n.py:169 static/js/loess_overlay.js:239
 #, python-brace-format
 msgid "LOESS observations ({n})"
 msgstr "LOESS observationer ({n})"
 
-#: echorepo/i18n.py:169 static/js/loess_overlay.js:261
+#: echorepo/i18n.py:170 static/js/loess_overlay.js:261
 msgid "Circle radius = reported affected area (m), not location uncertainty."
 msgstr "Cirkelradie = rapporterat påverkat område (m), inte plats osäkerhet."
 
-#: echorepo/i18n.py:170 static/js/loess_overlay.js:290
+#: echorepo/i18n.py:171 static/js/loess_overlay.js:290
 msgid "No geolocated LOESS observations in the supplied GeoJSON."
 msgstr "Inga geolokaliserade LOESS-observationer i GeoJSON."
 
-#: echorepo/i18n.py:171 static/js/loess_overlay.js:298
+#: echorepo/i18n.py:172 static/js/loess_overlay.js:298
 #, python-brace-format
 msgid "LOESS unavailable: {error}"
 msgstr "LOESS Otillgänglig:{error}"
 
-#: echorepo/i18n.py:172 static/js/map.js:3946
+#: echorepo/i18n.py:173 static/js/map.js:3975
 msgid "Loading samples..."
 msgstr "Ledande prover..."
 
-#: echorepo/i18n.py:173 static/js/map.js:3947
+#: echorepo/i18n.py:174 static/js/map.js:3976
 msgid "Fetching visible map area"
 msgstr "Fetching synlig karta område"
 
-#: echorepo/i18n.py:174
+#: echorepo/i18n.py:175
 msgid "Selection export to a file"
 msgstr "Urval export till en fil"
 
-#: echorepo/i18n.py:175
+#: echorepo/i18n.py:176
 msgid "Selection export"
 msgstr "Urval export"
 
-#: echorepo/i18n.py:176
+#: echorepo/i18n.py:177
 msgid "Use selection tool"
 msgstr "Använd urvalsverktyg"
 
-#: echorepo/i18n.py:177
+#: echorepo/i18n.py:178
 msgid "to draw one or more areas"
 msgstr "att dra ett eller flera områden"
 
-#: echorepo/i18n.py:178
+#: echorepo/i18n.py:179
 msgid "Export selection"
 msgstr "Exportval"
 
-#: echorepo/i18n.py:179
+#: echorepo/i18n.py:180
 msgid "Clear selection"
 msgstr "Klart urval"
 
-#: echorepo/i18n.py:180
+#: echorepo/i18n.py:181
 msgid "Loading sample details..."
 msgstr "Ledande prov detaljer..."
 
-#: echorepo/i18n.py:182 static/js/map.js:1611
+#: echorepo/i18n.py:183 static/js/map.js:1611
 msgid "Percentage values (%) can be converted to mg/kg by multiplying by 10000."
 msgstr "Procentvärdena (%) kan omvandlas till mg/kg genom att multiplicera med 10000."
 
@@ -350,99 +354,99 @@ msgstr ""
 "Access och ladda ner dina markprover. En del av EU-finansierade ECHO-"
 "projektet."
 
-#: echorepo/templates/base.html:179
+#: echorepo/templates/base.html:183
 msgid "Skip to content"
 msgstr "Hoppa till innehåll"
 
-#: echorepo/templates/base.html:185
+#: echorepo/templates/base.html:189
 msgid "Primary"
 msgstr "Primär"
 
-#: echorepo/templates/base.html:188
+#: echorepo/templates/base.html:192
 msgid "ECHOrepo logo"
 msgstr "ECHOrepo logotyp"
 
-#: echorepo/templates/base.html:194
+#: echorepo/templates/base.html:198
 msgid "Toggle navigation"
 msgstr "Växla navigering"
 
-#: echorepo/templates/base.html:201
+#: echorepo/templates/base.html:205
 msgid "About"
 msgstr "Om"
 
-#: echorepo/templates/base.html:203
+#: echorepo/templates/base.html:207
 msgid "For Participants"
 msgstr "För deltagare"
 
-#: echorepo/templates/base.html:205
+#: echorepo/templates/base.html:209
 msgid "Partners"
 msgstr "Partners"
 
-#: echorepo/templates/base.html:207
+#: echorepo/templates/base.html:211
 msgid "News & Events"
 msgstr "Nyheter och evenemang"
 
-#: echorepo/templates/base.html:210
+#: echorepo/templates/base.html:214
 msgid "Resources"
 msgstr "Resurser"
 
-#: echorepo/templates/base.html:213
+#: echorepo/templates/base.html:217
 msgid "Media Kit"
 msgstr "Media Kit"
 
-#: echorepo/templates/base.html:215
+#: echorepo/templates/base.html:219
 msgid "Publications"
 msgstr "Publikationer"
 
-#: echorepo/templates/base.html:217
+#: echorepo/templates/base.html:221
 msgid "Newsletter Archive"
 msgstr "Nyhetsbrev Arkiv"
 
-#: echorepo/templates/base.html:218
+#: echorepo/templates/base.html:222
 msgid "Zenodo Publications"
 msgstr "Zenodo publikationer"
 
-#: echorepo/templates/base.html:233
+#: echorepo/templates/base.html:237
 msgid "Change language"
 msgstr "Ändra språk"
 
-#: echorepo/templates/base.html:253
+#: echorepo/templates/base.html:257
 msgid "Logged in as"
 msgstr "Logga in som"
 
-#: echorepo/templates/base.html:259
+#: echorepo/templates/base.html:263
 msgid "Logout"
 msgstr "Logout"
 
-#: echorepo/templates/base.html:263
+#: echorepo/templates/base.html:267
 msgid "Sign in"
 msgstr "Logga in"
 
-#: echorepo/templates/base.html:281
+#: echorepo/templates/base.html:285
 msgid "Close"
 msgstr "Nära"
 
-#: echorepo/templates/base.html:293
+#: echorepo/templates/base.html:297
 msgid "ECHOrepo is part of the EU- and UKRI-funded"
 msgstr "ECHOrepo ingår i EU- och UKRI-finansierade"
 
-#: echorepo/templates/base.html:293
+#: echorepo/templates/base.html:297
 msgid "project"
 msgstr "projektprojekt"
 
-#: echorepo/templates/base.html:295
+#: echorepo/templates/base.html:299
 msgid "Need help?"
 msgstr "Behöver du hjälp?"
 
-#: echorepo/templates/base.html:303
+#: echorepo/templates/base.html:307
 msgid "Funded by UK Research and Innovation (UKRI)"
 msgstr "Finansierad av UK Research and Innovation (UKRI)"
 
-#: echorepo/templates/base.html:309
+#: echorepo/templates/base.html:313
 msgid "Co-funded by the European Union"
 msgstr "Samfinansierad av Europeiska unionen"
 
-#: echorepo/templates/base.html:313
+#: echorepo/templates/base.html:317
 msgid "Funded by the European Union and UK Research and Innovation"
 msgstr "Finansierad av EU och UK Research and Innovation"
 
@@ -465,7 +469,7 @@ msgstr "Filen koordinatfrågor hittades inte:"
 
 #: echorepo/templates/coordinate_issues.html:25
 #: echorepo/templates/coordinate_issues.html:134 echorepo/templates/search.html:11
-#: echorepo/templates/search.html:87
+#: echorepo/templates/search.html:91
 msgid "Sample / QR"
 msgstr "Prov / QR"
 
@@ -483,8 +487,8 @@ msgstr "Issue typ"
 msgid "Any issue"
 msgstr "Alla problem"
 
-#: echorepo/templates/coordinate_issues.html:48 echorepo/templates/explore.html:88
-#: echorepo/templates/search.html:73
+#: echorepo/templates/coordinate_issues.html:48 echorepo/templates/explore.html:100
+#: echorepo/templates/search.html:77
 msgid "Search"
 msgstr "Sök efter Sök"
 
@@ -582,13 +586,13 @@ msgstr "Användare"
 
 #: echorepo/templates/coordinate_issues.html:136
 #: echorepo/templates/coordinate_issues.html:167 echorepo/templates/issues.html:31
-#: echorepo/templates/issues.html:77 echorepo/templates/search.html:91
+#: echorepo/templates/issues.html:77 echorepo/templates/search.html:95
 msgid "Lat"
 msgstr "Lat"
 
 #: echorepo/templates/coordinate_issues.html:137
 #: echorepo/templates/coordinate_issues.html:176 echorepo/templates/issues.html:32
-#: echorepo/templates/issues.html:78 echorepo/templates/search.html:92
+#: echorepo/templates/issues.html:78 echorepo/templates/search.html:96
 msgid "Lon"
 msgstr "Lon"
 
@@ -618,8 +622,8 @@ msgstr "Land OK?"
 msgid "Save"
 msgstr "Spara"
 
-#: echorepo/templates/coordinate_issues.html:154 echorepo/templates/search.html:105
-#: echorepo/templates/search.html:106
+#: echorepo/templates/coordinate_issues.html:154 echorepo/templates/search.html:109
+#: echorepo/templates/search.html:110
 msgid "Show this sample on map"
 msgstr "Visa detta prov på kartan"
 
@@ -698,15 +702,15 @@ msgstr "Read-only"
 msgid "No coordinate issues for these filters."
 msgstr "Inga samordnade problem för dessa filter."
 
-#: echorepo/templates/coordinate_issues.html:273 echorepo/templates/search.html:135
+#: echorepo/templates/coordinate_issues.html:273 echorepo/templates/search.html:139
 msgid "Showing page"
 msgstr "Visa sida"
 
-#: echorepo/templates/coordinate_issues.html:273 echorepo/templates/search.html:135
+#: echorepo/templates/coordinate_issues.html:273 echorepo/templates/search.html:139
 msgid "of"
 msgstr "av"
 
-#: echorepo/templates/coordinate_issues.html:274 echorepo/templates/search.html:136
+#: echorepo/templates/coordinate_issues.html:274 echorepo/templates/search.html:140
 msgid "results"
 msgstr "resultat"
 
@@ -714,58 +718,74 @@ msgstr "resultat"
 msgid "ECHOrepo — Explore"
 msgstr "ECHOrepo - Utforska"
 
-#: echorepo/templates/explore.html:71
+#: echorepo/templates/explore.html:83
 msgid "Explore the map"
 msgstr "Utforska kartan"
 
-#: echorepo/templates/explore.html:74
+#: echorepo/templates/explore.html:86
 msgid "Sign in to export data and access your personal samples."
 msgstr "Logga in för att exportera data och få tillgång till dina personliga prover."
 
-#: echorepo/templates/explore.html:82
+#: echorepo/templates/explore.html:94
 msgid "Download dataset from Zenodo"
 msgstr "Ladda ner dataset från Zenodo"
 
-#: echorepo/templates/explore.html:94 echorepo/templates/results.html:547
+#: echorepo/templates/explore.html:106 echorepo/templates/results.html:547
 msgid "Mobile version"
 msgstr "Mobilversion"
 
-#: echorepo/templates/explore.html:97 echorepo/templates/results.html:553
+#: echorepo/templates/explore.html:109 echorepo/templates/results.html:553
 msgid "Desktop version"
 msgstr "Desktop version"
 
-#: echorepo/templates/explore.html:107 echorepo/templates/results.html:850
+#: echorepo/templates/explore.html:119 echorepo/templates/search.html:40
+msgid "pH min"
+msgstr "pH min"
+
+#: echorepo/templates/explore.html:119 echorepo/templates/results.html:782
 msgid "min"
 msgstr "min"
 
-#: echorepo/templates/explore.html:112 echorepo/templates/results.html:855
+#: echorepo/templates/explore.html:124 echorepo/templates/search.html:45
+msgid "pH max"
+msgstr "pH max"
+
+#: echorepo/templates/explore.html:124 echorepo/templates/results.html:787
 msgid "max"
 msgstr "max"
 
-#: echorepo/templates/explore.html:117 echorepo/templates/results.html:844
+#: echorepo/templates/explore.html:129 echorepo/templates/results.html:776
 #: echorepo/templates/search.html:21 static/js/map.js:354
 msgid "Any country"
 msgstr "Alla länder"
 
-#: echorepo/templates/explore.html:121 echorepo/templates/results.html:827
+#: echorepo/templates/explore.html:133 echorepo/templates/results.html:759
 #: echorepo/templates/search.html:29
 msgid "Biogeographical region"
 msgstr "Biogeografiska regionen"
 
-#: echorepo/templates/explore.html:125 echorepo/templates/results.html:830
+#: echorepo/templates/explore.html:137 echorepo/templates/results.html:762
 #: echorepo/templates/search.html:31
 msgid "Any region"
 msgstr "Alla regioner"
 
-#: echorepo/templates/explore.html:140 echorepo/templates/results.html:858
+#: echorepo/templates/explore.html:145 echorepo/templates/search.html:54
+msgid "Date from"
+msgstr "Datum från"
+
+#: echorepo/templates/explore.html:149 echorepo/templates/search.html:59
+msgid "Date to"
+msgstr "Datum för"
+
+#: echorepo/templates/explore.html:152 echorepo/templates/results.html:790
 msgid "Apply"
 msgstr "Applicera"
 
-#: echorepo/templates/explore.html:145 echorepo/templates/results.html:863
+#: echorepo/templates/explore.html:157 echorepo/templates/results.html:795
 msgid "Export filtered (0)"
 msgstr "Exportfiltrerat (0)"
 
-#: echorepo/templates/explore.html:151
+#: echorepo/templates/explore.html:163
 msgid "Copy view link"
 msgstr "Copy View Link"
 
@@ -1097,31 +1117,25 @@ msgstr ""
 "\n"
 "senare."
 
-#: echorepo/templates/results.html:760
-msgid "Download"
-msgstr "Ladda ner"
-
-#: echorepo/templates/results.html:766
-msgid "Canonical exports"
-msgstr "Kanonisk export"
-
-#: echorepo/templates/results.html:812
-msgid "All canonical (zip)"
-msgstr "Alla kanoniska (zip)"
-
-#: echorepo/templates/results.html:858
+#: echorepo/templates/results.html:790
 msgid "Apply map filters"
 msgstr "Applicera kartfilter"
 
-#: echorepo/templates/results.html:861
+#: echorepo/templates/results.html:793
 msgid "Export rows matching current map filters"
 msgstr "Exportrader som matchar aktuella kartfilter"
 
-#: echorepo/templates/results.html:902
+#: echorepo/templates/results.html:812
+msgid "Hover over marked text or select it to reveal the English translation."
+msgstr ""
+"Hover över markerad text eller välj den för att avslöja den engelska "
+"översättningen."
+
+#: echorepo/templates/results.html:840
 msgid "Privacy information"
 msgstr "Integritetsinformation"
 
-#: echorepo/templates/results.html:956
+#: echorepo/templates/results.html:894
 msgid ""
 "I have read the privacy information above and I consent to the processing of "
 "my personal data for\n"
@@ -1133,60 +1147,44 @@ msgstr ""
 "\n"
 "Detta projekt."
 
-#: echorepo/templates/results.html:972
+#: echorepo/templates/results.html:910
 msgid "Accept and continue"
 msgstr "Acceptera och fortsätta"
 
-#: echorepo/templates/results.html:1728
+#: echorepo/templates/results.html:1666
 msgid "Show on map"
 msgstr "Visa på karta"
 
-#: echorepo/templates/results.html:1754 echorepo/templates/results.html:1802
-#: echorepo/templates/results.html:1820
+#: echorepo/templates/results.html:1692 echorepo/templates/results.html:1740
+#: echorepo/templates/results.html:1758
 msgid "Could not locate this sample on the map."
 msgstr "Kunde inte hitta detta prov på kartan."
 
-#: echorepo/templates/search.html:40
-msgid "pH min"
-msgstr "pH min"
-
-#: echorepo/templates/search.html:45
-msgid "pH max"
-msgstr "pH max"
-
-#: echorepo/templates/search.html:54
-msgid "Date from"
-msgstr "Datum från"
-
-#: echorepo/templates/search.html:59
-msgid "Date to"
-msgstr "Datum för"
-
-#: echorepo/templates/search.html:67
+#: echorepo/templates/search.html:67 echorepo/templates/search.html:71
 msgid "Export current search"
 msgstr "Exportera aktuell sökning"
 
-#: echorepo/templates/search.html:70
+#: echorepo/templates/search.html:74
 msgid "Sign in to export results as ZIP."
 msgstr "Logga in för att exportera resultat som ZIP."
 
-#: echorepo/templates/search.html:86
+#: echorepo/templates/search.html:90
 msgid "Map"
 msgstr "Karta"
 
-#: echorepo/templates/search.html:88
+#: echorepo/templates/search.html:92
 msgid "Timestamp"
 msgstr "Timestamp"
 
-#: echorepo/templates/search.html:93
+#: echorepo/templates/search.html:97
 msgid "Collected by"
 msgstr "Samlas av"
 
-#: echorepo/templates/search.html:123
+#: echorepo/templates/search.html:127
 msgid "No results for these filters."
 msgstr "Inga resultat för dessa filter."
 
-#: echorepo/templates/search.html:138
+#: echorepo/templates/search.html:142
 msgid "Search results pages"
 msgstr "Sök resultatsidor"
 
@@ -1267,6 +1265,40 @@ msgstr "Föreslagen referens"
 msgid "No Zenodo publications have been logged yet."
 msgstr "Inga Zenodo-publikationer har loggats ännu."
 
+#: echorepo/templates/partials/canonical_download_menu.html:3
+msgid "Soil samples"
+msgstr "Jordprover"
+
+#: echorepo/templates/partials/canonical_download_menu.html:4
+msgid "Sample images"
+msgstr "Provbilder"
+
+#: echorepo/templates/partials/canonical_download_menu.html:5
+msgid "Laboratory measurements"
+msgstr "Laboratoriemätningar"
+
+#: echorepo/templates/partials/canonical_download_menu.html:11
+#: echorepo/templates/partials/canonical_download_menu.html:25
+#: echorepo/templates/partials/canonical_download_menu.html:29
+msgid "Download"
+msgstr "Ladda ner"
+
+#: echorepo/templates/partials/canonical_download_menu.html:15
+msgid "Canonical exports"
+msgstr "Kanonisk export"
+
+#: echorepo/templates/partials/canonical_download_menu.html:16
+msgid "Choose a dataset and file format."
+msgstr "Välj ett dataset och filformat."
+
+#: echorepo/templates/partials/canonical_download_menu.html:38
+msgid "All canonical (zip)"
+msgstr "Alla kanoniska (zip)"
+
+#: echorepo/templates/partials/canonical_download_menu.html:39
+msgid "Complete dataset and reference tables"
+msgstr "Fullständig dataset och referenstabeller"
+
 #: echorepo/templates/partials/loess_map_attribution.html:11
 msgid "EU Mission “A Soil Deal for Europe”"
 msgstr "EU-uppdraget ”En markaffär för Europa”"
@@ -1322,12 +1354,12 @@ msgstr "Link kopierad till Clipboard"
 msgid "Copy this link:"
 msgstr "Kopiera denna länk:"
 
-#: static/js/map.js:921 static/js/map.js:3713
+#: static/js/map.js:921 static/js/map.js:3742
 #, python-brace-format
 msgid "Export filtered (${n})"
 msgstr "Exportfiltrerat (${n})"
 
-#: static/js/map.js:931 static/js/map.js:3501
+#: static/js/map.js:931 static/js/map.js:3530
 msgid "Release mouse to finish drawing."
 msgstr "Släpp musen för att avsluta ritningen."
 
@@ -1347,63 +1379,63 @@ msgstr ""
 msgid "Unit conversion help"
 msgstr "Enhet konvertering hjälp"
 
-#: static/js/map.js:2003
+#: static/js/map.js:2025
 msgid "Texture"
 msgstr "Texture"
 
-#: static/js/map.js:2038
+#: static/js/map.js:2065
 msgid "Observations"
 msgstr "Observationer"
 
-#: static/js/map.js:2677 static/js/map.js:4068
+#: static/js/map.js:2705 static/js/map.js:4097
 msgid "Loading map data..."
 msgstr "Ladda kartdata..."
 
-#: static/js/map.js:2681
+#: static/js/map.js:2709
 msgid "Please wait"
 msgstr "Vänligen vänta"
 
-#: static/js/map.js:2960
+#: static/js/map.js:2988
 msgid "Loading..."
 msgstr "Loading..."
 
-#: static/js/map.js:3331
+#: static/js/map.js:3360
 msgid "Draw selection rectangle"
 msgstr "Drag urval rektangel"
 
-#: static/js/map.js:3342
+#: static/js/map.js:3371
 msgid "Delete last point drawn"
 msgstr "Ta bort sista punkten dragen"
 
-#: static/js/map.js:3350
+#: static/js/map.js:3379
 msgid "Click and drag to draw a selection rectangle. You can draw more than one."
 msgstr "Klicka och dra för att dra ett urval rektangel. Du kan dra mer än en."
 
-#: static/js/map.js:3356
+#: static/js/map.js:3385
 msgid "Release mouse to add this rectangle to the selection."
 msgstr "Släpp musen för att lägga till denna rektangel till valet."
 
-#: static/js/map.js:3437
+#: static/js/map.js:3466
 msgid "No selected samples to export."
 msgstr "Inga utvalda prover att exportera."
 
-#: static/js/map.js:3783
+#: static/js/map.js:3812
 msgid "Please sign in to export data."
 msgstr "Vänligen logga in för att exportera data."
 
-#: static/js/map.js:3854
+#: static/js/map.js:3883
 msgid "Loading sample..."
 msgstr "Ledande prov..."
 
-#: static/js/map.js:4000
+#: static/js/map.js:4029
 msgid "Rendering markers..."
 msgstr "Gör markörer..."
 
-#: static/js/map.js:4001
+#: static/js/map.js:4030
 msgid "Building clusters and popups"
 msgstr "Bygga kluster och popups"
 
-#: static/js/map.js:4069
+#: static/js/map.js:4098
 msgid "Preparing map"
 msgstr "Förbereda karta"
 
