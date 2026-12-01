@@ -40,6 +40,7 @@ from ..services.canonical_exports import (
     SAMPLE_COLUMNS as CANONICAL_SAMPLE_COLS,
 )
 from ..services.canonical_exports import (
+    EXPORT_SPECS,
     build_filtered_bundle,
     build_live_csv,
     build_snapshot_bundle,
@@ -47,14 +48,19 @@ from ..services.canonical_exports import (
 from ..services.canonical_exports import (
     looks_like_oxide as _looks_like_oxide,
 )
+from ..services.canonical_xlsx import (
+    XLSX_MIMETYPE,
+    ExcelExportTooLarge,
+    build_canonical_xlsx,
+)
 from ..services.db import get_pg_conn, query_user_df
 from ..services.lab_permissions import can_upload_lab_data
-from ..services.personal_translations import load_personal_translations
 from ..services.lab_uploads import (
     InvalidLabUpload,
     LabImportError,
     import_metals_file,
 )
+from ..services.personal_translations import load_personal_translations
 from ..services.storage.minio import (
     StorageError,
     StorageNotConfigured,
@@ -590,6 +596,36 @@ def download_canonical_sample_parameters():
 @login_required
 def download_canonical_sample_biodiversity():
     return _send_live_canonical_csv("sample_biodiversity.csv")
+
+
+@web_bp.get("/download/canonical/<dataset>.xlsx")
+@login_required
+def download_canonical_xlsx(dataset):
+    filename = dataset + ".csv"
+    if filename not in EXPORT_SPECS:
+        abort(404)
+    g._analytics_extra = {
+        "dataset": _CANONICAL_EXPORTS.get(filename, {}).get("dataset", dataset),
+        "file_name": dataset + ".xlsx",
+        "kind": "canonical_export",
+    }
+    # Include the reference dictionaries for compact lab parameter codes.
+    filenames = [filename]
+    if filename == "sample_parameters.csv":
+        filenames.extend(("parameter_definitions.csv", "analysis_methods.csv"))
+    try:
+        payload = build_canonical_xlsx(
+            filenames=filenames,
+            source_url=request.url_root.rstrip("/") + "/download/canonical/" + filename,
+        )
+    except ExcelExportTooLarge as exc:
+        abort(413, description=str(exc))
+    return send_file(
+        BytesIO(payload),
+        as_attachment=True,
+        download_name=dataset + ".xlsx",
+        mimetype=XLSX_MIMETYPE,
+    )
 
 
 @web_bp.get("/download/canonical/all.zip")
@@ -2173,12 +2209,11 @@ def search_samples():
     def _is_logged_in() -> bool:
         return bool(session.get("user") or (session.get("kc") or {}).get("profile"))
 
-    if fmt == "zip" and not _is_logged_in():
-        # show search page as normal, but deny export
-        abort(403, description="Please sign in to export ZIP files.")
+    if fmt in {"zip", "xlsx"} and not _is_logged_in():
+        abort(403, description="Please sign in to export data files.")
 
-    # ---- special case: export as ZIP ----
-    if fmt == "zip":
+    # ---- special case: export all matching rows ----
+    if fmt in {"zip", "xlsx"}:
         query_string = request.query_string.decode(
             "utf-8",
             errors="replace",
@@ -2201,6 +2236,28 @@ def search_samples():
         with get_pg_conn() as conn, conn.cursor() as cur:
             cur.execute(sql_ids, params)
             sample_ids = [row[0] for row in cur.fetchall() if row and row[0]]
+
+        if fmt == "xlsx":
+            g._analytics_extra = {
+                "dataset": "canonical_filtered",
+                "file_name": "search_export.xlsx",
+                "kind": "canonical_export",
+            }
+            try:
+                payload = build_canonical_xlsx(
+                    filenames=EXPORT_SPECS,
+                    sample_ids=sample_ids,
+                    source_url=snapshot_url,
+                    query_string=query_string,
+                )
+            except ExcelExportTooLarge as exc:
+                abort(413, description=str(exc))
+            return send_file(
+                BytesIO(payload),
+                as_attachment=True,
+                download_name="search_export.xlsx",
+                mimetype=XLSX_MIMETYPE,
+            )
 
         bundle = build_filtered_bundle(
             sample_ids=sample_ids,

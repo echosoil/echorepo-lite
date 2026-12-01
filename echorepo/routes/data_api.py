@@ -764,7 +764,11 @@ def stream_csv(
             output,
             fieldnames=fields,
             extrasaction="ignore",
-            lineterminator="\n",
+            delimiter=",",
+            quoting=csv.QUOTE_MINIMAL,
+            quotechar='"',
+            doublequote=True,
+            lineterminator="\r\n",
         )
         writer.writeheader()
         yield output.getvalue()
