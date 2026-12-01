@@ -127,3 +127,117 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+
+/* Canonical downloads: dataset-first layout with adjacent format links. */
+.echo-download-menu {
+  --bs-dropdown-padding-y: 0.5rem;
+  width: 24rem;
+  max-width: calc(100vw - 1.5rem);
+  max-height: min(75vh, 32rem);
+  overflow-y: auto;
+  padding-inline: 0.75rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.6rem 1.75rem rgba(39, 45, 34, 0.12);
+}
+.echo-download-heading {
+  padding: 0.4rem 0.25rem 0.65rem;
+  line-height: 1.35;
+}
+.echo-download-hint {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--bs-secondary-color);
+  font-weight: 400;
+  white-space: normal;
+}
+.echo-download-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.5rem 3.5rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.25rem;
+}
+.echo-download-row + .echo-download-row {
+  border-top: 1px solid var(--bs-border-color-translucent);
+}
+.echo-download-dataset {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  min-width: 0;
+  font-size: 0.9rem;
+  line-height: 1.25;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.echo-download-dataset > .bi {
+  flex: 0 0 auto;
+  color: var(--ech-green, #2e7d32);
+  font-size: 1.05rem;
+}
+.echo-download-menu .echo-download-format {
+  width: auto;
+  min-height: 2.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.2rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.echo-download-menu .echo-download-excel {
+  color: #256a29;
+  border-color: #b5d4b9;
+  background: #f0f7ef;
+}
+.echo-download-menu .echo-download-format:hover,
+.echo-download-menu .echo-download-format:focus-visible {
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+  border-color: var(--bs-secondary-color);
+}
+.echo-download-menu .echo-download-excel:hover,
+.echo-download-menu .echo-download-excel:focus-visible {
+  background: #dcefdc;
+  color: #1b5421;
+  border-color: #699e70;
+}
+.echo-download-menu .dropdown-item:focus-visible {
+  outline: 2px solid var(--ech-green, #2e7d32);
+  outline-offset: 2px;
+}
+.echo-download-divider {
+  margin: 0.5rem 0;
+}
+.echo-download-menu .echo-download-all {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.65rem 0.5rem;
+  border-radius: 0.45rem;
+  white-space: normal;
+  font-size: 0.88rem;
+  line-height: 1.3;
+  background: var(--bs-tertiary-bg);
+}
+.echo-download-menu .echo-download-all:hover,
+.echo-download-menu .echo-download-all:focus-visible {
+  background: var(--bs-secondary-bg);
+}
+.echo-download-all > .bi {
+  font-size: 1.2rem;
+  color: var(--ech-green, #2e7d32);
+}
+.echo-download-bundle-label {
+  flex: 1;
+  min-width: 0;
+}
+.echo-download-zip-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--bs-secondary-color);
+}
