@@ -21,7 +21,10 @@ enumerating ZIP members should select CSV files rather than assuming every entry
 is a CSV.
 
 The canonical API ZIP, Zenodo publication, versioned canonical snapshots, and
-individual canonical downloads are unaffected. The web search permissions,
+individual canonical downloads are unaffected by this metadata change. All CSV
+serialization uses the shared canonical writer introduced in PR #60. For
+spreadsheet use, the authenticated Search Excel option remains available and
+writes participant text literally. The web search permissions,
 filters, existing CSV filenames, field names, and row selection are unchanged.
 
 ## Validation

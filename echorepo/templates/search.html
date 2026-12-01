@@ -64,7 +64,11 @@
         {% if session.get('user') or (session.get('kc') or {}).get('profile') %}
         <a class="btn btn-outline-primary"
            href="{{ url_for('web.search_samples', format='zip', **link_filters) }}">
-          <i class="bi bi-download"></i> {{ _('Export current search') }}
+          <i class="bi bi-download"></i> {{ _('Export current search') }} (ZIP)
+        </a>
+        <a class="btn btn-outline-primary"
+           href="{{ url_for('web.search_samples', format='xlsx', **link_filters) }}">
+          <i class="bi bi-filetype-xlsx"></i> {{ _('Export current search') }} (Excel)
         </a>
         {% else %}
         <span class="small text-muted search-export-hint">{{ _('Sign in to export results as ZIP.') }}</span>

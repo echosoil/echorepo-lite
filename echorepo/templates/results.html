@@ -805,6 +805,14 @@
 
       </li>
 
+      {% for dataset in ('samples', 'sample_images', 'sample_parameters', 'sample_biodiversity') %}
+      <li>
+        <a class="dropdown-item" href="{{ url_for('web.download_canonical_xlsx', dataset=dataset) }}">
+          <i class="bi bi-filetype-xlsx me-1"></i> <span translate="no">{{ dataset }}.xlsx</span>
+        </a>
+      </li>
+      {% endfor %}
+
       <li>
 
         <a class="dropdown-item" href="{{ url_for('web.download_canonical_zip') }}">

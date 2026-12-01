@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import io
 import json
 import os
@@ -972,8 +973,16 @@ def get_export_df(
 def dataframe_to_csv_body(
     df: pd.DataFrame,
 ) -> str:
-    buffer = io.StringIO()
-    df.to_csv(buffer, index=False)
+    buffer = io.StringIO(newline="")
+    df.to_csv(
+        buffer,
+        index=False,
+        sep=",",
+        quoting=csv.QUOTE_MINIMAL,
+        quotechar='"',
+        doublequote=True,
+        lineterminator="\r\n",
+    )
     return buffer.getvalue()
 
 
@@ -1024,7 +1033,7 @@ def build_live_csv(
 
     return (
         df,
-        "\n".join(header) + dataframe_to_csv_body(df),
+        "\r\n".join(header) + dataframe_to_csv_body(df),
     )
 
 
@@ -1050,7 +1059,7 @@ def build_snapshot_csv(
 
     header.append("")
 
-    return "\n".join(header) + dataframe_to_csv_body(df)
+    return "\r\n".join(header) + dataframe_to_csv_body(df)
 
 
 def build_snapshot_bundle(
@@ -1121,11 +1130,11 @@ def build_filtered_csv(
     """Build a header-first CSV; provenance now lives in the ZIP sidecars.
 
     Keep the existing keyword arguments for callers of this helper.
-    CRLF also makes the CSV writer quote fields containing bare carriage returns.
+    Use the shared canonical serializer, including CRLF record terminators.
     """
     if filename not in FILTERED_EXPORT_FILENAMES:
         raise ValueError(f"Unsupported filtered export: {filename}")
-    return df.to_csv(index=False, lineterminator="\r\n")
+    return dataframe_to_csv_body(df)
 
 
 def _filtered_export_readme(metadata: dict) -> str:
@@ -1149,7 +1158,8 @@ def _filtered_export_readme(metadata: dict) -> str:
         "In spreadsheet applications, select comma as the delimiter and use a "
         "locale with a decimal point (for example English (United States)). "
         "Import identifier and free-text columns as text to avoid automatic "
-        "type or formula interpretation.",
+        "type or formula interpretation. For untrusted free text, prefer the "
+        "Excel download, which writes text cells literally.",
         "",
         "In Python: pd.read_csv('samples_filtered.csv')",
         "",
