@@ -1470,3 +1470,17 @@ msgstr "Подготовка на картата"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Показване само на тази проба на картата"
 
+msgid "Too far from country boundary"
+msgstr "Твърде далеч от границата на държавата"
+
+msgid "Country boundary unverified"
+msgstr "Границата на държавата не е потвърдена"
+
+msgid "Geographical lookup failed"
+msgstr "Неуспешна географска проверка"
+
+msgid "Resolution method"
+msgstr "Метод за определяне"
+
+msgid "Distance to country"
+msgstr "Разстояние до държавата"

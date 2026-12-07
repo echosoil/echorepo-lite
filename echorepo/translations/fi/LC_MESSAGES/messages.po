@@ -1620,3 +1620,17 @@ msgstr "Valmistellaan karttaa"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Näytä vain tämä näyte kartalta"
 
+msgid "Too far from country boundary"
+msgstr "Liian kaukana maan rajasta"
+
+msgid "Country boundary unverified"
+msgstr "Maan rajaa ei vahvistettu"
+
+msgid "Geographical lookup failed"
+msgstr "Maantieteellinen haku epäonnistui"
+
+msgid "Resolution method"
+msgstr "Määritysmenetelmä"
+
+msgid "Distance to country"
+msgstr "Etäisyys maahan"

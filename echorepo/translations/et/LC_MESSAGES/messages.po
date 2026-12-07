@@ -1464,3 +1464,17 @@ msgstr "Kaardi ettevalmistamine"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Ainult selle näidise näitamine kaardil"
 
+msgid "Too far from country boundary"
+msgstr "Riigi piirist liiga kaugel"
+
+msgid "Country boundary unverified"
+msgstr "Riigi piir kontrollimata"
+
+msgid "Geographical lookup failed"
+msgstr "Geograafiline päring ebaõnnestus"
+
+msgid "Resolution method"
+msgstr "Määramismeetod"
+
+msgid "Distance to country"
+msgstr "Kaugus riigist"

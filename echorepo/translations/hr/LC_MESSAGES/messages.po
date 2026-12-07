@@ -1648,3 +1648,17 @@ msgstr "Priprema karte"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Prikaži samo ovaj uzorak na karti"
 
+msgid "Too far from country boundary"
+msgstr "Predaleko od granice države"
+
+msgid "Country boundary unverified"
+msgstr "Granica države nije potvrđena"
+
+msgid "Geographical lookup failed"
+msgstr "Geografsko pretraživanje nije uspjelo"
+
+msgid "Resolution method"
+msgstr "Metoda određivanja"
+
+msgid "Distance to country"
+msgstr "Udaljenost od države"
