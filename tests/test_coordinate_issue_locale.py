@@ -97,7 +97,7 @@ def csv_rows(client, locale, **query):
 @pytest.mark.parametrize("locale", ["en", "de", "es"])
 def test_canonical_reason_filters_and_exports_are_locale_independent(client, locale):
     rows = csv_rows(client, locale, reason="country_mismatch")
-    assert [row["sample_display"] for row in rows] == ["AAAA-1111", "CCCC-3333"]
+    assert [row["sample_display"] for row in rows] == ["AAAA-1111", "CCCC-3333", "DDDD-4444"]
     assert {row["reason_display"] for row in rows} == {"country_mismatch"}
     rows = csv_rows(client, locale, reason="default_coordinates")
     assert [row["sample_display"] for row in rows] == ["BBBB-2222"]
@@ -134,21 +134,40 @@ def test_unknown_reason_does_not_return_unfiltered_rows(client):
 
 
 @pytest.mark.parametrize("locale", ["en", "de", "es"])
-def test_boundary_issue_filter_and_export(client, locale):
-    rows = csv_rows(client, locale, reason="outside_country_boundary")
-    assert [r["sample_display"] for r in rows] == ["DDDD-4444"]
-    assert rows[0]["actual_cc_distance_m"] == "150000"
-    assert rows[0]["actual_cc_boundary_status"] == "outside_tolerance"
+def test_boundary_issue_is_grouped_with_mismatch(client, locale):
+    rows = csv_rows(client, locale, reason="country_mismatch")
+    assert len(rows) == 3
+    row = next(r for r in rows if r["sample_display"] == "DDDD-4444")
+    assert row["reason_display"] == "country_mismatch"
+    assert row["reason_detail"] == "outside_country_boundary"
+    assert row["coordinate_check_reason"] == "outside_country_boundary"
+    assert row["actual_cc_distance_m"] == "150000"
+    assert row["actual_cc_boundary_status"] == "outside_tolerance"
+    assert row["actual_cc"] == row["planned_iso2"] == "LY"
+
     response = client.get("/coordinate-issues",
-                          query_string={"reason": "outside_country_boundary"},
+                          query_string={"reason": "country_mismatch"},
                           headers={"Accept-Language": locale})
     assert response.status_code == 200
     html = response.get_data(as_text=True)
     assert "150.00 km" in html
+    assert LABELS[locale]["Too far from country boundary"] in html
     parsed = ReasonOptions()
     parsed.feed(html)
-    attrs, label = parsed.options["outside_country_boundary"]
+    assert "outside_country_boundary" not in parsed.options
+    attrs, label = parsed.options["country_mismatch"]
     assert "selected" in attrs
-    assert label.strip() == LABELS[locale]["Too far from country boundary"]
-    translated = csv_rows(client, locale, reason=label.strip())
-    assert [r["sample_display"] for r in translated] == ["DDDD-4444"]
+    assert label.strip() == LABELS[locale]["Mismatch"]
+
+    # Old bookmarks and translated labels continue working as grouped aliases.
+    for reason in ("outside_country_boundary", LABELS[locale]["Too far from country boundary"],
+                   LABELS[locale]["Mismatch"]):
+        assert csv_rows(client, locale, reason=reason) == rows
+    only_ly = csv_rows(client, locale, reason="country_mismatch", actual_country="LY")
+    assert [r["sample_display"] for r in only_ly] == ["DDDD-4444"]
+
+
+def test_distance_issue_does_not_enable_planned_country_correction():
+    # The grouped display code must not drive the planned-country edit control.
+    template = (ROOT / "echorepo/templates/coordinate_issues.html").read_text()
+    assert "r.reason_detail == 'country_mismatch' and can_edit_coordinate_issues" in template
