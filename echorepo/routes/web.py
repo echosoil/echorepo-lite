@@ -12,6 +12,7 @@ import pandas as pd
 from flask import (
     Blueprint,
     abort,
+    current_app,
     g,
     jsonify,
     redirect,
@@ -21,7 +22,7 @@ from flask import (
     session,
     url_for,
 )
-from flask_babel import get_locale
+from flask_babel import get_locale, gettext
 from psycopg2.extras import RealDictCursor
 
 from echorepo.services.i18n_labels import make_labels
@@ -1722,10 +1723,12 @@ def coordinate_issues():
     if "planned_country_display" not in df.columns:
         df["planned_country_display"] = df["planned_iso2"] if "planned_iso2" in df.columns else ""
 
+    # Use the machine-readable QA code, not a possibly localized display value.
     if "reason_display" not in df.columns:
-        df["reason_display"] = (
-            df["coordinate_check_reason"] if "coordinate_check_reason" in df.columns else ""
-        )
+        df["reason_display"] = ""
+    if "coordinate_check_reason" in df.columns:
+        raw_reason = df["coordinate_check_reason"].fillna("").astype(str).str.strip()
+        df["reason_display"] = raw_reason.where(raw_reason.ne(""), df["reason_display"])
 
     # Normalize display strings a little.
     for col in (
@@ -1748,6 +1751,28 @@ def coordinate_issues():
     # ----------------------------------------------------------
 
     reasons = sorted(x for x in df["reason_display"].unique().tolist() if x)
+
+    # Translate presentation only. The request, CSV and pagination always use
+    # stable reason codes, regardless of the selected locale.
+    translate = current_app.jinja_env.globals.get("_", gettext)
+    reason_labels = {
+        "country_mismatch": translate("Mismatch"),
+        "default_coordinates": translate("Default GPS"),
+        "invalid_coordinates": translate("Invalid GPS"),
+        "country_not_found": translate("No country"),
+    }
+    # Be tolerant of older links/clients submitting a localized option label.
+    # Exact machine codes take precedence; ambiguous labels must not broaden
+    # the result set.
+    if criteria["reason"] and criteria["reason"] not in reasons:
+        requested = criteria["reason"].casefold()
+        matches = [
+            code for code in reasons
+            if code.casefold() == requested
+            or str(reason_labels.get(code, code)).strip().casefold() == requested
+        ]
+        if len(matches) == 1:
+            criteria["reason"] = matches[0]
 
     # ----------------------------------------------------------
     # Apply filters
@@ -1951,6 +1976,7 @@ def coordinate_issues():
         rows=rows,
         criteria=criteria,
         reasons=reasons,
+        reason_labels=reason_labels,
         page=page,
         total_pages=total_pages,
         total_rows=total_rows,
