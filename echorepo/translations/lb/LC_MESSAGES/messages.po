@@ -1660,3 +1660,17 @@ msgstr "Kaart gëtt virbereet"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Nëmmen dës Prouf op der Kaart weisen"
 
+msgid "Too far from country boundary"
+msgstr "Ze wäit vun der Landesgrenz ewech"
+
+msgid "Country boundary unverified"
+msgstr "Landesgrenz net verifizéiert"
+
+msgid "Geographical lookup failed"
+msgstr "Geografesch Sich feelgeschloen"
+
+msgid "Resolution method"
+msgstr "Ermëttlungsmethod"
+
+msgid "Distance to country"
+msgstr "Distanz zum Land"

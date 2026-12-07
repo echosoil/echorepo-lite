@@ -1760,6 +1760,9 @@ def coordinate_issues():
         "default_coordinates": translate("Default GPS"),
         "invalid_coordinates": translate("Invalid GPS"),
         "country_not_found": translate("No country"),
+        "outside_country_boundary": translate("Too far from country boundary"),
+        "country_boundary_unverified": translate("Country boundary unverified"),
+        "country_lookup_failed": translate("Geographical lookup failed"),
     }
     # Be tolerant of older links/clients submitting a localized option label.
     # Exact machine codes take precedence; ambiguous labels must not broaden
@@ -1848,6 +1851,12 @@ def coordinate_issues():
             "planned_iso2",
             "wrong_coordinates",
             "coordinate_check_reason",
+            "actual_cc_source",
+            "actual_cc_note",
+            "actual_cc_boundary_status",
+            "actual_cc_distance_m",
+            "actual_cc_nearest_polygon_country",
+            "coordinate_country_mismatch",
         ]
 
         cols = [c for c in preferred_cols if c in df.columns]

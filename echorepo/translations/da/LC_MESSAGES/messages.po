@@ -1466,3 +1466,17 @@ msgstr "Forberedelse af kort"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Vis kun denne prøve på kortet"
 
+msgid "Too far from country boundary"
+msgstr "For langt fra landegrænsen"
+
+msgid "Country boundary unverified"
+msgstr "Landegrænse ikke verificeret"
+
+msgid "Geographical lookup failed"
+msgstr "Geografisk opslag mislykkedes"
+
+msgid "Resolution method"
+msgstr "Bestemmelsesmetode"
+
+msgid "Distance to country"
+msgstr "Afstand til landet"

@@ -1473,3 +1473,17 @@ msgstr "A térkép előkészítése"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Csak ez a minta jelenjen meg a térképen"
 
+msgid "Too far from country boundary"
+msgstr "Túl messze az országhatártól"
+
+msgid "Country boundary unverified"
+msgstr "Az országhatár nincs ellenőrizve"
+
+msgid "Geographical lookup failed"
+msgstr "Sikertelen földrajzi keresés"
+
+msgid "Resolution method"
+msgstr "Meghatározási módszer"
+
+msgid "Distance to country"
+msgstr "Távolság az országtól"

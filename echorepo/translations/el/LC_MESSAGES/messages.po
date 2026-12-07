@@ -1644,3 +1644,17 @@ msgstr "Προετοιμασία χάρτη"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Εμφάνιση μόνο αυτού του δείγματος στο χάρτη"
 
+msgid "Too far from country boundary"
+msgstr "Πολύ μακριά από τα σύνορα της χώρας"
+
+msgid "Country boundary unverified"
+msgstr "Μη επαληθευμένα σύνορα χώρας"
+
+msgid "Geographical lookup failed"
+msgstr "Αποτυχία γεωγραφικής αναζήτησης"
+
+msgid "Resolution method"
+msgstr "Μέθοδος προσδιορισμού"
+
+msgid "Distance to country"
+msgstr "Απόσταση από τη χώρα"

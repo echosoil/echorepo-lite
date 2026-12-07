@@ -88,6 +88,7 @@ from echorepo.utils.load_csv import (
     deterministic_jitter as lc_det_jitter,
 )
 from echorepo.utils.photo_descriptions import photo_description, photo_slots, photo_text
+from echorepo.services.coordinate_boundary_qa import boundary_metadata, country_qa_reason
 
 # parse helper for .env interpretation of booleans (1/0, true/false, yes/no, on/off)
 def env_bool(name: str, default: bool = False) -> bool:
@@ -189,6 +190,7 @@ def resolve_countries_via_service_batch(points: list[dict]) -> dict[str, dict]:
                 "country_lookup_note": str(item.get("country_lookup_note") or ""),
                 "matched_country_name": str(item.get("matched_country_name") or ""),
                 "distance_deg": item.get("distance_deg"),
+                **boundary_metadata(item),
             }
 
         return out
@@ -227,6 +229,7 @@ def resolve_country_via_service(lat, lon) -> dict:
             "country_lookup_note": str(data.get("country_lookup_note") or ""),
             "matched_country_name": str(data.get("matched_country_name") or ""),
             "distance_deg": data.get("distance_deg"),
+            **boundary_metadata(data),
         }
 
     except Exception as e:
@@ -398,6 +401,7 @@ def resolve_country_for_sample(
             "country_lookup_note": str(info.get("country_lookup_note") or ""),
             "matched_country_name": str(info.get("matched_country_name") or ""),
             "distance_deg": info.get("distance_deg"),
+            **boundary_metadata(info),
         }
 
     # Last-resort fallback: planned country only if explicitly allowed and unambiguous.
@@ -421,6 +425,7 @@ def resolve_country_for_sample(
         "country_lookup_note": str(info.get("country_lookup_note") or "country_lookup_failed"),
         "matched_country_name": str(info.get("matched_country_name") or ""),
         "distance_deg": info.get("distance_deg"),
+        **boundary_metadata(info),
     }
 
 def _load_mirror_done() -> set[str]:
@@ -1825,6 +1830,10 @@ def annotate_and_filter_wrong_coordinates(
         out["actual_cc_note"] = ""
         out["actual_cc_matched_name"] = ""
         out["actual_cc_distance_deg"] = None
+        out["actual_cc_boundary_status"] = ""
+        out["actual_cc_distance_m"] = None
+        out["actual_cc_nearest_polygon_country"] = ""
+        out["coordinate_country_mismatch"] = False
         out["planned_iso2"] = ""
         out["coordinate_check_reason"] = "missing_qr_column"
         return out, out
@@ -1841,6 +1850,10 @@ def annotate_and_filter_wrong_coordinates(
         out["actual_cc_note"] = ""
         out["actual_cc_matched_name"] = ""
         out["actual_cc_distance_deg"] = None
+        out["actual_cc_boundary_status"] = ""
+        out["actual_cc_distance_m"] = None
+        out["actual_cc_nearest_polygon_country"] = ""
+        out["coordinate_country_mismatch"] = False
         out["planned_iso2"] = ""
         out["coordinate_check_reason"] = "missing_lat_lon_columns"
         return out, out
@@ -1895,6 +1908,9 @@ def annotate_and_filter_wrong_coordinates(
     actual_cc_note = []
     actual_cc_matched_name = []
     actual_cc_distance_deg = []
+    boundary_statuses = []
+    distances_m = []
+    nearest_polygon_countries = []
 
     for idx, lt, ln, valid, is_default in zip(
         out.index,
@@ -1910,6 +1926,9 @@ def annotate_and_filter_wrong_coordinates(
             actual_cc_note.append("invalid_or_default_coordinates")
             actual_cc_matched_name.append("")
             actual_cc_distance_deg.append(None)
+            boundary_statuses.append("invalid_coordinates")
+            distances_m.append(None)
+            nearest_polygon_countries.append("")
             continue
 
         info = batch_results.get(str(idx))
@@ -1928,12 +1947,19 @@ def annotate_and_filter_wrong_coordinates(
         actual_cc_note.append(str(info.get("country_lookup_note") or ""))
         actual_cc_matched_name.append(str(info.get("matched_country_name") or ""))
         actual_cc_distance_deg.append(info.get("distance_deg"))
+        metadata = boundary_metadata(info)
+        boundary_statuses.append(metadata["boundary_status"])
+        distances_m.append(metadata["distance_to_country_m"])
+        nearest_polygon_countries.append(metadata["nearest_polygon_country_code"])
 
     out["actual_cc"] = actual_cc
     out["actual_cc_source"] = actual_cc_source
     out["actual_cc_note"] = actual_cc_note
     out["actual_cc_matched_name"] = actual_cc_matched_name
     out["actual_cc_distance_deg"] = actual_cc_distance_deg
+    out["actual_cc_boundary_status"] = boundary_statuses
+    out["actual_cc_distance_m"] = distances_m
+    out["actual_cc_nearest_polygon_country"] = nearest_polygon_countries
 
     # ------------------------------------------------------------------
     # Planned country comparison
@@ -1951,10 +1977,12 @@ def annotate_and_filter_wrong_coordinates(
 
     reasons = []
     wrong = []
+    country_mismatches = []
 
     for i, row in out.iterrows():
         planned = planned_sets.loc[i]
         cc = str(row.get("actual_cc") or "").strip().upper()
+        country_mismatches.append(bool(cc and planned and cc not in planned))
 
         if bool(default_mask.loc[i]):
             wrong.append(True)
@@ -1966,24 +1994,11 @@ def annotate_and_filter_wrong_coordinates(
             reasons.append("invalid_coordinates")
             continue
 
-        if not cc:
-            wrong.append(True)
-            reasons.append("country_not_found")
-            continue
+        is_wrong, reason = country_qa_reason(row, planned)
+        wrong.append(is_wrong)
+        reasons.append(reason)
 
-        if planned and cc not in planned:
-            wrong.append(True)
-            reasons.append("country_mismatch")
-            continue
-
-        if not planned:
-            wrong.append(False)
-            reasons.append("no_planned_country_for_qr")
-            continue
-
-        wrong.append(False)
-        reasons.append("ok")
-
+    out["coordinate_country_mismatch"] = country_mismatches
     out["wrong_coordinates"] = wrong
     out["coordinate_check_reason"] = reasons
 
