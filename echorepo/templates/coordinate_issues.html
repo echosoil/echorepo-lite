@@ -33,11 +33,13 @@
 
     <div class="col-md-3">
       <label class="form-label" for="reason">{{ _('Issue type') }}</label>
-      <select id="reason" name="reason" class="form-select">
+      {# Labels are translated by ECHOREPO; browser translation must not
+         rewrite machine-readable option values. #}
+      <select id="reason" name="reason" class="form-select notranslate" translate="no">
         <option value="">{{ _('Any issue') }}</option>
         {% for reason in reasons %}
         <option value="{{ reason }}" {% if reason==criteria.reason %}selected{% endif %}>
-          {{ reason }}
+          {{ reason_labels.get(reason, reason) }}
         </option>
         {% endfor %}
       </select>
