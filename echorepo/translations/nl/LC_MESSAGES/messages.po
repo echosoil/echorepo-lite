@@ -1642,3 +1642,17 @@ msgstr "Kaart voorbereiden"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Alleen dit voorbeeld op de kaart tonen"
 
+msgid "Too far from country boundary"
+msgstr "Te ver van de landsgrens"
+
+msgid "Country boundary unverified"
+msgstr "Landsgrens niet geverifieerd"
+
+msgid "Geographical lookup failed"
+msgstr "Geografische zoekopdracht mislukt"
+
+msgid "Resolution method"
+msgstr "Bepalingsmethode"
+
+msgid "Distance to country"
+msgstr "Afstand tot het land"

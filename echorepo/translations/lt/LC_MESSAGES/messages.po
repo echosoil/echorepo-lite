@@ -1462,3 +1462,17 @@ msgstr "Ruošiamas žemėlapis"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Rodyti tik šį pavyzdį žemėlapyje"
 
+msgid "Too far from country boundary"
+msgstr "Per toli nuo šalies sienos"
+
+msgid "Country boundary unverified"
+msgstr "Šalies siena nepatikrinta"
+
+msgid "Geographical lookup failed"
+msgstr "Geografinė paieška nepavyko"
+
+msgid "Resolution method"
+msgstr "Nustatymo metodas"
+
+msgid "Distance to country"
+msgstr "Atstumas iki šalies"

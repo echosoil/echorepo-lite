@@ -1634,3 +1634,17 @@ msgstr "Pregătirea hărții"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Arată doar această mostră pe hartă"
 
+msgid "Too far from country boundary"
+msgstr "Prea departe de granița țării"
+
+msgid "Country boundary unverified"
+msgstr "Granița țării neverificată"
+
+msgid "Geographical lookup failed"
+msgstr "Căutarea geografică a eșuat"
+
+msgid "Resolution method"
+msgstr "Metodă de determinare"
+
+msgid "Distance to country"
+msgstr "Distanța față de țară"

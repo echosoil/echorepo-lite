@@ -1467,3 +1467,17 @@ msgstr "Priprava zemljevida"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Prikaži samo ta vzorec na zemljevidu"
 
+msgid "Too far from country boundary"
+msgstr "Predaleč od državne meje"
+
+msgid "Country boundary unverified"
+msgstr "Državna meja ni preverjena"
+
+msgid "Geographical lookup failed"
+msgstr "Geografsko iskanje ni uspelo"
+
+msgid "Resolution method"
+msgstr "Metoda določanja"
+
+msgid "Distance to country"
+msgstr "Razdalja do države"
