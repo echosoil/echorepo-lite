@@ -212,16 +212,17 @@
             </td>
             <td>
               {% if r.reason_display == 'country_mismatch' %}
-              <span class="badge text-bg-danger" title="{{ r.reason_display }}">{{ _('Mismatch') }}</span>
+              <span class="badge text-bg-danger" title="{{ r.reason_detail }}">{{ _('Mismatch') }}</span>
+              {% if r.reason_detail == 'outside_country_boundary' %}
+              <div class="small text-muted">{{ _('Too far from country boundary') }}</div>
+              {% endif %}
               {% elif r.reason_display == 'default_coordinates' %}
               <span class="badge text-bg-warning" title="{{ r.reason_display }}">{{ _('Default GPS') }}</span>
               {% elif r.reason_display == 'invalid_coordinates' %}
               <span class="badge text-bg-secondary" title="{{ r.reason_display }}">{{ _('Invalid GPS') }}</span>
               {% elif r.reason_display == 'country_not_found' %}
               <span class="badge text-bg-info" title="{{ r.reason_display }}">{{ _('No country') }}</span>
-              {% elif r.reason_display == 'outside_country_boundary' %}
-              <span class="badge text-bg-danger" title="{{ r.reason_display }}">{{ _('Too far from country boundary') }}</span>
-              {% elif r.reason_display == 'country_boundary_unverified' %}
+               {% elif r.reason_display == 'country_boundary_unverified' %}
               <span class="badge text-bg-warning" title="{{ r.reason_display }}">{{ _('Country boundary unverified') }}</span>
               {% elif r.reason_display == 'country_lookup_failed' %}
               <span class="badge text-bg-secondary" title="{{ r.reason_display }}">{{ _('Geographical lookup failed') }}</span>
@@ -234,7 +235,7 @@
             </td>
 
             <td class="text-center">
-              {% if r.reason_display == 'country_mismatch' and can_edit_coordinate_issues and planned_country_source|default('xlsx') == 'postgres' %}
+              {% if r.reason_detail == 'country_mismatch' and can_edit_coordinate_issues and planned_country_source|default('xlsx') == 'postgres' %}
                 {% set qa_qr = (r.get('QR_qrCode') or '') | trim %}
                 {% set qa_sample_id = (r.get('sampleId') or '') | trim %}
                 {% set qa_user_id = (r.get('userId') or '') | trim %}

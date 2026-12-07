@@ -1750,6 +1750,13 @@ def coordinate_issues():
     # BEFORE applying the user's search filters.
     # ----------------------------------------------------------
 
+    # Group distance failures with country mismatch for the QA UI and exports.
+    # Preserve the detailed reason: a nearest settlement is not evidence that
+    # a planned country should be corrected or that the GPS is valid.
+    df["reason_detail"] = df["reason_display"]
+    df["reason_display"] = df["reason_detail"].replace({
+        "outside_country_boundary": "country_mismatch",
+    })
     reasons = sorted(x for x in df["reason_display"].unique().tolist() if x)
 
     # Translate presentation only. The request, CSV and pagination always use
@@ -1764,6 +1771,13 @@ def coordinate_issues():
         "country_boundary_unverified": translate("Country boundary unverified"),
         "country_lookup_failed": translate("Geographical lookup failed"),
     }
+    # Existing bookmarks to the former category resolve to the grouped filter.
+    if criteria["reason"].casefold() in {
+        "outside_country_boundary",
+        str(reason_labels["outside_country_boundary"]).strip().casefold(),
+    }:
+        criteria["reason"] = "country_mismatch"
+
     # Be tolerant of older links/clients submitting a localized option label.
     # Exact machine codes take precedence; ambiguous labels must not broaden
     # the result set.
@@ -1842,6 +1856,7 @@ def coordinate_issues():
             "actual_country_display",
             "planned_country_display",
             "reason_display",
+            "reason_detail",
             "sampleId",
             "QR_qrCode",
             "userId",
