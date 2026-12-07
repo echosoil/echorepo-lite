@@ -52,10 +52,11 @@ def client(tmp_path, monkeypatch):
     # The canonical reason wins over an older localized display column.
     qa.write_text(
         "QR_qrCode,sampleId,userId,GPS_lat,GPS_long,actual_cc,planned_iso2,"
-        "coordinate_check_reason,reason_display\n"
-        "AAAA-1111,a,user,51,10,DE,FR,country_mismatch,Discordancia\n"
-        "BBBB-2222,b,user,46.5,11.35,IT,DE,default_coordinates,Default GPS\n"
-        "CCCC-3333,c,user,51,10,DE,FR,,country_mismatch\n",
+        "coordinate_check_reason,reason_display,actual_cc_source,actual_cc_boundary_status,actual_cc_distance_m,actual_cc_nearest_polygon_country\n"
+        "AAAA-1111,a,user,51,10,DE,FR,country_mismatch,Discordancia,geoboundaries_exact,inside_polygon,0,DE\n"
+        "BBBB-2222,b,user,46.5,11.35,IT,DE,default_coordinates,Default GPS,,,,\n"
+        "CCCC-3333,c,user,51,10,DE,FR,,country_mismatch,,,,\n"
+        "DDDD-4444,d,user,33.6,18.65,LY,LY,outside_country_boundary,,reverse_geocoder,outside_tolerance,150000,LY\n",
         encoding="utf-8",
     )
     monkeypatch.setattr(web, "_coordinate_wrong_csv_path", lambda: qa)
@@ -130,3 +131,16 @@ def test_localized_label_is_normalized_to_code(client, locale):
 
 def test_unknown_reason_does_not_return_unfiltered_rows(client):
     assert csv_rows(client, "de", reason="unknown") == []
+
+
+@pytest.mark.parametrize("locale", ["en", "de", "es"])
+def test_boundary_issue_filter_and_export(client, locale):
+    rows = csv_rows(client, locale, reason="outside_country_boundary")
+    assert [r["sample_display"] for r in rows] == ["DDDD-4444"]
+    assert rows[0]["actual_cc_distance_m"] == "150000"
+    assert rows[0]["actual_cc_boundary_status"] == "outside_tolerance"
+    response = client.get("/coordinate-issues",
+                          query_string={"reason": "outside_country_boundary"},
+                          headers={"Accept-Language": locale})
+    assert response.status_code == 200
+    assert "150.00 km" in response.get_data(as_text=True)
