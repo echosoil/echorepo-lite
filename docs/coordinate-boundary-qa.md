@@ -13,6 +13,15 @@ coordinate_country_mismatch column records country disagreement (including
 disagreement with a reverse-geocoder suggestion). The new UI columns show the
 method, status and distance to the nearest eligible polygon, not the settlement.
 
+In /coordinate-issues, outside_country_boundary is grouped under country_mismatch
+for the Issue type dropdown, row count and CSV export (reason_display). The
+original reason remains in reason_detail and coordinate_check_reason, so no
+geographical diagnostics are lost. Older outside_country_boundary links open
+the grouped mismatch filter. Planned-country correction is offered only for
+actual country mismatches, not merely distance failures. Existing generated
+QA files work without another enrichment run. The raw enrichment reason and
+canonical QA status are intentionally unchanged.
+
 Before running production enrichment, use the read-only audit below on the
 existing annotated CSV from a restricted shell. Compare distances and evaluate
 the effect of lower thresholds. Do not publish exact coordinates.
