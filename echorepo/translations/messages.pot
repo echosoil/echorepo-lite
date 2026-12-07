@@ -1360,3 +1360,17 @@ msgstr ""
 msgid "Preparing map"
 msgstr ""
 
+msgid "Too far from country boundary"
+msgstr ""
+
+msgid "Country boundary unverified"
+msgstr ""
+
+msgid "Geographical lookup failed"
+msgstr ""
+
+msgid "Resolution method"
+msgstr ""
+
+msgid "Distance to country"
+msgstr ""

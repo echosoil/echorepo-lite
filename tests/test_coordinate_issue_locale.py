@@ -16,9 +16,9 @@ from echorepo.services import coordinate_qa_exact_overrides, planned_pg
 
 ROOT = Path(__file__).resolve().parents[1]
 LABELS = {
-    "en": {"Mismatch": "Mismatch", "Default GPS": "Default GPS"},
-    "de": {"Mismatch": "Fehlanpassung", "Default GPS": "Standard-GPS"},
-    "es": {"Mismatch": "Discordancia", "Default GPS": "GPS predeterminado"},
+    "en": {"Mismatch": "Mismatch", "Default GPS": "Default GPS", "Too far from country boundary": "Too far from country boundary"},
+    "de": {"Mismatch": "Fehlanpassung", "Default GPS": "Standard-GPS", "Too far from country boundary": "Zu weit von der Landesgrenze entfernt"},
+    "es": {"Mismatch": "Discordancia", "Default GPS": "GPS predeterminado", "Too far from country boundary": "Demasiado lejos del límite del país"},
 }
 
 
@@ -143,4 +143,12 @@ def test_boundary_issue_filter_and_export(client, locale):
                           query_string={"reason": "outside_country_boundary"},
                           headers={"Accept-Language": locale})
     assert response.status_code == 200
-    assert "150.00 km" in response.get_data(as_text=True)
+    html = response.get_data(as_text=True)
+    assert "150.00 km" in html
+    parsed = ReasonOptions()
+    parsed.feed(html)
+    attrs, label = parsed.options["outside_country_boundary"]
+    assert "selected" in attrs
+    assert label.strip() == LABELS[locale]["Too far from country boundary"]
+    translated = csv_rows(client, locale, reason=label.strip())
+    assert [r["sample_display"] for r in translated] == ["DDDD-4444"]

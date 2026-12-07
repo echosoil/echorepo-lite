@@ -1634,3 +1634,17 @@ msgstr "Preparação do mapa"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Mostrar apenas esta amostra no mapa"
 
+msgid "Too far from country boundary"
+msgstr "Demasiado longe da fronteira do país"
+
+msgid "Country boundary unverified"
+msgstr "Fronteira do país não verificada"
+
+msgid "Geographical lookup failed"
+msgstr "Falha na pesquisa geográfica"
+
+msgid "Resolution method"
+msgstr "Método de determinação"
+
+msgid "Distance to country"
+msgstr "Distância ao país"
