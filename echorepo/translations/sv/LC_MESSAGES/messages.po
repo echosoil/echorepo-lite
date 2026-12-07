@@ -1475,3 +1475,17 @@ msgstr "Förbereda karta"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Visa endast detta prov på kartan"
 
+msgid "Too far from country boundary"
+msgstr "För långt från landsgränsen"
+
+msgid "Country boundary unverified"
+msgstr "Landsgränsen är inte verifierad"
+
+msgid "Geographical lookup failed"
+msgstr "Geografisk sökning misslyckades"
+
+msgid "Resolution method"
+msgstr "Bestämningsmetod"
+
+msgid "Distance to country"
+msgstr "Avstånd till landet"

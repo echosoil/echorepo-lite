@@ -139,6 +139,8 @@
             <th>{{ _('Lon') }}</th>
             <th title="{{ _('Actual country') }}">{{ _('Actual') }}</th>
             <th title="{{ _('Planned country') }}">{{ _('Planned') }}</th>
+            <th>{{ _('Resolution method') }}</th>
+            <th>{{ _('Distance to country') }}</th>
             <th title="{{ _('Issue type') }}">{{ _('Issue') }}</th>
             <th title="{{ _('Actual country OK?') }}">{{ _('Country OK?') }}</th>
             <th>{{ _('Save') }}</th>
@@ -195,6 +197,20 @@
             </td>
 
             <td>
+              <small title="{{ r.actual_cc_note|default('') }}">{{ r.actual_cc_source|default('') or '—' }}</small>
+              {% if r.actual_cc_boundary_status|default('') %}
+              <div class="small text-muted">{{ r.actual_cc_boundary_status }}</div>
+              {% endif %}
+            </td>
+            <td>
+              {% if r.actual_cc_distance_m|default('') != '' %}
+              <span class="text-nowrap">{{ "%.2f"|format(r.actual_cc_distance_m|float / 1000) }} km</span>
+              {% if r.actual_cc_nearest_polygon_country|default('') %}
+              <div class="small text-muted">{{ r.actual_cc_nearest_polygon_country }}</div>
+              {% endif %}
+              {% else %}—{% endif %}
+            </td>
+            <td>
               {% if r.reason_display == 'country_mismatch' %}
               <span class="badge text-bg-danger" title="{{ r.reason_display }}">{{ _('Mismatch') }}</span>
               {% elif r.reason_display == 'default_coordinates' %}
@@ -203,8 +219,17 @@
               <span class="badge text-bg-secondary" title="{{ r.reason_display }}">{{ _('Invalid GPS') }}</span>
               {% elif r.reason_display == 'country_not_found' %}
               <span class="badge text-bg-info" title="{{ r.reason_display }}">{{ _('No country') }}</span>
+              {% elif r.reason_display == 'outside_country_boundary' %}
+              <span class="badge text-bg-danger" title="{{ r.reason_display }}">{{ _('Too far from country boundary') }}</span>
+              {% elif r.reason_display == 'country_boundary_unverified' %}
+              <span class="badge text-bg-warning" title="{{ r.reason_display }}">{{ _('Country boundary unverified') }}</span>
+              {% elif r.reason_display == 'country_lookup_failed' %}
+              <span class="badge text-bg-secondary" title="{{ r.reason_display }}">{{ _('Geographical lookup failed') }}</span>
               {% else %}
               <span class="badge text-bg-light text-dark">{{ r.reason_display }}</span>
+              {% endif %}
+              {% if r.reason_display != 'country_mismatch' and r.coordinate_country_mismatch|default('')|lower == 'true' %}
+              <div class="small text-muted">{{ _('Mismatch') }}</div>
               {% endif %}
             </td>
 
@@ -259,7 +284,7 @@
           {% endfor %}
           {% else %}
           <tr>
-            <td colspan="10" class="text-center text-muted py-4">
+            <td colspan="12" class="text-center text-muted py-4">
               {{ _('No coordinate issues for these filters.') }}
             </td>
           </tr>

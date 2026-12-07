@@ -1468,3 +1468,17 @@ msgstr "Sagatavo karti"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Kartē rādīt tikai šo paraugu"
 
+msgid "Too far from country boundary"
+msgstr "Pārāk tālu no valsts robežas"
+
+msgid "Country boundary unverified"
+msgstr "Valsts robeža nav pārbaudīta"
+
+msgid "Geographical lookup failed"
+msgstr "Ģeogrāfiskā meklēšana neizdevās"
+
+msgid "Resolution method"
+msgstr "Noteikšanas metode"
+
+msgid "Distance to country"
+msgstr "Attālums līdz valstij"

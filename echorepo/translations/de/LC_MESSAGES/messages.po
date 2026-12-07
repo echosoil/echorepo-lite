@@ -1643,3 +1643,17 @@ msgstr "Vorbereitungskarte"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Zeigen Sie nur dieses Sample auf der Karte"
 
+msgid "Too far from country boundary"
+msgstr "Zu weit von der Landesgrenze entfernt"
+
+msgid "Country boundary unverified"
+msgstr "Landesgrenze nicht verifiziert"
+
+msgid "Geographical lookup failed"
+msgstr "Geografische Zuordnung fehlgeschlagen"
+
+msgid "Resolution method"
+msgstr "Ermittlungsmethode"
+
+msgid "Distance to country"
+msgstr "Entfernung zum Land"

@@ -1621,3 +1621,17 @@ msgstr "Príprava mapy"
 #~ msgid "Show only this sample on map"
 #~ msgstr "Zobraziť iba túto vzorku na mape"
 
+msgid "Too far from country boundary"
+msgstr "Príliš ďaleko od hranice štátu"
+
+msgid "Country boundary unverified"
+msgstr "Hranica štátu neoverená"
+
+msgid "Geographical lookup failed"
+msgstr "Geografické vyhľadávanie zlyhalo"
+
+msgid "Resolution method"
+msgstr "Metóda určenia"
+
+msgid "Distance to country"
+msgstr "Vzdialenosť od štátu"
