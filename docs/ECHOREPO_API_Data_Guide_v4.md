@@ -93,7 +93,7 @@ unzip -p canonical_all.zip samples.csv > samples.csv
 Validate the complete bundle with the companion validator:
 
 ```bash
-python validate_echorepo_bundle.py canonical_all.zip
+python tools/validate_echorepo_bundle.py canonical_all.zip
 ```
 
 ---
@@ -613,10 +613,11 @@ Important semantics:
 
 # 9. CSV formatting and timestamp behavior
 
-The machine bundle is generated with pandas CSV output:
+The machine bundle uses the shared canonical CSV writer:
 
 - UTF-8 text;
-- comma delimiter;
+- comma delimiter, CRLF record endings, minimal quoting and doubled embedded quotes;
+- embedded commas, quotes and line breaks in text fields are preserved;
 - one header row;
 - no index column;
 - no ECHOREPO comment preamble in `/api/v1/canonical/all.zip`.
@@ -741,7 +742,9 @@ ECHOREPO also exposes logged-in web routes such as:
 /download/canonical/all.zip
 ```
 
-These are intended primarily for human-facing download workflows.
+These are intended primarily for authenticated human-facing download workflows. Browser routes can redirect unauthenticated requests to login; use the API for machine downloads.
+
+Excel (.xlsx) is available for individual canonical datasets and filtered Search results. Filtered Search ZIPs contain header-first CSVs plus README.md and metadata.json; do not skip a fixed number of preamble rows or assume every ZIP member is CSV. See canonical_export_formats.md and filtered_exports.md in the docs directory for details. Existing archived files are not retroactively changed.
 
 The individual browser CSV downloads add ECHOREPO metadata as leading lines beginning with `#`, for example a generated-at timestamp, description and snapshot information. This is useful to a human reader but can confuse generic CSV readers unless comment lines are explicitly skipped.
 

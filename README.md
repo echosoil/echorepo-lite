@@ -7,6 +7,8 @@ The repository contains the Flask application, PostgreSQL-backed data services, 
 **Project:** ECHO — Engaging Citizens in soil science: the road to Healthier sOils · Horizon Europe grant 101112869  
 **Software licence:** [MIT](LICENSE) · **Maintainer:** Quanta Systems, S.L.
 
+**Release candidate:** v0.4.0 · [Release notes](RELEASE_NOTES_v0.4.0.md) · [Repository review](REPO_OVERVIEW.md) · [Documentation index](docs/README.md)
+
 ## Highlights
 
 - **Explore and search:** interactive sampling map, country and biogeographical-region filters, sample details, laboratory results, images, and biodiversity summaries.
@@ -14,7 +16,9 @@ The repository contains the Flask application, PostgreSQL-backed data services, 
 - **Linked research data:** a common sample ID links citizen observations to imagery, laboratory parameters, and biodiversity results.
 - **Quality and privacy:** coordinate issue detection and review; access controls; public-coordinate obfuscation; optional image/EXIF privacy processing. These safeguards require deployment-specific configuration and verification.
 - **Reproducible publication:** generate canonical CSV resources plus CSVW metadata and create new versions of the ECHO dataset on Zenodo.
-- **Research interfaces:** optional ECHOREPO-specific JupyterLab and Streamlit components, configured separately from the main web application.
+- **Research interfaces:** optional ECHOREPO-specific JupyterLab and Streamlit components, plus a separate isolated [JupyterHub pilot](jupyterhub/README.md).
+- **Biodiversity workflows:** streaming imports, gzip API upload and queue worker, numerical FAPROTAX/FUNGuild profiles and staged publication.
+- **Data stewardship:** metric country-boundary QA, optional LOESS overlay, protected English translations, Excel and filtered ZIP downloads.
 - **Open implementation:** Docker Compose deployment, migrations, localisation and data-processing utilities.
 
 The code does **not** imply that ECHOREPO is formally registered as an EOSC service or that every optional component is production-qualified.
@@ -98,6 +102,8 @@ Selected routes:
 | GET /api/v1/canonical/all.zip | Authenticated six-resource canonical ZIP |
 | GET /api/v1/canonical/snapshot/all.zip | Create and store a machine snapshot |
 | GET /api/v1/biodiversity/raw/all.zip | Raw biodiversity export |
+| POST /api/v1/biodiversity/uploads | API-key upload of preprocessed sample-column parts; see [upload guide](docs/biodiversity_api_upload.md) |
+| GET /api/v1/biodiversity/uploads/&lt;uuid:job_id&gt; | Biodiversity job status |
 | POST /api/v1/lab-enrichment | Authorised laboratory enrichment |
 
 Filters and response formats depend on the route. See the API guide and current route implementation for supported parameters.
@@ -124,7 +130,7 @@ The public schema intentionally differs in places from the internal PostgreSQL c
 
 A publisher-generated file.json adds CSVW-style metadata, table descriptions, relationships and provenance for a Zenodo deposition. **The API's all.zip does not itself include file.json.** The authoritative export logic lives in echorepo/services/canonical_exports.py and is checked by tools/validate_echorepo_bundle.py.
 
-The main canonical bundle contains summarised biodiversity data; separate scripts publish raw biodiversity matrices when appropriate.
+The main canonical bundle contains summarised biodiversity data; separate scripts publish raw biodiversity matrices and reviewed [derived guild profiles](docs/guild_zenodo_release.md). See [CSV and Excel downloads](docs/canonical_export_formats.md) and [filtered ZIPs](docs/filtered_exports.md) for browser exports. Browser download URLs may redirect to login; machine consumers should use authenticated API routes and validate response content before parsing.
 
 ## FAIR and Zenodo publication
 
@@ -169,7 +175,7 @@ python3 -m pip install -r requirements.txt
 python3 -m compileall -q echorepo tools scripts
 ~~~
 
-The repository currently does not define a GitHub Actions test workflow. A release requires manual checks of the API, data contracts, publication dry-run, database migrations and the intended deployment.
+The repository includes path-filtered [R7-1 component validation](.github/workflows/r7-1-validation.yml), additional [GitHub Actions workflows](.github/workflows/) for biodiversity, guild publication and evidence tooling, and guarded integration/browser checks. Follow [R7-1 validation](docs/R7_1_VALIDATION.md) for test dependencies and execution. CI is not a substitute for staging acceptance, privacy review or migration verification. Consult the [documentation index](docs/README.md) for R7-3 and RO4 evidence and limitations.
 
 For how to publish source-code versions, see [Releasing ECHOREPO Lite](docs/RELEASING.md).
 

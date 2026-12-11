@@ -8,7 +8,7 @@ abstract: "Open-source research-data infrastructure for ECHO citizen-science soi
 repository-code: "https://github.com/echosoil/echorepo-lite"
 url: "https://echosoil.eu"
 license: MIT
-version: "0.3.0"
+version: "0.4.0"
 identifiers:
   - type: other
     value: "Horizon Europe grant 101112869"
