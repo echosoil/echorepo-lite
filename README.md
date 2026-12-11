@@ -1,5 +1,19 @@
 # ECHOREPO Lite
 
+[![Latest release](https://img.shields.io/github/v/release/echosoil/echorepo-lite)](https://github.com/echosoil/echorepo-lite/releases/latest)
+[![MIT licence](https://img.shields.io/github/license/echosoil/echorepo-lite)](LICENSE)
+[![Python runtime](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19392370.svg)](https://doi.org/10.5281/zenodo.19392370)
+[![Horizon Europe](https://img.shields.io/badge/Horizon%20Europe-101112869-003399)](https://cordis.europa.eu/project/id/101112869)
+[![FAIR-oriented data](https://img.shields.io/badge/Data-FAIR--oriented-success)](https://www.go-fair.org/fair-principles/)
+
+**[Live platform](https://echorepo.echosoil.eu)** ·
+[API documentation](docs/ECHOREPO_API_Data_Guide_v4.md) ·
+[Documentation](docs/README.md) ·
+[Research dataset](https://doi.org/10.5281/zenodo.19722513) ·
+[Software archive](https://doi.org/10.5281/zenodo.19392370) ·
+[Releases](https://github.com/echosoil/echorepo-lite/releases)
+
 **ECHOREPO Lite** is the web application, data-access API, and publication tooling for the [ECHO soil citizen-science project](https://echosoil.eu). It brings together field observations, sampling locations, images, laboratory measurements, and microbial biodiversity data under stable sample identifiers.
 
 The repository contains the Flask application, PostgreSQL-backed data services, quality-control utilities, privacy safeguards, machine-readable canonical exports, and tools for versioned FAIR-oriented publication.
@@ -7,7 +21,7 @@ The repository contains the Flask application, PostgreSQL-backed data services, 
 **Project:** ECHO — Engaging Citizens in soil science: the road to Healthier sOils · Horizon Europe grant 101112869  
 **Software licence:** [MIT](LICENSE) · **Maintainer:** Quanta Systems, S.L.
 
-**Release candidate:** v0.4.0 · [Release notes](RELEASE_NOTES_v0.4.0.md) · [Repository review](REPO_OVERVIEW.md) · [Documentation index](docs/README.md)
+**[Latest published release](https://github.com/echosoil/echorepo-lite/releases/latest)** · [Repository review](REPO_OVERVIEW.md) · [Documentation index](docs/README.md)
 
 ## Highlights
 
@@ -152,6 +166,7 @@ Keep separate the **dataset record** (whose collective creator is ECHO Consortiu
 
 - [ECHOREPO dataset](https://doi.org/10.5281/zenodo.19722513) — published data and metadata.
 - [GitHub software releases](https://github.com/echosoil/echorepo-lite/releases) — versioned source code.
+- [Zenodo software archive (all versions)](https://doi.org/10.5281/zenodo.19392370) — software concept DOI; distinct from the dataset DOI.
 - [Biodiversity publication guide](docs/biodiversity_zenodo_publication.md) — staged workflow for large raw biodiversity resources.
 
 Dataset creators, contributors and their roles are configured separately from software citation metadata. Production credentials and publication state files must never be committed.
@@ -183,6 +198,6 @@ For how to publish source-code versions, see [Releasing ECHOREPO Lite](docs/RELE
 
 Cite **software** using the version-specific archive DOI associated with the relevant GitHub release. Cite **research datasets** using the DOI of the specific Zenodo dataset version you analysed. These are distinct products and should not be cited interchangeably.
 
-See [CITATION.cff](CITATION.cff) for the software citation metadata. The implementation is licensed under the [MIT License](LICENSE), copyright © 2026 Quanta Systems, S.L.
+The [Zenodo software badge](https://doi.org/10.5281/zenodo.19392370) uses the concept DOI (`10.5281/zenodo.19392370`), which identifies all archived software versions. For reproducible citation, select the version you used and cite its version-specific DOI; [v0.4.0 software record](https://zenodo.org/records/25087481). The concept DOI badge does not need updating for subsequent versions in the same Zenodo record series. See [CITATION.cff](CITATION.cff) for the software citation metadata. The implementation is licensed under the [MIT License](LICENSE), copyright © 2026 Quanta Systems, S.L.
 
 ECHOREPO is developed within ECHO, funded by the European Union under Horizon Europe grant agreement **101112869**. See [echosoil.eu](https://echosoil.eu).
