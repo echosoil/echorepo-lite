@@ -1,221 +1,69 @@
-# Repository overview: echorepo-lite-dev
+# ECHOREPO Lite — repository review and technical overview
 
-## Flask markers found
+Reviewed 11 December 2026 against [develop baseline d512b64](https://github.com/echosoil/echorepo-lite/tree/d512b64cf2525da3b63bdf7400d76819c1165019); release candidate v0.4.0. This is a source review, not a live deployment audit. The preceding published software release is [v0.3.0](https://github.com/echosoil/echorepo-lite/releases/tag/v0.3.0). See [release notes](RELEASE_NOTES_v0.4.0.md) and [release procedure](docs/RELEASING.md).
 
-- run.py
-- static/
+## Architecture at a glance
 
-## Routes (best-effort scan)
+ECHOREPO Lite is the Flask/Gunicorn web and API layer for ECHO soil citizen science, with PostgreSQL 16, external Firebase/Firestore and Keycloak, S3-compatible MinIO storage, and optional research services. Scheduled ingestion/enrichment and publication are operator-managed. See the [architecture description](docs/ECHOREPO_Architecture.md) for boundaries and data flow.
 
-- `/debug/whoami`  _(in echorepo/__init__.py)_
-- `/i18n/check-overrides`  _(in echorepo/__init__.py)_
-- `/i18n/debug`  _(in echorepo/__init__.py)_
-- `/i18n/labels.js`  _(in echorepo/__init__.py)_
-- `/i18n/labels.json`  _(in echorepo/__init__.py)_
-- `/i18n/probe-json`  _(in echorepo/__init__.py)_
-- `/i18n/probe-tpl`  _(in echorepo/__init__.py)_
-- `/diag/oidc`  _(in echorepo/auth/routes.py)_
-- `/internal/jupyter-auth`  _(in echorepo/auth/routes.py)_
-- `/login`  _(in echorepo/auth/routes.py)_
-- `/login`  _(in echorepo/auth/routes.py)_
-- `/logout`  _(in echorepo/auth/routes.py)_
-- `/password-reset`  _(in echorepo/auth/routes.py)_
-- `/sso/callback`  _(in echorepo/auth/routes.py)_
-- `/sso/login`  _(in echorepo/auth/routes.py)_
-- `/<lang_code>`  _(in echorepo/i18n.py)_
-- `/download/sample_csv`  _(in echorepo/routes/api.py)_
-- `/others_geojson`  _(in echorepo/routes/api.py)_
-- `/user_geojson`  _(in echorepo/routes/api.py)_
-- `/user_geojson_debug`  _(in echorepo/routes/api.py)_
-- `/biodiversity/raw/all.zip`  _(in echorepo/routes/data_api.py)_
-- `/canonical/all.zip`  _(in echorepo/routes/data_api.py)_
-- `/canonical/map.count`  _(in echorepo/routes/data_api.py)_
-- `/canonical/map.geojson`  _(in echorepo/routes/data_api.py)_
-- `/canonical/sample_biodiversity`  _(in echorepo/routes/data_api.py)_
-- `/canonical/sample_images`  _(in echorepo/routes/data_api.py)_
-- `/canonical/sample_parameters`  _(in echorepo/routes/data_api.py)_
-- `/canonical/samples`  _(in echorepo/routes/data_api.py)_
-- `/canonical/samples/count`  _(in echorepo/routes/data_api.py)_
-- `/canonical/snapshot/all.zip`  _(in echorepo/routes/data_api.py)_
-- `/canonical/zenodo_bundle.zip`  _(in echorepo/routes/data_api.py)_
-- `/lab-enrichment`  _(in echorepo/routes/data_api.py)_
-- `/ping`  _(in echorepo/routes/data_api.py)_
-- `/samples`  _(in echorepo/routes/data_api.py)_
-- `/samples/count`  _(in echorepo/routes/data_api.py)_
-- `/issues`  _(in echorepo/routes/errors.py)_
-- `/issues/fix-coords`  _(in echorepo/routes/errors.py)_
-- `/issues/why`  _(in echorepo/routes/errors.py)_
-- `/admin`  _(in echorepo/routes/i18n_admin.py)_
-- `/admin/manual_set`  _(in echorepo/routes/i18n_admin.py)_
-- `/admin/set`  _(in echorepo/routes/i18n_admin.py)_
-- `/labels.js`  _(in echorepo/routes/i18n_admin.py)_
-- `/set-lang/<lang_code>`  _(in echorepo/routes/lang.py)_
-- `/exports/canonical/<date>/<filename>`  _(in echorepo/routes/storage.py)_
-- `/exports/canonical/<filename>`  _(in echorepo/routes/storage.py)_
-- `/storage/<path:relpath>`  _(in echorepo/routes/storage.py)_
-- `/`  _(in echorepo/routes/web.py)_
-- `/admin/usage`  _(in echorepo/routes/web.py)_
-- `/coordinate-issues`  _(in echorepo/routes/web.py)_
-- `/coordinate-issues/approve`  _(in echorepo/routes/web.py)_
-- `/download/all_csv`  _(in echorepo/routes/web.py)_
-- `/download/canonical/<date>/<filename>`  _(in echorepo/routes/web.py)_
-- `/download/canonical/all.zip`  _(in echorepo/routes/web.py)_
-- `/download/canonical/sample_biodiversity.csv`  _(in echorepo/routes/web.py)_
-- `/download/canonical/sample_images.csv`  _(in echorepo/routes/web.py)_
-- `/download/canonical/sample_parameters.csv`  _(in echorepo/routes/web.py)_
-- `/download/canonical/samples.csv`  _(in echorepo/routes/web.py)_
-- `/download/csv`  _(in echorepo/routes/web.py)_
-- `/download/sample_csv`  _(in echorepo/routes/web.py)_
-- `/download/xlsx`  _(in echorepo/routes/web.py)_
-- `/explore`  _(in echorepo/routes/web.py)_
-- `/i18n/labels`  _(in echorepo/routes/web.py)_
-- `/lab-import-auto`  _(in echorepo/routes/web.py)_
-- `/lab-upload`  _(in echorepo/routes/web.py)_
-- `/labels`  _(in echorepo/routes/web.py)_
-- `/my`  _(in echorepo/routes/web.py)_
-- `/privacy/accept`  _(in echorepo/routes/web.py)_
-- `/public/others_geojson`  _(in echorepo/routes/web.py)_
-- `/public/sample_image/<sample_id>`  _(in echorepo/routes/web.py)_
-- `/public/sample_piechart/<sample_id>`  _(in echorepo/routes/web.py)_
-- `/publications/zenodo`  _(in echorepo/routes/web.py)_
-- `/search`  _(in echorepo/routes/web.py)_
-- `/x`  _(in tools/make_repo_overview.py)_
-- `/x`  _(in tools/make_repo_overview.py)_
-- `/x`  _(in tools/make_repo_overview.py)_
-- `/x`  _(in tools/make_repo_overview.py)_
-- `/x`  _(in tools/make_repo_overview.py)_
+## Repository map
 
-## Directory tree (depth ≤ 4)
+| Area | Source of truth / entry point |
+| --- | --- |
+| App factory, settings, WSGI | [echorepo/](echorepo/), [run.py](run.py) |
+| Authentication, sessions, response protections | [auth](echorepo/auth/), [server_sessions.py](echorepo/server_sessions.py), [http_security.py](echorepo/http_security.py) |
+| Browser UI, REST API, storage | [routes](echorepo/routes/), [templates](echorepo/templates/), [static](static/) |
+| Canonical data contracts and Excel | [canonical_exports.py](echorepo/services/canonical_exports.py), [canonical_xlsx.py](echorepo/services/canonical_xlsx.py), [metadata/canonical](metadata/canonical/) |
+| PostgreSQL and migrations | [db.py](echorepo/services/db.py), [migrations](migrations/postgres/), [migration runner](scripts/run_pg_migrations.py) |
+| Ingestion, geographic QA and translation | [tools](tools/), [services](echorepo/services/), [scripts](scripts/) |
+| Microbial imports and queued jobs | [biodiversity_import.py](echorepo/services/biodiversity_import.py), [biodiversity_api_jobs.py](echorepo/services/biodiversity_api_jobs.py), [worker](tools/consume_biodiversity_jobs.py) |
+| Deployment | [base Compose](docker-compose.yml), [dev](docker-compose.dev.yml), [prod](docker-compose.prod.yml), [Dockerfile](Dockerfile) |
+| Research | [notebooks](notebooks/), [JupyterHub pilot](jupyterhub/), [Streamlit](streamlit/) |
+| Validation and release | [tests](tests/), [workflows](.github/workflows/), [docs](docs/), [CITATION.cff](CITATION.cff) |
 
-```
-├── .github
-│   └── .github/workflows
-├── data
-│   └── .gitkeep
-├── docs
-│   ├── ECHOREPO_API_Data_Guide_v4.html
-│   ├── ECHOREPO_API_Data_Guide_v4.md
-│   ├── ECHOREPO_Architecture.md
-│   ├── ECHOREPO_Data_API_Guide_v3.html
-│   ├── ECHOREPO_Data_API_Guide_v3.md
-│   ├── ECHOREPO_Zenodo_Sync_API_Guide_v1.md
-│   ├── biodiversity_zenodo_publication.md
-│   ├── translate_all.html
-│   └── translate_all.md
-├── echorepo
-│   ├── echorepo/auth
-│   ├── echorepo/routes
-│   ├── echorepo/services
-│   ├── echorepo/templates
-│   ├── echorepo/translations
-│   ├── echorepo/utils
-│   ├── __init__.py
-│   ├── analytics.py
-│   ├── config.py
-│   ├── extensions.py
-│   ├── i18n.py
-│   └── wsgi.py
-├── jupyter
-│   └── jupyter/custom
-├── keys
-│   └── .gitkeep
-├── metadata
-│   ├── metadata/biodiversity
-│   └── metadata/canonical
-├── migrations
-│   └── migrations/postgres
-├── notebooks
-│   ├── notebooks/lib
-│   ├── notebooks/templates
-│   └── README.md
-├── scripts
-│   ├── .gitkeep
-│   ├── cleanup_biodiversity_global_1pct.sql
-│   ├── cleanup_biodiversity_unassigned.sql
-│   ├── compile_translations.sh
-│   ├── feature.sh
-│   ├── make_release.sh
-│   ├── prune_stale_biodiversity_raw.sh
-│   ├── publish_biodiversity_staged.sh
-│   ├── publish_biodiversity_zenodo.sh
-│   ├── publish_zenodo_bundle.sh
-│   ├── reset_biodiversity_postgres.sql
-│   ├── run_pg_migrations.py
-│   ├── start_translate_containers.sh
-│   ├── stop_translate_containers.sh
-│   ├── translate_all.sh
-│   ├── update_biodiversity_zenodo.sh
-│   ├── update_zenodo_bundle.sh
-│   ├── verify_biodiversity_after_reimport.sql
-│   └── wait_for_postgres.py
-├── static
-│   ├── static/css
-│   ├── static/fonts
-│   ├── static/img
-│   ├── static/js
-│   └── static/privacy
-├── storage
-│   └── .gitkeep
-├── streamlit
-│   ├── Dockerfile
-│   ├── requirements.txt
-│   └── streamlit_app.py
-├── tools
-│   ├── tools/sql
-│   ├── auto_translate.py
-│   ├── backfill_biodiversity_raw.py
-│   ├── backfill_soil_categories.py
-│   ├── check_lab_enrichment_qrs.py
-│   ├── create_funguild_db_once.sh
-│   ├── create_indexes.py
-│   ├── export_firebase_qr_duplicates.py
-│   ├── faprotax_16S_functional_profile.R
-│   ├── find_default_coords.py
-│   ├── firebase_kc_sync.py
-│   ├── generate_biodiversity_piecharts.py
-│   ├── generate_biodiversity_piecharts_detached.sh
-│   ├── i18n_override.py
-│   ├── index_biogeographical_regions.py
-│   ├── make_repo_overview.py
-│   ├── prepare_split_biodiversity_for_echorepo_premin10.py
-│   ├── privacy_redact.py
-│   ├── publish_api_file_to_zenodo.py
-│   ├── publish_biodiversity_to_zenodo.py
-│   ├── pull_and_enrich_samples.py
-│   ├── pull_and_enrich_samples_noblur.py
-│   ├── redact_minio_images.py
-│   ├── refresh_sqlite.py
-│   ├── run_sql.py
-│   ├── run_sql_pg.py
-│   ├── translate_pg_en.py
-│   └── validate_echorepo_bundle.py
-├── .dockerignore
-├── .env.example
-├── .env_zenodo.example
-├── .env_zenodo_biodiversity.example
-├── .gitignore
-├── .pre-commit-config.yaml
-├── Dockerfile
-├── Dockerfile.i18n
-├── LICENSE
-├── Makefile
-├── README.md
-├── REPO_OVERVIEW.md
-├── babel.cfg
-├── docker-compose.dev.yml
-├── docker-compose.jupyter.yml
-├── docker-compose.prod.yml
-├── docker-compose.storage.yml
-├── docker-compose.streamlit.yml
-├── docker-compose.yml
-├── project_paths.py
-├── pyproject.toml
-├── requirements-dev.txt
-├── requirements.txt
-├── restart_only_backend_prod.sh
-├── run.py
-├── start_dev.sh
-├── start_prod.sh
-├── stop_dev.sh
-└── stop_prod.sh
-```
+## Functional inventory
+
+The following lists representative implemented routes, not an exhaustive permissions contract. Machine routes are mounted under /api/v1; browser downloads have different access and formatting semantics.
+
+| Interface | Purpose |
+| --- | --- |
+| GET /api/v1/ping | Health check |
+| GET /api/v1/canonical/samples, /api/v1/canonical/samples/count | Filtered observations and counts |
+| GET /api/v1/canonical/sample_images, /api/v1/canonical/sample_parameters, /api/v1/canonical/sample_biodiversity | Linked resources |
+| GET /api/v1/canonical/map.geojson, /api/v1/canonical/map.count | Map data and counts |
+| GET /api/v1/canonical/all.zip | Authenticated six-table machine bundle |
+| GET /api/v1/canonical/snapshot/all.zip | Operator snapshot workflow; may write storage |
+| GET /api/v1/biodiversity/raw/all.zip | Raw biodiversity export |
+| POST /api/v1/biodiversity/uploads; GET /api/v1/biodiversity/uploads/&lt;uuid:job_id&gt; | API-key upload of preprocessed parts and job status |
+| POST /api/v1/lab-enrichment | Authorised lab data write |
+| /explore, /my, /search | Map, personal records and search |
+| /search?format=zip or xlsx | Filtered downloads |
+| /download/canonical/&lt;dataset&gt;.xlsx, /download/canonical/all.zip | Authenticated human-facing downloads |
+| /coordinate-issues | Geographic QA and controlled correction |
+| /i18n/admin | Authorised translation maintenance |
+| /publications/zenodo | Publication discovery |
+
+Use [API guide v4](docs/ECHOREPO_API_Data_Guide_v4.md) for machine contracts, [export formats](docs/canonical_export_formats.md) and [filtered exports](docs/filtered_exports.md) for browser clients.
+
+## Major changes since v0.3.0
+
+- Geographic QA: live coordinate correction, PostgreSQL planned-country data, metric boundary checks with companion resolver, grouped mismatch presentation; optional LOESS observations on both maps.
+- Data access: robust CSV quoting, header-first filtered ZIPs with separate provenance, Excel workbooks, grouped download menu.
+- Biodiversity: streaming TSV/CSV processing, compressed sample-column uploads and disk-backed worker, memory-bounded FAPROTAX, FUNGuild numerical export, reviewed and hash-bound guild publication.
+- Translation: original-first display, preserved option-only photo captions, country-guided language selection, controlled retranslation and protected administrator saves.
+- Security and research: PostgreSQL session storage option, runtime hardening, notebook templates, optional isolated JupyterHub pilot alongside existing Jupyter/Streamlit.
+- Validation and interoperability: R7-1 and R7-3 evidence tooling; RO4-1 publication inventory and RO4-4 service readiness assessment.
+
+## Evidence and open operational risks
+
+| Area | Current repository evidence / required action |
+| --- | --- |
+| R7-1 | [Phase 4](docs/R7_1_PHASE4.md) records operator-reported browser results (14 required + 4 optional). Retain JUnit evidence; external component acceptance remains open. |
+| R7-3 | [Quality assessment](docs/R7_3_QUALITY_ASSESSMENT.md), [security](docs/R7_3_PHASE3_RESULTS.md), [interoperability](docs/R7_3_PHASE4_RESULTS.md), [usability](docs/R7_3_PHASE5_RESULTS.md) are dated, bounded observations, not certification or proof of this release. |
+| RO4-1 | [Phase 3 results](docs/RO4_1_PHASE3_RESULTS.md) records pinned data versions and reported FAPROTAX publication. Distinguish SoilWise discovery, direct EUSO indexing and CSVW harvesting. FUNGuild rights review remains a gate. |
+| RO4-4 | [Phase 2](docs/RO4_4_PHASE2.md) describes readiness and gaps; no formal EOSC service integration established in that evidence. |
+| Deployment | Review migrations, PostgreSQL session settings, resolver compatibility, queue storage, auth and privacy configuration; verify staging before publishing/deploying. |
+
+## Documentation maintenance
+
+Start with the [documentation index](docs/README.md). Historical evidence and release notes are kept unchanged; do not silently replace measured baselines with live counts. This overview is maintained by review rather than generated from regex results. For a supplementary tracked-file and decorator inventory, run `python tools/make_repo_overview.py` (writes REPO_INVENTORY.md; not a runtime route or permission map). Review generated output before sharing or committing it.
