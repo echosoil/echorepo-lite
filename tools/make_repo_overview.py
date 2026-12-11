@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Repo overview generator that *respects .gitignore* and only considers files Git
-sees as part of your project (tracked + untracked but not ignored).
+tracks as part of your project. Writes a supplementary inventory, not the curated review.
 
-- Directory tree is built from `git ls-files --exclude-standard --others --cached`.
+- Directory tree is built from `git ls-files --cached`.
 - Route scan supports @*.route("/...") and @*.(get|post|put|delete|patch|options|head)("/...").
 """
 
@@ -43,29 +43,18 @@ def repo_root() -> str:
 def git_list_project_paths(root: str) -> list[str]:
     """
     Return repo-relative paths that Git considers part of the project:
-    - tracked files
-    - untracked files not ignored (respect .gitignore, .git/info/exclude, global excludes)
+    - tracked files only (no untracked local data or credentials)
     """
     try:
         out = subprocess.check_output(
-            ["git", "-C", root, "ls-files", "--exclude-standard", "--others", "--cached", "-z"],
+            ["git", "-C", root, "ls-files", "--cached", "-z"],
             stderr=subprocess.DEVNULL,
         )
         # Null-separated; filter-out empty
         paths = [p for p in out.decode("utf-8", errors="ignore").split("\x00") if p]
         return sorted(paths)
-    except Exception:
-        # Fallback: naive full walk (won't fully respect .gitignore)
-        paths = []
-        for dp, dns, fns in os.walk(root):
-            # skip .git directory explicitly
-            dns[:] = [d for d in dns if d != ".git"]
-            for f in fns:
-                rp = os.path.relpath(os.path.join(dp, f), root)
-                if rp.startswith(".git" + os.sep):
-                    continue
-                paths.append(rp)
-        return sorted(paths)
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise RuntimeError("Cannot list tracked repository files") from exc
 
 
 def collect_dirs_for_paths(paths: Iterable[str]) -> set[str]:
@@ -145,13 +134,13 @@ def find_routes(root: str, py_paths: Iterable[str]) -> list[tuple[str, str]]:
 def main():
     ROOT = repo_root()
     os.chdir(ROOT)  # ensure relative opens write to repo root
-    repo = os.path.basename(ROOT.rstrip(os.sep))
+    repo = "echorepo-lite"
 
     # 1) Collect project paths via Git (respects .gitignore)
     paths = git_list_project_paths(ROOT)
 
     # 2) Derive python subset for route scan
-    py_paths = [p for p in paths if p.endswith(".py")]
+    py_paths = [p for p in paths if p.startswith("echorepo/") and p.endswith(".py")]
 
     # 3) Build a directory tree from those paths
     tree_md = render_tree(paths, maxdepth=MAX_DEPTH).rstrip()
@@ -178,16 +167,16 @@ def main():
         lines += ["- " + "\n- ".join(markers), ""]
 
     if rts:
-        lines += ["## Routes (best-effort scan)", ""]
+        lines += ["## Route decorator fragments (best-effort; prefixes and permissions not resolved)", ""]
         for f, path in rts:
             lines.append(f"- `{path}`  _(in {f})_")
         lines.append("")
 
     lines += [f"## Directory tree (depth ≤ {MAX_DEPTH})", "", "```", tree_md, "```", ""]
 
-    with open("REPO_OVERVIEW.md", "w", encoding="utf-8") as fh:
+    with open("REPO_INVENTORY.md", "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines))
-    print(f"Wrote REPO_OVERVIEW.md at {ROOT}")
+    print(f"Wrote REPO_INVENTORY.md at {ROOT}")
 
 
 if __name__ == "__main__":

@@ -1,105 +1,74 @@
 # Releasing ECHOREPO Lite
 
-This procedure publishes a **GitHub source-code release**, not a new Zenodo **dataset** version and not a deployment to ECHOREPO production.
+A GitHub software release is separate from production deployment and from publication of a new Zenodo research dataset. Use a normal clean development checkout, not the running production directory. Current candidate: **v0.4.0**, following published v0.3.0 (30 October 2026). See [release notes](../RELEASE_NOTES_v0.4.0.md).
 
-## Release identity
+## 1. Prepare and review
 
-The previous published GitHub release is `v0.2.0` (1 July 2026). The proposed next version is `v0.3.0`. Source release notes are in [RELEASE_NOTES_v0.3.0.md](../RELEASE_NOTES_v0.3.0.md).
+- [ ] Merge the release-preparation PR into develop after review. Verify README, repository review, docs index, release notes, MIT licence, and version alignment in pyproject.toml and CITATION.cff.
+- [ ] Review the change set since v0.3.0, including source, dependency pins, migrations, Compose files, generated assets and data/privacy/licence risks. No tracked secrets, private data, exact participant coordinates, runtime databases or publication credentials.
+- [ ] Run applicable workflows on the candidate commit. The R7-1 workflow has path filters, so a docs-only PR may not trigger it. Manually dispatch it on the candidate branch where supported. Inspect actual jobs and preserve results; no skipped run is a pass. Review biodiversity, guild and other relevant workflows independently.
+- [ ] Test in an isolated Python 3.11 environment using the commands in [R7-1 validation](R7_1_VALIDATION.md) and the [workflow](../.github/workflows/r7-1-validation.yml). Never enable live-test gates against production to complete this checklist.
+- [ ] Rebuild and smoke-test the candidate in staging with isolated credentials, database and storage. Confirm login/logout, session migration, permissions, public and personal maps, LOESS toggle, search/CSV/Excel, geographic QA, image access, worker queue, translation protections and optional research services.
+- [ ] Verify fresh and upgrade migration paths, resolver compatibility, app/worker startup, persistent volumes, backups and restoration procedure. Check release-note limitations.
+- [ ] Download a canonical machine bundle from approved staging and run the validator; review warnings. If testing Zenodo publication, use the dry-run/sandbox paths and independently check target/credentials. Do not publish production datasets as part of software release.
+- [ ] Record tested SHA, environment, CI links, artifact hashes, staging checks, outstanding issues and reviewer approval in a private release evidence register. Do not claim historical results as fresh tests.
 
-The repository currently has no automated GitHub Actions release job. GitHub releases must therefore be created manually through the website or GitHub CLI.
+~~~bash
+git fetch origin --tags
+git log --oneline v0.3.0..origin/develop
+git diff --stat v0.3.0..origin/develop
+git status --short
+python -m compileall -q echorepo tools scripts
+python tools/validate_echorepo_bundle.py /path/to/approved/canonical_all.zip
+~~~
 
-**Important:** `scripts/make_release.sh` is a *different operation*: it merges the remote `develop` branch into the local production checkout and automatically creates and pushes a date-based Git tag. It preserves the existing production `.env` and does not manage containers. Provision or update production configuration separately; never synchronize development credentials into production. Do **not** invoke that script simply to create a public GitHub v0.3.0 release.
+## 2. Promote the reviewed candidate to main
 
-## Step 1 — Select and review the commit
-
-Work in a normal development checkout, **not** the running production checkout:
+Open a develop-to-main PR (or follow the approved normal merge process) after candidate checks. Do not use a squash merge for this promotion if preserving branch ancestry is required. Review conflicts explicitly and verify that the final main tree matches the tested develop candidate or re-test intentional differences.
 
 ~~~bash
 git fetch origin --tags
 git switch main
 git pull --ff-only origin main
 git status --short
-git log -5 --oneline
+git diff --stat origin/develop origin/main
+git rev-parse HEAD
+git rev-parse origin/main
 ~~~
 
-Confirm the intended changes, committed documentation, licensing, and tests are present. Ensure the working tree is clean. Review the exact differences since the previous release:
+Require a clean checkout, matching remote SHA, and evidence for the final commit/tree. If main and develop differ unexpectedly, stop and investigate. Do not tag an unrelated local commit.
+
+## 3. Create an immutable software tag and draft release
+
+Only after checks and approval, from the reviewed main checkout:
 
 ~~~bash
-git log --oneline v0.2.0..main
-git diff --stat v0.2.0..main
-~~~
-
-Do not tag local changes that have not been pushed to `main`.
-
-## Step 2 — Verify behaviour
-
-At minimum check a development/test deployment, migration compatibility, access controls, the core map/search workflow, canonical CSV exports, and publication dry run.
-
-~~~bash
-python3 -m compileall -q echorepo tools scripts
-./scripts/update_zenodo_bundle.sh --dry-run
-~~~
-
-The dry-run still downloads and validates live data, so it requires a correctly configured private `.env_zenodo` and API access. It should not publish a new Zenodo version.
-
-Validate a downloaded export when possible:
-
-~~~bash
-python3 tools/validate_echorepo_bundle.py canonical_all.zip
-~~~
-
-Read its `--help` if your validator version expects different arguments. Avoid exposing API keys in shell history and logs. Make a backup before applying database migrations to production. Ensure no secrets or unpublished datasets are present in tracked files.
-
-## Step 3 — Tag the tested commit
-
-After merging the release-preparation documentation and selecting the reviewed `main` head:
-
-~~~bash
+TAG=v0.4.0
 git fetch origin --tags
-git switch main
-git pull --ff-only origin main
-git status --short
-git tag -l v0.3.0
-git tag -a v0.3.0 -m "ECHOREPO Lite v0.3.0 — FAIR data workflows"
-git push origin v0.3.0
+git tag -l "$TAG"
+git ls-remote --tags origin "refs/tags/$TAG"
 ~~~
 
-Only execute the tag command if `v0.3.0` does not already exist. Tags are immutable release references in practice; do not retarget an already published tag.
-
-## Step 4 — Publish the GitHub Release
-
-Open https://github.com/echosoil/echorepo-lite/releases/new
-
-- Choose existing tag `v0.3.0`.
-- Title: **ECHOREPO Lite v0.3.0 — FAIR data publication and research data workflows**.
-- Paste the reviewed contents of `RELEASE_NOTES_v0.3.0.md` into the release description.
-- Select **Set as the latest release** if appropriate and leave **pre-release** unchecked only if this has passed release verification.
-- Publish the release.
-
-GitHub automatically offers the source code archive. You do not need to attach runtime databases, API secrets, unpublished soil data or snapshots.
-
-GitHub CLI alternative (if `gh` is installed and authorised):
+Both tag lookups must be empty for a new release. Otherwise stop; never move a published tag. Confirm pyproject.toml and CITATION.cff both say 0.4.0.
 
 ~~~bash
-gh release create v0.3.0 \
+git tag -a "$TAG" -m "ECHOREPO Lite v0.4.0"
+git push origin "refs/tags/$TAG"
+gh release create "$TAG" \
   --repo echosoil/echorepo-lite \
-  --title "ECHOREPO Lite v0.3.0 — FAIR data publication and research data workflows" \
-  --notes-file RELEASE_NOTES_v0.3.0.md \
-  --latest
+  --verify-tag --draft \
+  --title "ECHOREPO Lite v0.4.0 — research workflows, data quality and interoperability" \
+  --notes-file RELEASE_NOTES_v0.4.0.md
 ~~~
 
-## Step 5 — Verify Zenodo *software* archiving
+Alternatively use [GitHub Releases](https://github.com/echosoil/echorepo-lite/releases/new), select the existing annotated tag, paste the reviewed notes and save as draft. Confirm the full changelog link, tag commit, source ZIP/tar.gz and licence/citation files. No runtime database or data archive is required. Optional checksums or build artifacts must correspond to this tag and be explicitly described. Publish as latest stable release only after approval; use prerelease designation if appropriate.
 
-If Zenodo's GitHub integration is enabled for this repository, verify a **software** record was created for tag `v0.3.0`. Record the version DOI in the GitHub Release and software citations. The *dataset* DOI is not a substitute for the software DOI.
+## 4. Verify Zenodo software archive
 
-If no software deposition appears, inspect the GitHub integration status in Zenodo rather than manufacturing or copying a DOI.
+Before publishing the GitHub release, confirm the repository's Zenodo GitHub integration is enabled if automatic archiving is intended. After publishing, verify a software record for v0.4.0, matching source version, author, licence and title. Record the version DOI in the GitHub release and external citations. Do not invent a DOI, use a dataset DOI for software or modify the published tag to insert an assigned DOI. If no record appears, inspect integration status and resolve the archive separately.
 
-The dataset update script `./scripts/update_zenodo_bundle.sh` creates a new **dataset version**, and must **not** be run merely to make the GitHub source release.
+## 5. Production deployment is independent
 
-## Step 6 — Optional deployment (separate decision)
+`scripts/make_release.sh` operates on the production checkout, merges remote develop, and pushes a date-based tag. It preserves the production .env and does not manage containers. Do not run it solely to create this semantic-version GitHub release. Deploy the reviewed tag through your normal controlled process, ensuring environment-specific configuration, compatible external resolver and backups. Verify the actual deployed image SHA, app/worker health, auth, migrations, and representative requests. Record deployment separately from source publication.
 
-Only after release verification and normal change-control should you deploy `v0.3.0` to production. Verify deployment-specific `.env` and external services; back up PostgreSQL, MinIO objects and other persistent state before applying migrations. You may use your established dev-to-production workflow after reviewing its merge and environment-copy behaviour.
-
-## Rollback
-
-Preserve the previous deployment image/configuration and database backups. A Git tag rollback alone does not undo schema migrations or data transformations. Make a rollback plan specific to the deployment before upgrading production.
+Rollback requires the previous image/configuration and a migration-aware data recovery plan. A Git tag rollback does not undo schema changes, coordinate corrections, imports, publication or translation writes.
