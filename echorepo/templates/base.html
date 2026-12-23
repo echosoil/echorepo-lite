@@ -323,6 +323,17 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
   <!-- Load dynamic JS labels (built from overrides) -->
+  {% if soilvision_token is defined %}
+  <script defer src="{{ url_for('static', filename='js/soilvision.js') }}"
+    data-url="{{ url_for('soilvision.colour') }}" data-token="{{ soilvision_token }}"
+    data-action="{{ _('Analyse soil colour') }}" data-send="{{ _('Send preview to SoilVision') }}"
+    data-close="{{ _('Close') }}"
+    data-info="{{ _('Choose a soil close-up without people. SoilVision will receive a resized copy without embedded metadata. Results are exploratory and do not replace laboratory measurements.') }}"
+    data-loading="{{ _('Analysing colour…') }}" data-error="{{ _('Unable to analyse this photo. Try a different soil close-up or sign in again.') }}"
+    data-busy="{{ _('SoilVision is busy. Please try again shortly.') }}"
+    data-review="{{ _('Review recommended') }}" data-ok="{{ _('Analysis completed') }}"
+    data-empty="{{ _('Insufficient soil pixels') }}" data-none="{{ _('No accepted match') }}"></script>
+  {% endif %}
   <script src="{{ url_for('i18n_labels_js') }}?v=23"></script>
 
   {% block extra_js %}{% endblock %}

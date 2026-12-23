@@ -28,6 +28,7 @@ from .routes import data_api
 from .routes.api import api_bp
 from .routes.errors import errors_bp
 from .routes.i18n_admin import bp as i18n_admin_bp
+from .routes.soilvision import bp as soilvision_bp
 from .routes.storage import storage_bp
 from .routes.web import web_bp
 from .server_sessions import enable_postgres_sessions, prune_expired_sessions
@@ -362,6 +363,7 @@ def create_app() -> Flask:
     app.register_blueprint(data_api.data_api, url_prefix="/api/v1")  # or url_prefix="/api"
 
     app.register_blueprint(storage_bp)  # ← add this
+    app.register_blueprint(soilvision_bp)
 
     # ---- Back-compat endpoint aliases ----
     alias_map = [
