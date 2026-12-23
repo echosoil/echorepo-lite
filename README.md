@@ -201,3 +201,6 @@ Cite **software** using the version-specific archive DOI associated with the rel
 The [Zenodo software badge](https://doi.org/10.5281/zenodo.19392370) uses the concept DOI (`10.5281/zenodo.19392370`), which identifies all archived software versions. For reproducible citation, select the version you used and cite its version-specific DOI; [v0.4.0 software record](https://zenodo.org/records/25087481). The concept DOI badge does not need updating for subsequent versions in the same Zenodo record series. See [CITATION.cff](CITATION.cff) for the software citation metadata. The implementation is licensed under the [MIT License](LICENSE), copyright © 2026 Quanta Systems, S.L.
 
 ECHOREPO is developed within ECHO, funded by the European Union under Horizon Europe grant agreement **101112869**. See [echosoil.eu](https://echosoil.eu).
+
+
+See [optional SoilVision photo analysis](docs/soilvision.md) for pilot configuration.
